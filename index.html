@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unlimited Icons</title>
+<script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+/* Body */
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+  color: #1f2937;
+}
+
+/* Header */
+header {
+  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,0.8);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  padding: 1rem 2rem;
+}
+
+/* Sidebar */
+.sidebar {
+  position: sticky;
+  top: 6rem;
+  height: calc(100vh - 96px);
+  padding: 1rem;
+  background: rgba(255,255,255,0.05);
+  border-radius: 1.5rem;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  overflow-y: auto;
+}
+.category-pill {
+  padding: 10px 20px;
+  border-radius: 2rem;
+  font-weight: 600;
+  background: rgba(255,255,255,0.05);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.2);
+  margin-bottom: 0.5rem;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+.category-pill:hover {
+  background: rgba(255,255,255,0.15);
+  transform: translateX(4px);
+}
+.category-pill.active {
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+/* Top Controls */
+input#searchInput {
+  border-radius: 2rem;
+  padding: 0.75rem 1rem 0.75rem 3rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  backdrop-filter: blur(12px);
+  border: none;
+  background: rgba(255,255,255,0.2);
+  color: #1f2937;
+}
+input#searchInput::placeholder {
+  color: #9ca3af;
+}
+
+/* View buttons */
+.view-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  transition: all 0.2s ease;
+}
+.view-btn.active, .view-btn:hover {
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  color: white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+/* Icon cards */
+.icon-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  transition: all 0.3s ease;
+}
+.icon-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+}
+.download-btn {
+  margin-top: 0.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: 1rem;
+  font-weight: 600;
+  background: linear-gradient(90deg,#667eea,#764ba2);
+  color: white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: all 0.2s ease;
+}
+.download-btn:hover { transform: scale(1.05); }
+
+/* Loader */
+.loader {
+  border: 3px solid #e5e7eb;
+  border-top: 3px solid #667eea;
+  border-radius: 50%;
+  width: 40px; height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 40px auto;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  background: #10b981;
+  color: white;
+  padding: 16px 24px;
+  border-radius: 1rem;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  opacity: 0; transform: translateY(50px);
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* Responsive */
+@media (max-width:768px){.sidebar{display:none;}}
+</style>
+
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-gray-100 text-gray-900">
+
+<!-- Header -->
+<header class="sticky top-0 z-50 backdrop-blur-lg bg-white/80 shadow-lg">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-xl flex items-center justify-center">
+        <span class="iconify text-white text-2xl" data-icon="mdi:shape"></span>
+      </div>
+      <div>
+        <h1 class="text-2xl font-bold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent">
+          Unlimited Icons
+        </h1>
+        <p class="text-xs text-gray-500">5000+ Free Icons</p>
+      </div>
+    </div>
+    <span class="badge bg-gradient-to-r from-purple-500 to-indigo-600 text-white px-3 py-1 rounded-xl" id="iconCount">0 icons</span>
+  </div>
+</header>
+
+<!-- Main Layout -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-6 mt-8">
+
+  <!-- Sidebar Categories -->
+  <aside class="sidebar w-64 sticky top-24 h-[calc(100vh-96px)] flex-shrink-0 flex flex-col">
+    <div class="bg-gradient-to-br from-purple-500 to-indigo-600 p-6 rounded-2xl shadow-lg flex-1 overflow-y-auto">
+      <h2 class="text-white font-bold text-lg mb-4 text-center">Categories</h2>
+      <div id="categoryFilters" class="flex flex-col gap-2">
+        <!-- category pills injected here -->
+      </div>
+    </div>
+  </aside>
+
+
+  <!-- Icons + Filters -->
+  <main class="flex-1">
+    <!-- Top Controls -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-4">
+      <div class="relative flex-1">
+        <span class="iconify absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 text-xl" data-icon="mdi:magnify"></span>
+        <input id="searchInput" type="text" placeholder="Search icons..." 
+               class="w-full pl-12 pr-4 py-3 rounded-2xl border-0 shadow-lg focus:outline-none focus:ring-4 focus:ring-purple-300 text-lg">
+      </div>
+      <div class="flex gap-2">
+        <button class="view-btn text-blue-300 active" id="gridViewBtn" onclick="setView('grid')">
+          <span class="iconify text-lg" data-icon="mdi:grid"></span>
+        </button>
+        <button class="view-btn text-blue-300" id="listViewBtn" onclick="setView('list')">
+          <span class="iconify text-lg" data-icon="mdi:format-list-bulleted"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Icons Grid -->
+    <div id="iconsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 sm:gap-6">
+      <!-- Icons injected via JS -->
+    </div>
+
+    <!-- Loading & No Results -->
+    <div id="loader" class="loader hidden"></div>
+    <div id="noResults" class="hidden text-center py-16">
+      <span class="iconify text-gray-300 text-6xl mb-4" data-icon="mdi:emoticon-sad"></span>
+      <p class="text-gray-500 text-lg">No icons found. Try a different search term.</p>
+    </div>
+  </main>
+</div>
+
+<!-- Footer -->
+<footer class="bg-white/80 backdrop-blur-lg mt-16 py-8 border-t">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <p class="text-gray-600 text-sm">
+      © 2025 Unlimited Icons • Powered by 
+      <a href="https://iconify.design" target="_blank" class="text-purple-600 hover:text-purple-700 font-semibold">Iconify</a>
+    </p>
+    <p class="text-gray-400 text-xs mt-2">All icons are free to use under their respective licenses</p>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div id="toast" class="toast">
+  <div class="flex items-center gap-3">
+    <span class="iconify text-2xl" data-icon="mdi:check-circle"></span>
+    <span id="toastMessage">Icon downloaded successfully!</span>
+  </div>
+</div>
+
+<script>
+   let currentView = 'grid';
+    function setView(view) {
+      currentView = view;
+      document.getElementById('iconsGrid').className = view === 'grid' 
+        ? 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 sm:gap-6'
+        : 'flex flex-col gap-4';
+      
+      document.getElementById('gridViewBtn').classList.toggle('active', view==='grid');
+      document.getElementById('listViewBtn').classList.toggle('active', view==='list');
+    }
+  // 🔹 Icon Categories with Organized Icons
+  const iconCategories = {
+    "All": [],
+    
+    "Interface & Navigation": [
+      "mdi:home", "mdi:menu", "mdi:close", "mdi:search", "mdi:settings", "mdi:check", "mdi:delete",
+      "mdi:edit", "mdi:add", "mdi:remove", "mdi:refresh", "mdi:filter", "mdi:sort", "mdi:view-grid",
+      "mdi:view-list", "mdi:fullscreen", "mdi:minimize", "mdi:maximize", "mdi:drag", "mdi:cursor",
+      "mdi:arrow-right", "mdi:arrow-left", "mdi:arrow-up", "mdi:arrow-down", "mdi:chevron-right",
+      "mdi:chevron-left", "mdi:chevron-up", "mdi:chevron-down", "mdi:arrow-expand", "mdi:arrow-collapse",
+      "mdi:dots-vertical", "mdi:dots-horizontal", "mdi:more", "mdi:apps", "mdi:grid", "mdi:list",
+      "mdi:widgets", "mdi:window", "mdi:tab",
+      "mdi:aspect-ratio", "mdi:resize", "mdi:fit-to-page", "mdi:pan",
+      "mdi:zoom-in", "mdi:zoom-out", "mdi:crosshairs", "mdi:target", "mdi:bullseye",
+      "fa:home", "fa:bars", "fa:times", "fa:search", "fa:cog", "fa:check", "fa:trash",
+      "fa:edit", "fa:plus", "fa:minus", "fa:filter", "fa:th", "fa:list",
+      "fa:arrow-right", "fa:arrow-left", "fa:arrow-up", "fa:arrow-down", "fa:chevron-right",
+      "fa:chevron-left", "fa:ellipsis-v", "fa:ellipsis-h", "fa:th-large",
+      "fa:expand", "fa:compress", "fa:window-maximize", "fa:window-minimize",
+      // --- NEW ICONS ---
+      "mdi:menu-down", "mdi:menu-up", "mdi:menu-left", "mdi:menu-right", "mdi:unfold-more-horizontal",
+      "mdi:unfold-less-horizontal", "mdi:unfold-more-vertical", "mdi:unfold-less-vertical", "mdi:drag-horizontal",
+      "mdi:drag-vertical", "mdi:drag-variant", "mdi:gesture-tap",
+      "mdi:gesture-swipe", "mdi:gesture-pinch", "mdi:gesture-double-tap", "mdi:gesture-tap-hold",
+      "mdi:select", "mdi:select-all", "mdi:select-inverse", "mdi:select-drag", "mdi:checkbox-marked",
+      "mdi:checkbox-blank", "mdi:checkbox-multiple-marked", "mdi:checkbox-multiple-blank", "mdi:radio-button-checked",
+      "mdi:radio-button-unchecked", "mdi:toggle-switch", "mdi:toggle-switch-off", "mdi:slider", "mdi:slider-vertical",
+      "mdi:help", "mdi:help-circle", "mdi:information", "mdi:information-outline", "mdi:alert", "mdi:alert-circle",
+      "mdi:alert-octagon", "mdi:alert-outline", "mdi:cancel", "mdi:block-helper", "mdi:cached", "mdi:undo", "mdi:redo",
+      "mdi:history", "mdi:backup-restore", "mdi:page-previous", "mdi:page-next",
+      "mdi:skip-previous", "mdi:skip-next", "mdi:step-backward", "mdi:step-forward", "mdi:rewind", "mdi:fast-forward",
+      "fa:angle-down", "fa:angle-up", "fa:angle-left", "fa:angle-right", "fa:angle-double-down",
+      "fa:angle-double-up", "fa:angle-double-left", "fa:angle-double-right", "fa:caret-down", "fa:caret-up",
+      "fa:caret-left", "fa:caret-right", "fa:arrow-circle-down", "fa:arrow-circle-up", "fa:arrow-circle-left",
+      "fa:arrow-circle-right", "fa:arrows-alt", "fa:retweet", "fa:history", "fa:circle",
+      "fa:question", "fa:question-circle", "fa:exclamation", "fa:exclamation-circle", "fa:exclamation-triangle",
+      "fa:info", "fa:info-circle", "fa:plus-circle", "fa:minus-circle", "fa:times-circle", "fa:check-circle"
+    ],
+
+    "Communication & Social": [
+      "mdi:email", "mdi:bell", "mdi:chat", "mdi:phone", "mdi:message", "mdi:send", "mdi:inbox",
+      "mdi:comment", "mdi:forum", "mdi:feedback", "mdi:contact-mail", "mdi:voicemail", "mdi:rss",
+      "mdi:account", "mdi:account-group", "mdi:star", "mdi:heart", "mdi:share", "mdi:favorite",
+      "mdi:thumb-up", "mdi:thumb-down", "mdi:emoticon", "mdi:account-circle", "mdi:at",
+      "mdi:phone-classic", "mdi:phone-incoming", "mdi:phone-outgoing", "mdi:phone-missed",
+      "mdi:cellphone", "mdi:tablet", "mdi:email-open", "mdi:email-outline", "mdi:gmail",
+      "mdi:chat-processing", "mdi:message-text", "mdi:message-reply", "mdi:message-image",
+      "mdi:comment-multiple", "mdi:comment-quote", "mdi:comment-alert", "mdi:forum-outline",
+      "mdi:bell-ring", "mdi:bell-alert", "mdi:bell-off", "mdi:bell-sleep",
+      "mdi:share-variant", "mdi:share-circle", "mdi:export", "mdi:import", "mdi:link",
+      "mdi:link-variant", "mdi:qrcode", "mdi:barcode", "mdi:near-me",
+      "fa:envelope", "fa:bell", "fa:comments", "fa:phone", "fa:paper-plane", "fa:inbox",
+      "fa:comment", "fa:rss", "fa:at", "fa:mobile", "fa:user", "fa:users", "fa:star",
+      "fa:heart", "fa:share", "fa:thumbs-up", "fa:thumbs-down", "fa:user-circle",
+      "fa:envelope-open", "fa:share-alt", "fa:retweet", "fa:hashtag",
+      // --- NEW ICONS ---
+      "mdi:facebook", "mdi:twitter", "mdi:instagram", "mdi:linkedin", "mdi:youtube", "mdi:whatsapp",
+      "mdi:telegram", "mdi:discord", "mdi:slack", "mdi:skype", "mdi:reddit", "mdi:tumblr",
+      "mdi:pinterest", "mdi:snapchat", "mdi:mastodon", "mdi:rss-box", "mdi:rss-off",
+      "mdi:chat-alert", "mdi:chat-outline", "mdi:chat-plus", "mdi:chat-remove",
+      "mdi:chat-sleep", "mdi:message-alert", "mdi:message-bulleted", "mdi:message-bulleted-off",
+      "mdi:message-draw", "mdi:message-image-outline", "mdi:message-lock", "mdi:message-settings",
+      "mdi:message-text-lock", "mdi:message-video", "mdi:comment-account", "mdi:comment-account-outline",
+      "mdi:comment-edit", "mdi:comment-eye", "mdi:comment-eye-outline", "mdi:comment-multiple-outline",
+      "mdi:comment-plus", "mdi:comment-processing", "mdi:comment-question", "mdi:comment-question-outline",
+      "mdi:comment-remove", "mdi:comment-text", "mdi:comment-text-multiple", "mdi:comment-text-outline",
+      "mdi:contacts", "mdi:account-alert", "mdi:account-box", "mdi:account-box-multiple", "mdi:account-box-outline",
+      "mdi:account-child", "mdi:account-child-circle", "mdi:account-cowboy-hat", "mdi:account-details",
+      "mdi:account-edit", "mdi:account-heart", "mdi:account-key", "mdi:account-lock", "mdi:account-minus",
+      "mdi:account-multiple", "mdi:account-multiple-check", "mdi:account-multiple-minus", "mdi:account-multiple-plus",
+      "mdi:account-multiple-remove", "mdi:account-network", "mdi:account-off", "mdi:account-plus",
+      "mdi:account-remove", "mdi:account-search", "mdi:account-settings", "mdi:account-star", "mdi:account-supervisor",
+      "mdi:account-tie", "mdi:account-voice", "mdi:face-agent", "mdi:face-man", "mdi:face-man-profile",
+      "mdi:face-woman", "mdi:face-woman-profile", "mdi:gender-female", "mdi:gender-male", "mdi:gender-male-female",
+      "mdi:gender-non-binary", "mdi:gender-transgender", "mdi:human-child", "mdi:human-handsdown",
+      "mdi:human-handsup", "mdi:human-greeting", "mdi:human-handsdown", "mdi:human-handsup", "mdi:account-question",
+      "mdi:account-question-outline", "mdi:account-network-outline", "mdi:account-supervisor-circle",
+      "fa:facebook-f", "fa:twitter", "fa:instagram", "fa:youtube",
+      "fa:whatsapp", "fa:telegram", "fa:slack", "fa:reddit", "fa:tumblr", "fa:pinterest",
+      "fa:snapchat-ghost", "fa:envelope-square", "fa:user-md", "fa:user-plus", "fa:user-secret", "fa:user-times", "fa:id-badge", "fa:id-card",
+      "fa:address-book", "fa:address-card", "fa:vcard", "fa:address-card", "fa:vcard"
+    ],
+
+    "Media & Entertainment": [
+      // === ORIGINAL ICONS (kept for continuity) ===
+      "mdi:camera", "mdi:video", "mdi:image", "mdi:music", "mdi:play", "mdi:pause", "mdi:stop",
+      "mdi:volume-high", "mdi:volume-mute", "mdi:microphone", "mdi:headset", "mdi:palette",
+      "mdi:movie", "mdi:photo", "mdi:album", "mdi:radio", "mdi:podcast", "mdi:speaker",
+      "mdi:play-circle", "mdi:pause-circle", "mdi:stop-circle", "mdi:skip-next", "mdi:skip-previous",
+      "mdi:fast-forward", "mdi:rewind", "mdi:shuffle", "mdi:repeat", "mdi:repeat-once",
+      "mdi:volume-low", "mdi:volume-medium", "mdi:volume-off", "mdi:surround-sound",
+      "mdi:equalizer", "mdi:tune", "mdi:playlist-music", "mdi:playlist-play", "mdi:music-note",
+      "mdi:camera-front", "mdi:camera-rear", "mdi:camera-flip", "mdi:flash", "mdi:flash-off",
+      "mdi:video-vintage", "mdi:video-wireless", "mdi:video-box", "mdi:filmstrip",
+      "mdi:theater", "mdi:ticket", "mdi:popcorn", "mdi:television", "mdi:monitor",
+      "mdi:projector", "mdi:image-multiple", "mdi:panorama", "mdi:crop", "mdi:rotate",
+      "mdi:flip-horizontal", "mdi:flip-vertical", "mdi:brush", "mdi:format-paint",
+      "mdi:color-lens", "mdi:palette-advanced", "mdi:eyedropper", "mdi:blur",
+      "fa:camera", "fa:image", "fa:music", "fa:play", "fa:pause", "fa:stop",
+      "fa:volume-up", "fa:microphone", "fa:headphones", "fa:film",
+      "fa:play-circle", "fa:pause-circle", "fa:step-forward", "fa:step-backward",
+      "fa:forward", "fa:backward", "fa:random",
+      "fa:tv", "fa:podcast",
+
+      // === 🎥 VIDEO & FILM ===
+      "mdi:film", "mdi:filmstrip-off", "mdi:clapperboard", "mdi:cinema", "mdi:disc", "mdi:disc-player",
+      "mdi:dvd", "mdi:vhs", "mdi:video-3d", "mdi:video-4k-box", "mdi:video-hd", "mdi:video-input-component",
+      "mdi:video-input-hdmi", "mdi:video-input-scart", "mdi:video-input-svideo", "mdi:video-minus",
+      "mdi:video-off", "mdi:video-plus", "mdi:video-stabilization", "mdi:video-switch",
+       "mdi:videocam", "mdi:videocam-off", "mdi:webcam", "mdi:webcam-off",
+      "mdi:youtube", "mdi:youtube-subscription", "mdi:youtube-tv", "mdi:netflix", "mdi:hulu",
+      "mdi:amazon", "mdi:play-box", "mdi:play-box-outline", "mdi:play-network",
+      "mdi:play-speed", "mdi:stop-circle-outline", "mdi:record", "mdi:record-circle", "mdi:record-circle-outline",
+      "mdi:record-rec", "mdi:rewind-10", "mdi:rewind-30", "mdi:rewind-5", "mdi:rewind-outline",
+      "mdi:fast-forward-10", "mdi:fast-forward-30", "mdi:fast-forward-5", "mdi:fast-forward-outline",
+      "mdi:skip-backward", "mdi:skip-forward", "mdi:skip-next-outline", "mdi:skip-previous-outline",
+      "mdi:aspect-ratio", "mdi:fullscreen-exit", "mdi:picture-in-picture-bottom-right",
+      "mdi:picture-in-picture-top-right", "mdi:subtitles", "mdi:subtitles-outline", "mdi:closed-caption",
+      "mdi:closed-caption-outline", "mdi:audio-video", "mdi:audio-video-off",
+      "fa:video-camera", "fa:film", "fa:youtube",
+      "fa:twitch", "fa:camera-retro", "fa:hourglass-half",
+      "fa:pause-circle", "fa:play-circle", "fa:stop-circle", "fa:expand", "fa:compress",
+      "fa:arrows-alt", "fa:assistive-listening-systems", "fa:audio-description", "fa:language",
+      "fa:sign-language", "fa:asl-interpreting", "fa:deaf", "fa:volume-down", "fa:volume-off",
+       "fa:low-vision", "fa:blind",
+
+      // === 📷 PHOTOGRAPHY & IMAGING ===
+      "mdi:camera-account", "mdi:camera-off", "mdi:camera-plus", "mdi:camera-timer", "mdi:camera-enhance",
+      "mdi:camera-iris", "mdi:camera-metering-center", "mdi:camera-metering-matrix",
+      "mdi:camera-metering-partial", "mdi:camera-metering-spot", "mdi:camera-off", "mdi:camera-party-mode",
+      "mdi:camera-plus", "mdi:camera-switch", "mdi:camera-timer", "mdi:camera-off",
+      "mdi:image-album", "mdi:image-area", "mdi:image-area-close", "mdi:image-auto-adjust",
+      "mdi:image-broken", "mdi:image-broken-variant", "mdi:image-edit", "mdi:image-filter",
+      "mdi:image-filter-black-white", "mdi:image-filter-center-focus", "mdi:image-filter-center-focus-weak",
+      "mdi:image-filter-drama", "mdi:image-filter-frames", "mdi:image-filter-hdr", "mdi:image-filter-none",
+      "mdi:image-filter-tilt-shift", "mdi:image-filter-vintage", "mdi:image-frame", "mdi:image-move",
+      "mdi:image-multiple-outline", "mdi:image-off", "mdi:image-outline", "mdi:image-plus",
+      "mdi:image-remove", "mdi:image-search", "mdi:image-search-outline", "mdi:image-size-select-actual",
+      "mdi:image-size-select-large", "mdi:image-size-select-small", "mdi:image-text", "mdi:wallpaper",
+      "mdi:hdr", "mdi:hdr-off", "mdi:auto-fix", "mdi:auto-upload", "mdi:panorama-fisheye",
+      "mdi:panorama-horizontal", "mdi:panorama-vertical", "mdi:panorama-wide-angle", "mdi:texture",
+      "fa:image", "fa:camera", "fa:camera-retro", "fa:clone", "fa:expand", "fa:compress", "fa:crop", "fa:adjust", "fa:tint",
+      "fa:filter", "fa:film", "fa:sliders",
+      "fa:paint-brush",
+
+      // === 🎵 MUSIC & AUDIO ===
+      "mdi:music-accidental-double-flat", "mdi:music-accidental-double-sharp", "mdi:music-accidental-flat",
+      "mdi:music-accidental-natural", "mdi:music-accidental-sharp", "mdi:music-box", "mdi:music-box-outline",
+      "mdi:music-circle", "mdi:music-circle-outline", "mdi:music-clef-alto", "mdi:music-clef-bass",
+      "mdi:music-clef-treble", "mdi:music-note-eighth", "mdi:music-note-half", "mdi:music-note-off",
+      "mdi:music-note-plus", "mdi:music-note-quarter", "mdi:music-note-sixteenth", "mdi:music-note-whole",
+      "mdi:music-off", "mdi:music-rest-eighth", "mdi:music-rest-half", "mdi:music-rest-quarter",
+      "mdi:music-rest-sixteenth", "mdi:music-rest-whole", "mdi:spotify",
+      "mdi:soundcloud", "mdi:pandora", "mdi:apple-icloud", "mdi:itunes", "mdi:apple-finder",
+      "mdi:tune-vertical", "mdi:speaker-bluetooth", "mdi:speaker-multiple", "mdi:speaker-off",
+      "mdi:speaker-wireless", "mdi:surround-sound-2-0", "mdi:surround-sound-3-1", "mdi:surround-sound-5-1",
+      "mdi:surround-sound-7-1", "mdi:audio-input-rca", "mdi:audio-input-stereo-minijack",
+      "mdi:audio-input-xlr", "mdi:record-player", "mdi:vinyl", "mdi:metronome", "mdi:microphone-minus",
+      "mdi:microphone-off", "mdi:microphone-plus", "mdi:microphone-settings", "mdi:microphone-variant",
+      "mdi:microphone-variant-off", "mdi:audiobook",
+      "fa:music", "fa:headphones", "fa:microphone", "fa:microphone-slash",
+      "fa:volume-up", "fa:volume-down", "fa:volume-off",
+      "fa:spotify", "fa:soundcloud", "fa:lastfm",
+      "fa:bandcamp", "fa:audio-description", "fa:assistive-listening-systems", "fa:sliders",
+
+      // === 🎨 GRAPHICS & DESIGN ===
+      "mdi:vector-arrange-above", "mdi:vector-arrange-below", "mdi:vector-bezier", "mdi:vector-circle",
+      "mdi:vector-circle-variant", "mdi:vector-combine", "mdi:vector-curve", "mdi:vector-difference",
+      "mdi:vector-difference-ab", "mdi:vector-difference-ba", "mdi:vector-ellipse", "mdi:vector-intersection",
+      "mdi:vector-line", "mdi:vector-link", "mdi:vector-point", "mdi:vector-polygon", "mdi:vector-polyline",
+      "mdi:vector-polyline-edit", "mdi:vector-polyline-minus", "mdi:vector-polyline-plus",
+      "mdi:vector-polyline-remove", "mdi:vector-radius", "mdi:vector-rectangle", "mdi:vector-selection",
+      "mdi:vector-square", "mdi:vector-triangle", "mdi:vector-union", "mdi:ruler", "mdi:ruler-square",
+      "mdi:ruler-square-compass", "mdi:alpha",
+      "mdi:format-align-bottom", "mdi:format-align-center", "mdi:format-align-justify",
+      "mdi:format-align-left", "mdi:format-align-middle", "mdi:format-align-right", "mdi:format-align-top",
+      "mdi:format-annotation-plus", "mdi:format-bold", "mdi:format-clear", "mdi:format-color-fill",
+      "mdi:format-color-highlight", "mdi:format-color-marker-cancel", "mdi:format-color-text",
+      "mdi:format-float-center", "mdi:format-float-left", "mdi:format-float-none", "mdi:format-float-right",
+      "mdi:format-font", "mdi:format-header-1", "mdi:format-header-2", "mdi:format-header-3",
+      "mdi:format-header-4", "mdi:format-header-5", "mdi:format-header-6", "mdi:format-header-decrease",
+      "mdi:format-header-increase", "mdi:format-header-pound", "mdi:format-horizontal-align-center",
+      "mdi:format-horizontal-align-left", "mdi:format-horizontal-align-right", "mdi:format-indent-decrease",
+      "mdi:format-indent-increase", "mdi:format-italic", "mdi:format-letter-case", "mdi:format-letter-case-lower",
+      "mdi:format-letter-case-upper", "mdi:format-line-spacing", "mdi:format-line-style",
+      "mdi:format-line-weight", "mdi:format-list-bulleted", "mdi:format-list-bulleted-type",
+      "mdi:format-list-checkbox", "mdi:format-list-checks", "mdi:format-list-numbered",
+      "mdi:format-list-numbered-rtl", "mdi:format-overline", "mdi:format-page-break",
+      "mdi:format-paint", "mdi:format-paragraph", "mdi:format-pilcrow", "mdi:format-quote-close",
+      "mdi:format-quote-open", "mdi:format-rotate-90", "mdi:format-section", "mdi:format-size",
+      "mdi:format-strikethrough", "mdi:format-strikethrough-variant", "mdi:format-subscript",
+      "mdi:format-superscript", "mdi:format-text", "mdi:format-text-rotation-angle-down",
+      "mdi:format-text-rotation-angle-up", "mdi:format-text-rotation-down", "mdi:format-text-rotation-none",
+      "mdi:format-text-rotation-up", "mdi:format-text-variant", "mdi:format-text-wrapping-clip",
+      "mdi:format-text-wrapping-overflow", "mdi:format-text-wrapping-wrap", "mdi:format-textbox",
+      "mdi:format-textdirection-l-to-r", "mdi:format-textdirection-r-to-l", "mdi:format-title",
+      "mdi:format-underline", "mdi:format-vertical-align-bottom", "mdi:format-vertical-align-center",
+      "mdi:format-vertical-align-top", "mdi:format-wrap-inline", "mdi:format-wrap-square",
+      "mdi:format-wrap-tight", "mdi:format-wrap-top-bottom", "mdi:gesture-double-tap",
+      "mdi:gesture-swipe-down", "mdi:gesture-swipe-horizontal", "mdi:gesture-swipe-left",
+      "mdi:gesture-swipe-right", "mdi:gesture-swipe-up", "mdi:gesture-swipe-vertical",
+      "mdi:gesture-tap", "mdi:gesture-tap-box", "mdi:gesture-tap-button", "mdi:gesture-two-double-tap",
+      "mdi:gesture-two-tap", "mdi:shape", "mdi:shape-circle-plus", "mdi:shape-outline",
+      "mdi:shape-plus", "mdi:shape-polygon-plus", "mdi:shape-rectangle-plus", "mdi:shape-square-plus",
+       "fa:paint-brush", 
+      "fa:font", "fa:text-height", "fa:text-width", "fa:align-left", "fa:align-center",
+      "fa:align-right", "fa:align-justify", "fa:list", "fa:list-alt", "fa:list-ol", "fa:list-ul",
+      "fa:indent", "fa:outdent", "fa:table", "fa:th", "fa:th-large", "fa:th-list",
+      "fa:hashtag", "fa:at", "fa:paragraph", "fa:quote-left", "fa:quote-right", "fa:language",
+      "fa:code", "fa:terminal", "fa:object-group",
+      "fa:object-ungroup", "fa:clone", "fa:plus", "fa:minus", "fa:plus-circle", "fa:minus-circle",
+      "fa:plus-square", "fa:minus-square", "fa:arrows-alt",
+
+      // === 📺 TV & STREAMING ===
+      "mdi:youtube-subscription", "mdi:youtube-gaming", "mdi:twitch", "mdi:netflix",
+      "mdi:hulu","mdi:google-play",
+      "mdi:google-home", "mdi:google-assistant", "mdi:google-fit", "mdi:google-keep", "mdi:google-photos",
+      "mdi:plex", "mdi:radiobox-blank", "mdi:radiobox-marked", "mdi:radio-am",
+      "mdi:radio-fm", "mdi:radio-handheld", "mdi:radio-tower", "mdi:radioactive", "mdi:radioactive-off",
+      "mdi:satellite-uplink", "mdi:satellite-variant", "mdi:signal", "mdi:signal-2g", "mdi:signal-3g",
+      "mdi:signal-4g", "mdi:signal-5g", "mdi:signal-cellular-1", "mdi:signal-cellular-2",
+      "mdi:signal-cellular-3", "mdi:signal-cellular-outline", "mdi:signal-distance-variant",
+      "mdi:signal-hspa", "mdi:signal-hspa-plus", "mdi:signal-off", "mdi:signal-variant",
+      "fa:television", "fa:tv", "fa:desktop", "fa:laptop",
+      "fa:signal", "fa:wifi", "fa:bluetooth", "fa:bluetooth-b",
+      "fa:podcast", "fa:music", "fa:film", "fa:camera", "fa:microphone",
+      "fa:headphones", "fa:volume-up", "fa:volume-down", "fa:volume-off",
+      "fa:youtube", "fa:youtube-square",
+      "fa:vimeo", "fa:vimeo-square", "fa:twitch", "fa:spotify",
+      "fa:soundcloud", "fa:bandcamp"
+    ],
+
+    "Files & Documents": [
+      "mdi:file", "mdi:folder", "mdi:folder-open", "mdi:download", "mdi:upload", "mdi:attachment",
+      "mdi:cloud", "mdi:cloud-upload", "mdi:cloud-download", "mdi:file-document", "mdi:file-pdf",
+      "mdi:file-image", "mdi:file-video", "mdi:file-music", "mdi:archive", "mdi:zip-box",
+      "mdi:folder-plus", "mdi:folder-remove", "mdi:folder-move", "mdi:folder-search",
+      "mdi:file-plus", "mdi:file-remove", "mdi:file-edit", "mdi:file-search", "mdi:file-eye",
+      "mdi:file-code", "mdi:file-excel", "mdi:file-word", "mdi:file-powerpoint",
+      "mdi:file-chart", "mdi:file-table", "mdi:file-tree", "mdi:file-upload", "mdi:file-download",
+      "mdi:cloud-sync", "mdi:cloud-check", "mdi:cloud-off", "mdi:cloud-outline",
+      "mdi:content-copy", "mdi:content-cut", "mdi:content-paste", "mdi:content-save",
+      "mdi:content-duplicate", "mdi:clipboard", "mdi:clipboard-text", "mdi:clipboard-check",
+      "mdi:note", "mdi:note-text", "mdi:note-plus", "mdi:notebook", "mdi:book-open",
+      "fa:file", "fa:folder", "fa:folder-open", "fa:download", "fa:upload", "fa:cloud", "fa:copy", "fa:cut", "fa:paste", "fa:save",
+      "fa:clipboard", "fa:sticky-note",
+
+      // --- Newly Added Icons ---
+      "mdi:file-alert", "mdi:file-certificate", "mdi:file-check", "mdi:file-clock", "mdi:file-cancel",
+      "mdi:file-cog", "mdi:file-delimited", "mdi:file-document-edit", "mdi:file-export", "mdi:file-import",
+      "mdi:file-key", "mdi:file-lock", "mdi:file-question", "mdi:file-refresh", "mdi:file-settings",
+      "mdi:file-star", "mdi:file-swap", "mdi:file-sync", "mdi:file-undo", "mdi:file-cancel",
+      "mdi:folder-account", "mdi:folder-alert", "mdi:folder-check", "mdi:folder-clock", "mdi:folder-cog",
+      "mdi:folder-download", "mdi:folder-edit", "mdi:folder-key", "mdi:folder-lock", "mdi:folder-star",
+      "mdi:folder-swap", "mdi:folder-sync", "mdi:folder-upload", "mdi:folder-zip", "mdi:folder-outline",
+      "mdi:file-outline", "mdi:file-multiple", "mdi:files",
+      "mdi:file-replace", "mdi:folder-plus-outline", "mdi:folder-remove-outline", "mdi:folder-move-outline",
+      "mdi:folder-text", "mdi:folder-text-outline", "mdi:file-text", "mdi:file-text-outline",
+      "mdi:file-hidden", "mdi:file-find",  "mdi:file-restore", "mdi:file-remove-outline",
+      "mdi:file-plus-outline", "mdi:file-edit-outline", "mdi:file-move", "mdi:file-move-outline",
+      "mdi:cloud-refresh", "mdi:cloud-remove", "mdi:cloud-plus", "mdi:cloud-alert", "mdi:cloud-lock",
+      "mdi:cloud-print", "mdi:cloud-question", "mdi:cloud-key", "mdi:cloud-cog", "mdi:cloud-swap",
+      "mdi:cloud-braces", "mdi:cloud-tags", "mdi:cloud-alert-outline", "mdi:cloud-done", "mdi:cloud-print-outline",
+      "mdi:clipboard-arrow-down", "mdi:clipboard-arrow-up", "mdi:clipboard-play", "mdi:clipboard-plus",
+      "mdi:clipboard-remove", "mdi:clipboard-flow", "mdi:clipboard-list", "mdi:clipboard-multiple",
+      "mdi:note-edit", "mdi:note-remove", "mdi:note-alert", "mdi:note-check", "mdi:note-multiple",
+      "mdi:notebook-multiple", "mdi:book", "mdi:book-account", "mdi:book-alphabet", "mdi:book-information",
+      "mdi:book-lock", "mdi:book-minus", "mdi:book-plus", "mdi:book-remove", "mdi:book-search",
+      "mdi:book-variant", "mdi:book-open-page-variant", "mdi:book-edit", "mdi:book-cancel", "mdi:book-clock",
+      "mdi:book-refresh", "mdi:book-sync", "mdi:file-sign", "mdi:file-compare", "mdi:file-percent",
+      "mdi:file-send", "mdi:file-receive", "mdi:file-minus", "mdi:file-minus-outline", "mdi:file-plus-multiple",
+      "mdi:folder-star-multiple", "mdi:folder-multiple", "mdi:folder-multiple-image", "mdi:folder-multiple-outline",
+      "fa:file-alt", "fa:file-contract", "fa:file-csv", "fa:file-download", "fa:file-export",
+      "fa:file-import", "fa:file-invoice", "fa:file-invoice-dollar", "fa:file-medical", "fa:file-medical-alt",
+      "fa:file-prescription", "fa:file-signature", "fa:file-upload", "fa:file-user", "fa:folder-plus",
+      "fa:folder-minus", "fa:folder-tree", "fa:folder-xmark", "fa:file-xmark", "fa:file-circle-check",
+      "fa:file-circle-exclamation", "fa:file-circle-info", "fa:file-circle-minus", "fa:file-circle-plus",
+      "fa:file-circle-question", "fa:file-circle-xmark", "fa:file-lines", "fa:file-pen", "fa:file-shield",
+      "fa:file-signature", "fa:file-waveform", "fa:folder-closed", "fa:folder-plus", "fa:folder-minus",
+      "fa:copy", "fa:cut", "fa:paste", "fa:file-arrow-up", "fa:file-arrow-down",
+      "fa:file-zipper", "fa:file-circle-xmark", "fa:file-clipboard", "fa:note-sticky", "fa:file-lines",
+      "fa:file-contract", "fa:file-download", "fa:file-upload", "fa:file-magnifying-glass", "fa:file-circle-question"
+    ],
+
+    "Shopping & Commerce": [
+      "mdi:cart", "mdi:shopping", "mdi:store", "mdi:basket", "mdi:barcode", "mdi:qrcode",
+      "mdi:sale", "mdi:tag", "mdi:gift", "mdi:credit-card", "mdi:cash", "mdi:receipt",
+      "mdi:wallet", "mdi:currency-usd", "mdi:percent", "mdi:ticket",
+      "mdi:cart-plus", "mdi:cart-minus", "mdi:cart-remove", "mdi:cart-check", "mdi:cart-arrow-down",
+      "mdi:store-24-hour", "mdi:storefront", "mdi:warehouse", "mdi:package", "mdi:package-variant",
+      "mdi:tag-multiple", "mdi:tag-plus", "mdi:tag-remove", "mdi:tag-text", "mdi:offer",
+      "mdi:gift-outline", "mdi:card-bulleted", "mdi:credit-card-multiple", "mdi:contactless-payment",
+      "mdi:cash-multiple", "mdi:currency-eur", "mdi:currency-gbp", "mdi:currency-jpy",
+      "mdi:currency-inr", "mdi:currency-btc", "mdi:bank", "mdi:atm", "mdi:point-of-sale",
+      "mdi:receipt-text", "mdi:calculator", "mdi:scale-balance", "mdi:truck-delivery",
+      "fa:shopping-cart", "fa:store", "fa:barcode", "fa:tag", "fa:gift", "fa:credit-card",
+      "fa:wallet", "fa:dollar-sign", "fa:percent", "fa:ticket-alt", "fa:shopping-bag",
+      "fa:shopping-basket", "fa:box", "fa:boxes", "fa:hand-holding-usd", "fa:money-bill",
+      "fa:coins", "fa:euro-sign", "fa:pound-sign", "fa:yen-sign", "fa:bitcoin",
+
+      // --- Newly Added Icons ---
+      "mdi:cart-off", "mdi:cart-outline", "mdi:cart-heart", "mdi:cart-percent", "mdi:cart-arrow-right",
+      "mdi:cart-arrow-up", "mdi:cart-arrow-left", "mdi:cart-badge", "mdi:cart-variant", "mdi:cart-accept",
+      "mdi:shopping-search", "mdi:shopping-outline", "mdi:shopping-music", "mdi:store-marker", "mdi:store-marker-outline",
+      "mdi:store-plus", "mdi:store-remove", "mdi:store-edit", "mdi:store-check", "mdi:store-alert",
+      "mdi:store-clock", "mdi:store-cog", "mdi:store-settings", "mdi:store-search", "mdi:store-24-hour-outline",
+      "mdi:storefront-outline", "mdi:warehouse-alert", "mdi:warehouse-check", "mdi:package-down", "mdi:package-up",
+      "mdi:package-variant-closed", "mdi:package-variant-plus", "mdi:package-variant-remove", "mdi:package-variant-closed-plus",
+      "mdi:package-variant-closed-remove", "mdi:box", "mdi:boxes", "mdi:box-cutter", "mdi:box-shadow",
+      "mdi:box-edit", "mdi:box-remove", "mdi:box-plus", "mdi:box-check", "mdi:box-alert",
+      "mdi:barcode-scan", "mdi:qrcode-scan", "mdi:qrcode-edit", "mdi:tag-heart", "mdi:tag-heart-outline",
+      "mdi:tag-faces", "mdi:tag-outline", "mdi:tag-off", "mdi:tag-search", "mdi:offer-outline",
+      "mdi:sale-outline", "mdi:gift-open", "mdi:gift-open-outline", "mdi:gift-card", "mdi:ticket-outline",
+      "mdi:ticket-percent", "mdi:ticket-percent-outline", "mdi:ticket-confirmation", "mdi:ticket-confirmation-outline",
+      "mdi:ticket-remove", "mdi:ticket-remove-outline", "mdi:ticket-plus", "mdi:ticket-plus-outline",
+      "mdi:wallet-giftcard", "mdi:wallet-membership", "mdi:wallet-travel", "mdi:wallet-outline",
+      "mdi:credit-card-off", "mdi:credit-card-off-outline", "mdi:credit-card-refund", "mdi:credit-card-plus",
+      "mdi:credit-card-plus-outline", "mdi:credit-card-remove", "mdi:credit-card-remove-outline", "mdi:credit-card-chip",
+      "mdi:credit-card-marker", "mdi:credit-card-wireless", "mdi:credit-card-wireless-outline", "mdi:contactless-payment-circle",
+      "mdi:cash-plus", "mdi:cash-refund", "mdi:cash-register", "mdi:currency-cny", "mdi:currency-krw",
+      "mdi:currency-rub", "mdi:currency-chf", "mdi:currency-try", "mdi:currency-aud", "mdi:currency-cad",
+      "mdi:currency-brl", "mdi:currency-ils", "mdi:currency-ngn", "mdi:currency-egp", "mdi:currency-eth",
+      "mdi:currency-ltc", "mdi:currency-xrp", "mdi:bank-transfer", "mdi:bank-transfer-in", "mdi:bank-transfer-out",
+      "mdi:atm-outline", "mdi:point-of-sale-outline", "mdi:receipt-outline", "mdi:receipt-send", "mdi:receipt-text-check",
+      "mdi:receipt-text-minus", "mdi:receipt-text-plus", "mdi:receipt-text-remove", "mdi:calculator-variant",
+      "mdi:scale", "mdi:scale-bathroom", "mdi:truck", "mdi:truck-fast", "mdi:truck-check", "mdi:truck-delivery-outline",
+      "mdi:truck-alert", "mdi:truck-minus", "mdi:truck-plus", "mdi:truck-remove", "mdi:truck-cargo-container",
+      "mdi:delivery-fast", "mdi:moped", "mdi:bike", "mdi:car", "mdi:car-multiple", "mdi:van-passenger",
+      "mdi:van-utility", "mdi:inventory", "mdi:inventory-variant", "mdi:price-tag", "mdi:price-tags",
+      "mdi:percent-box", "mdi:percent-circle", "mdi:discount", "mdi:ticket-account", "mdi:loyalty-card",
+      "mdi:membership-card", "mdi:cash-lock", "mdi:cash-lock-open", "mdi:shopping-search-outline",
+      "fa:cart-plus", "fa:cart-minus", "fa:cart-arrow-down", "fa:cart-arrow-up", "fa:cart-flatbed",
+      "fa:cart-shopping", "fa:cart-xmark", "fa:cart-circle-check", "fa:cart-circle-exclamation", "fa:cart-circle-plus",
+      "fa:cart-circle-minus", "fa:cart-circle-xmark", "fa:truck-fast", "fa:truck-field", "fa:truck-field-un",
+      "fa:truck-medical", "fa:truck-moving", "fa:truck-ramp-box", "fa:van-shuttle", "fa:box-open",
+      "fa:box-archive", "fa:boxes-stacked", "fa:box-tissue", "fa:hand-holding-dollar", "fa:hand-holding-droplet",
+      "fa:hand-holding-hand", "fa:money-bill-1", "fa:money-bill-1-wave", "fa:money-bill-wave", "fa:money-check",
+      "fa:money-check-dollar", "fa:money-bill-transfer", "fa:money-bill-trend-up", "fa:money-bill-wheat",
+      "fa:wallet", "fa:wallet-cards", "fa:credit-card-alt", "fa:credit-card-front", "fa:credit-card-back",
+      "fa:tags", "fa:tag-slash", "fa:percent", "fa:sack-dollar", "fa:sack-xmark", "fa:scale-balanced",
+      "fa:scale-unbalanced", "fa:scale-unbalanced-flip", "fa:barcode-read", "fa:barcode-scan", "fa:qrcode",
+      "fa:ticket", "fa:ticket-simple", "fa:gift-card", "fa:gifts", "fa:present", "fa:award",
+      "fa:trophy", "fa:medal", "fa:ribbon", "fa:store-slash", "fa:store-lock", "fa:store-slash",
+      "fa:shop", "fa:shop-lock", "fa:shop-slash", "fa:warehouse", "fa:industry", "fa:factory",
+      "fa:dollar-sign", "fa:indian-rupee-sign", "fa:japanese-yen-sign", "fa:sterling-sign", "fa:shekel-sign",
+      "fa:won-sign", "fa:ruble-sign", "fa:franc-sign", "fa:lira-sign", "fa:peso-sign", "fa:krone-sign",
+      "fa:forint-sign", "fa:rupee-sign", "fa:bitbucket", "fa:ethereum", "fa:monero", "fa:stripe",
+      "fa:paypal", "fa:amazon-pay", "fa:apple-pay", "fa:google-wallet", "fa:cc-visa", "fa:cc-mastercard",
+      "fa:cc-amex", "fa:cc-discover", "fa:cc-paypal", "fa:cc-stripe", "fa:cc-apple-pay", "fa:cc-google-pay",
+      "fa:cash-register", "fa:calculator", "fa:receipt", "fa:file-invoice-dollar", "fa:file-invoice",
+      "fa:money-bill-1-wave", "fa:money-bill-wave", "fa:money-check", "fa:money-check-dollar", "fa:coins",
+      "fa:piggy-bank", "fa:wallet", "fa:landmark", "fa:landmark-flag", "fa:landmark-dome", "fa:person-booth",
+      "fa:vault", "fa:safe", "fa:lock", "fa:unlock", "fa:percent", "fa:exchange-alt", "fa:exchange",
+      "fa:money-bill-alt", "fa:shopping-bag", "fa:shopping-basket", "fa:box-open", "fa:boxes-alt",
+      "fa:parachute-box", "fa:shipping-fast", "fa:dolly", "fa:dolly-flatbed", "fa:pallet", "fa:box-circle-check",
+      "fa:box-circle-xmark", "fa:box-archive", "fa:box-taped", "fa:package", "fa:package-open"
+    ],
+
+    "Technology & Devices": [
+      "mdi:laptop", "mdi:desktop", "mdi:tablet", "mdi:phone", "mdi:watch", "mdi:wifi",
+      "mdi:bluetooth", "mdi:battery", "mdi:code", "mdi:database", "mdi:server", "mdi:gamepad",
+      "mdi:monitor", "mdi:keyboard", "mdi:mouse", "mdi:printer", "mdi:usb", "mdi:router",
+      "mdi:cellphone-wireless", "mdi:tablet-android", "mdi:laptop-windows", "mdi:desktop-mac",
+      "mdi:watch-vibrate", "mdi:wifi-strength-1", "mdi:wifi-strength-2", "mdi:wifi-strength-3",
+      "mdi:wifi-strength-4", "mdi:wifi-off", "mdi:bluetooth-audio", "mdi:bluetooth-connect",
+      "mdi:battery-charging", "mdi:battery-10", "mdi:battery-50", "mdi:battery-outline",
+      "mdi:code-tags", "mdi:code-braces", "mdi:xml", "mdi:json", "mdi:api", "mdi:webhook",
+      "mdi:database-plus", "mdi:database-search", "mdi:server-network", "mdi:cloud-braces",
+      "mdi:console", "mdi:terminal", "mdi:powershell", "mdi:bash", "mdi:application",
+      "mdi:keyboard-variant", "mdi:mouse-variant", "mdi:printer-3d", "mdi:scanner",
+      "mdi:hard-hat", "mdi:harddisk", "mdi:sd", "mdi:memory", "mdi:cpu", "mdi:chip",
+      "fa:laptop", "fa:desktop", "fa:wifi", "fa:bluetooth-b",
+      "fa:battery-full", "fa:battery-half", "fa:battery-quarter", "fa:code", "fa:database",
+      "fa:server", "fa:gamepad", "fa:keyboard", "fa:mouse", "fa:print", "fa:hdd",
+      "fa:memory", "fa:microchip", "fa:sd-card", "fa:sim-card", "fa:plug", "fa:ethernet",
+
+      // --- Newly Added Icons ---
+      "mdi:phone-classic", "mdi:phone-rotate-landscape", "mdi:phone-rotate-portrait", "mdi:phone-hangup",
+      "mdi:phone-in-talk", "mdi:phone-outgoing", "mdi:phone-incoming", "mdi:phone-forward", "mdi:phone-return",
+      "mdi:cellphone", "mdi:cellphone-android", "mdi:cellphone-iphone", "mdi:cellphone-nfc", "mdi:cellphone-screenshot",
+      "mdi:cellphone-settings", "mdi:cellphone-arrow-down", "mdi:tablet-ipad", "mdi:laptop-mac", "mdi:monitor-cellphone",
+      "mdi:monitor-dashboard", "mdi:monitor-lock", "mdi:monitor-star", "mdi:monitor-speaker", "mdi:monitor-speaker-off",
+      "mdi:television", "mdi:television-ambient-light", "mdi:television-box", "mdi:television-classic",
+      "mdi:projector", "mdi:projector-screen", "mdi:speaker", "mdi:speaker-wireless", "mdi:speaker-bluetooth",
+      "mdi:headphones", "mdi:headphones-bluetooth", "mdi:earbuds", "mdi:microphone", "mdi:microphone-off",
+      "mdi:microphone-variant", "mdi:microphone-variant-off", "mdi:camera", "mdi:camera-off", "mdi:webcam",
+      "mdi:webcam-off", "mdi:video", "mdi:video-off", "mdi:video-3d", "mdi:video-4k-box", "mdi:video-input-hdmi",
+      "mdi:video-input-component", "mdi:video-input-scart", "mdi:video-input-antenna", "mdi:videocam", "mdi:videocam-off",
+      "mdi:remote", "mdi:remote-tv", "mdi:remote-desktop", "mdi:remote-off", "mdi:gamepad-variant", "mdi:gamepad-circle",
+      "mdi:joystick", "mdi:joystick-variant", "mdi:controller-classic", "mdi:controller-xbox", "mdi:controller-ps",
+      "mdi:keyboard-settings", "mdi:keyboard-off", "mdi:keyboard-return", "mdi:keyboard-backspace",
+      "mdi:mouse-off", "mdi:mouse-move-down", "mdi:mouse-move-up", "mdi:numeric-0-box-multiple-outline",
+      "mdi:printer-pos", "mdi:printer-eye", "mdi:printer-settings", "mdi:printer-alert", "mdi:printer-off",
+      "mdi:usb-flash-drive", "mdi:usb-flash-drive-outline", "mdi:usb-port", "mdi:usb-c-port", "mdi:lightning-bolt",
+      "mdi:power", "mdi:power-plug", "mdi:power-plug-off", "mdi:power-socket", "mdi:power-socket-us",
+      "mdi:power-socket-eu", "mdi:power-socket-uk", "mdi:power-socket-au", "mdi:ethernet", "mdi:ethernet-cable",
+      "mdi:ethernet-cable-off", "mdi:network", "mdi:network-router", "mdi:network-switch", "mdi:network-strength-1",
+      "mdi:network-strength-2", "mdi:network-strength-3", "mdi:network-strength-4", "mdi:network-strength-off",
+      "mdi:access-point", "mdi:access-point-network", "mdi:wifi-lock", "mdi:wifi-lock-open", "mdi:wifi-marker",
+      "mdi:wifi-plus", "mdi:wifi-remove", "mdi:wifi-cog", "mdi:wifi-alert", "mdi:wifi-sync", "mdi:wifi-star",
+      "mdi:bluetooth-off", "mdi:bluetooth-settings", "mdi:bluetooth-transfer", "mdi:nfc", "mdi:nfc-search",
+      "mdi:nfc-tap", "mdi:sim", "mdi:sim-alert", "mdi:sim-off", "mdi:chip-off", "mdi:chip-plus",
+      "mdi:memory-card", "mdi:ssd", "mdi:harddisk-plus", "mdi:harddisk-remove", "mdi:harddisk-off",
+      "mdi:gpu", "mdi:fpga", "mdi:motherboard", "mdi:ram", "mdi:expansion-card", "mdi:usb-stick",
+      "mdi:dock-bottom", "mdi:dock-left", "mdi:dock-right", "mdi:dock-window", "mdi:charging", "mdi:battery-alert",
+      "mdi:battery-alert-variant", "mdi:battery-low", "mdi:battery-70", "mdi:battery-90", "mdi:battery-charging-10",
+      "mdi:battery-charging-50", "mdi:battery-charging-100", "mdi:battery-unknown", "mdi:battery-heart",
+      "mdi:battery-heart-outline", "mdi:battery-heart-variant", "mdi:code-json", "mdi:code-xml", "mdi:code-array",
+      "mdi:code-parentheses", "mdi:code-less-than", "mdi:code-greater-than", "mdi:code-not-equal", "mdi:code-equal",
+      "mdi:code-string", "mdi:code-function", "mdi:code-commit", "mdi:code-fork", "mdi:code-merge", "mdi:code-pull-request",
+      "mdi:codepen", "mdi:github", "mdi:git", "mdi:git-pull-request", "mdi:docker", "mdi:kubernetes", "mdi:jenkins",
+      "mdi:dev-to", "mdi:stack-overflow", "mdi:linux", "mdi:windows", "mdi:apple", "mdi:apple-keyboard-caps",
+      "mdi:apple-keyboard-command", "mdi:apple-keyboard-control", "mdi:apple-keyboard-option", "mdi:apple-keyboard-shift",
+      "mdi:apple-finder", "mdi:apple-safari", "mdi:ubuntu", "mdi:raspberry-pi", "mdi:arduino", "mdi:cloud",
+      "mdi:cloud-lock", "mdi:cloud-lock-outline", "mdi:cloud-question", "mdi:cloud-refresh", "mdi:cloud-remove",
+      "mdi:cloud-plus", "mdi:cloud-alert", "mdi:cloud-cog", "mdi:cloud-download-outline", "mdi:cloud-upload-outline",
+      "mdi:cloud-sync-outline", "mdi:cloud-done", "mdi:edge", "mdi:firefox", "mdi:chrome", "mdi:brave",
+      "mdi:vpn", "mdi:firewall", "mdi:security", "mdi:shield", "mdi:shield-lock", "mdi:shield-alert", "mdi:shield-check",
+      "mdi:antenna", "mdi:satellite", "mdi:satellite-uplink", "mdi:satellite-variant", "mdi:gps", "mdi:gps-off",
+      "mdi:gps-fixed", "mdi:gps-not-fixed", "mdi:radiobox-marked", "mdi:radiobox-blank", "mdi:toggle-switch",
+      "mdi:toggle-switch-off", "mdi:lightbulb", "mdi:lightbulb-on", "mdi:lightbulb-off", "mdi:led-on", "mdi:led-off",
+      "mdi:led-strip", "mdi:led-strip-variant", "mdi:light-recessed", "mdi:light-fluorescent", "mdi:light-ceiling",
+      "mdi:smart-card", "mdi:smart-card-reader", "mdi:smart-card-off", "mdi:bio", "mdi:fingerprint", "mdi:face-recognition",
+      "mdi:lock-pattern", "mdi:account-key", "mdi:key", "mdi:key-change", "mdi:key-link", "mdi:key-remove",
+      "mdi:key-star", "mdi:key-wireless", "mdi:barcode-scan", "mdi:qrcode-scan", "mdi:scanner-off",
+      "mdi:projector-screen-variant", "mdi:monitor-screenshot", "mdi:tablet-dashboard", "mdi:laptop-account",
+      "mdi:desktop-tower", "mdi:desktop-tower-monitor", "mdi:workstation", "mdi:virtual-machine", "mdi:cloud-vm",
+      "mdi:server-plus", "mdi:server-minus", "mdi:server-remove", "mdi:server-off", "mdi:server-security",
+      "mdi:database-alert", "mdi:database-check", "mdi:database-clock", "mdi:database-edit", "mdi:database-export",
+      "mdi:database-import", "mdi:database-lock", "mdi:database-marker", "mdi:database-minus", "mdi:database-off",
+      "mdi:database-refresh", "mdi:database-remove", "mdi:database-search-outline", "mdi:database-sync", "mdi:database-arrow-up",
+      "mdi:database-arrow-down", "mdi:api-off", "mdi:api-alert", "mdi:api-key", "mdi:webhook-off",
+      "mdi:console-line", "mdi:terminal-window", "mdi:command", "mdi:script", "mdi:script-text", "mdi:script-text-outline",
+      "mdi:script-outline", "mdi:application-braces", "mdi:application-cog", "mdi:application-edit", "mdi:application-export",
+      "mdi:application-import", "mdi:application-plus", "mdi:application-remove", "mdi:application-settings",
+      "mdi:application-variable", "mdi:file-code-outline", "mdi:file-document-code", "mdi:language-c", "mdi:language-cpp",
+      "mdi:language-csharp", "mdi:language-css3", "mdi:language-go", "mdi:language-html5", "mdi:language-java",
+      "mdi:language-javascript", "mdi:language-kotlin", "mdi:language-lua", "mdi:language-php", "mdi:language-python",
+      "mdi:language-r", "mdi:language-ruby", "mdi:language-swift", "mdi:language-typescript", "mdi:language-xaml",
+      "mdi:file-c", "mdi:file-cpp", "mdi:file-csharp", "mdi:file-go", "mdi:file-java", "mdi:file-js",
+      "mdi:file-json", "mdi:file-php", "mdi:file-py", "mdi:file-rb", "mdi:file-ts", "mdi:file-xml", "mdi:file-yaml",
+      "fa:laptop-code", "fa:laptop-file", "fa:laptop-medical", "fa:tablet-screen-button", "fa:mobile-screen-button",
+      "fa:mobile", "fa:mobile-retro", "fa:mobile-button", "fa:watch", "fa:smartwatch", "fa:apple-whole",
+      "fa:apple-alt", "fa:windows", "fa:linux", "fa:android", "fa:ubuntu", "fa:raspberry-pi", "fa:arduino",
+      "fa:server", "fa:database", "fa:cloud", "fa:cloud-arrow-up", "fa:cloud-arrow-down", "fa:cloud-meatball",
+      "fa:cloud-sun", "fa:cloud-rain", "fa:cloud-showers-heavy", "fa:cloud-bolt", "fa:cloud-sun-rain", "fa:cloud-moon",
+      "fa:bluetooth", "fa:bluetooth-n", "fa:wifi-3", "fa:wifi-2", "fa:wifi-1", "fa:wifi-slash", "fa:signal",
+      "fa:signal-5", "fa:signal-4", "fa:signal-3", "fa:signal-2", "fa:signal-1",  "fa:ethernet",
+      "fa:globe", "fa:globe-americas", "fa:globe-europe", "fa:globe-asia", "fa:globe-africa", "fa:globe-oceania",
+      "fa:antenna-bars", "fa:antenna-bars-5", "fa:antenna-bars-4", "fa:antenna-bars-3",
+      "fa:antenna-bars-2", "fa:antenna-bars-1", "fa:antenna-bars-slash", "fa:power-off", "fa:power-off", "fa:plug-circle-bolt",
+      "fa:plug-circle-exclamation", "fa:plug-circle-minus", "fa:plug-circle-plus", "fa:plug-circle-xmark", "fa:plug-circle-check",
+      "fa:usb", "fa:usb-drive", "fa:memory", "fa:microchip", "fa:sd-card", "fa:sim-card", "fa:micro-sim-card",
+      "fa:nano-sim-card", "fa:esim", "fa:hard-drive", "fa:hard-drive-compact", "fa:hard-drive-alt", "fa:hdd",
+      "fa:ssd", "fa:server-rack", "fa:server-alt", "fa:cpu", "fa:gpu-card", "fa:motherboard", "fa:ram", "fa:chip",
+      "fa:keyboard", "fa:keyboard-down", "fa:keyboard-up", "fa:mouse-pointer", "fa:mouse-alt", "fa:headphones",
+      "fa:headphones-simple", "fa:headset", "fa:microphone",
+      "fa:microphone-slash", "fa:camera", "fa:camera-retro", "fa:camera-alt", "fa:video",
+      "fa:video-slash", "fa:video-camera", "fa:video-plus", "fa:video-minus", "fa:projector", "fa:projector-screen",
+      "fa:tv", "fa:television", "fa:desktop", "fa:desktop-alt", "fa:laptop", "fa:laptop-house", "fa:game-console-handheld",
+      "fa:gamepad", "fa:joystick", "fa:print", "fa:print-slash", "fa:fax", "fa:scanner", "fa:scanner-image",
+      "fa:scanner-gun", "fa:barcode", "fa:barcode-read", "fa:barcode-scan", "fa:qrcode", "fa:qrcode-scan",
+      "fa:lightbulb", "fa:lightbulb-on", "fa:lightbulb-slash", "fa:led-on", "fa:led-off", "fa:toggle-on", "fa:toggle-off",
+      "fa:toggle-large-on", "fa:toggle-large-off", "fa:power-off", "fa:power-off", "fa:battery-empty", "fa:battery-0",
+      "fa:battery-1", "fa:battery-2", "fa:battery-3", "fa:battery-4", "fa:battery-5", "fa:battery-slash",
+      "fa:bolt", "fa:lightning-bolt", "fa:plug", "fa:plug-alt", "fa:ethernet-alt", "fa:wifi-alt", "fa:bluetooth-alt",
+      "fa:cloud-upload", "fa:cloud-download", "fa:cloud-sync", "fa:cloud-check", "fa:cloud-exclamation", "fa:cloud-question",
+      "fa:api", "fa:code", "fa:code-branch", "fa:code-commit", "fa:code-compare", "fa:code-merge", "fa:code-pull-request",
+      "fa:code-fork", "fa:terminal", "fa:console", "fa:command", "fa:script", "fa:file-code", "fa:file-csv",
+      "fa:file-excel", "fa:file-pdf", "fa:file-word", "fa:docker", "fa:kubernetes", "fa:jenkins", "fa:github",
+      "fa:github-alt", "fa:git-alt", "fa:git", "fa:git-square", "fa:dev", "fa:stack-overflow", "fa:js", "fa:node-js",
+      "fa:python", "fa:java", "fa:php", "fa:html5", "fa:css3", "fa:react", "fa:angular", "fa:vuejs", "fa:sass",
+      "fa:bootstrap", "fa:aws", "fa:google", "fa:apple", "fa:microsoft", "fa:firefox", "fa:chrome", "fa:safari",
+      "fa:edge", "fa:brave", "fa:opera", "fa:vivaldi", "fa:yarn", "fa:npm", "fa:gitlab", "fa:bitbucket", "fa:atlassian",
+      "fa:jira", "fa:trello", "fa:slack", "fa:zoom", "fa:teams", "fa:vpn", "fa:firewall", "fa:shield", "fa:shield-alt",
+      "fa:shield-halved", "fa:shield-check", "fa:shield-cat", "fa:fingerprint", "fa:face-recognition", "fa:unlock",
+      "fa:unlock-keyhole", "fa:lock", "fa:lock-open", "fa:key", "fa:keys", "fa:smart-card", "fa:credit-card",
+      "fa:id-card", "fa:address-card", "fa:passport", "fa:biohazard", "fa:bio", "fa:barcode-alt", "fa:box",
+      "fa:boxes", "fa:box-open", "fa:cube", "fa:cubes", "fa:package", "fa:packaging", "fa:archive", "fa:file-archive",
+      "fa:chip", "fa:chip-alt", "fa:sim-card", "fa:sensor", "fa:sensor-cloud", "fa:thermometer", "fa:thermometer-half",
+      "fa:temperature-high", "fa:temperature-low", "fa:fan", "fa:fan-table", "fa:air-conditioner", "fa:water",
+      "fa:tint", "fa:tint-slash", "fa:droplet", "fa:droplet-slash", "fa:humidity", "fa:wind", "fa:wind-warning",
+      "fa:smog", "fa:smoke", "fa:fire", "fa:fire-flame-curved", "fa:fire-extinguisher", "fa:water-ladder",
+      "fa:water-arrow-down", "fa:water-arrow-up", "fa:solar-panel", "fa:wind-turbine", "fa:oil-well", "fa:oil-can",
+      "fa:oil-can-alt", "fa:gas-pump", "fa:gas-pump-slash", "fa:car-battery", "fa:battery-car", "fa:car-bolt",
+      "fa:car-on", "fa:car-off", "fa:car-crash", "fa:car-rear", "fa:truck", "fa:truck-fast", "fa:truck-field",
+      "fa:truck-medical", "fa:truck-moving", "fa:truck-pickup", "fa:truck-ramp-box", "fa:van-shuttle", "fa:motorcycle",
+      "fa:bicycle", "fa:person-biking", "fa:person-running", "fa:person-walking", "fa:person", "fa:user",
+      "fa:user-tie", "fa:user-gear", "fa:user-cog", "fa:user-secret", "fa:user-astronaut", "fa:user-ninja",
+      "fa:user-alien", "fa:robot", "fa:android", "fa:drone", "fa:drone-alt", "fa:helicopter", "fa:plane",
+      "fa:plane-up", "fa:plane-slash", "fa:rocket", "fa:rocket-launch",
+      "fa:space-shuttle", "fa:moon", "fa:moon-stars", "fa:sun", "fa:sun-bright", "fa:star", "fa:star-half",
+      "fa:star-half-stroke", "fa:star-and-crescent", "fa:atom", "fa:flask", "fa:test-tube", "fa:vial", "fa:vial-circle-check",
+      "fa:vial-virus", "fa:mortar-pestle", "fa:pills", "fa:syringe", "fa:bandage", "fa:prescription", "fa:prescription-bottle",
+      "fa:prescription-b bottle-alt", "fa:band-aid", "fa:heart", "fa:heart-pulse", "fa:heartbeat", "fa:lungs",
+      "fa:lungs-virus", "fa:liver", "fa:brain", "fa:tooth", "fa:ear", "fa:eye", "fa:eye-dropper", "fa:eye-slash",
+      "fa:eyes", "fa:glasses", "fa:mask", "fa:mask-face", "fa:mask-ventilator", "fa:head-side-cough", "fa:head-side-cough-slash",
+      "fa:head-side-mask", "fa:head-side-virus", "fa:head-side-brain", "fa:head-side-medical", "fa:head-side-heart",
+      "fa:head-side-gear", "fa:head-side-virus", "fa:head-side-user", "fa:head-side-cough"
+    ],
+
+    "Transportation & Travel": [
+      "mdi:airplane", "mdi:car", "mdi:bus", "mdi:train", "mdi:bike", "mdi:walk", "mdi:run",
+      "mdi:subway", "mdi:ferry", "mdi:ship", "mdi:truck", "mdi:taxi", "mdi:scooter",
+      "mdi:airplane-takeoff", "mdi:airplane-landing", "mdi:helicopter", "mdi:rocket",
+      "mdi:car-side", "mdi:car-sports", "mdi:car-electric", "mdi:ev-station", "mdi:gas-station",
+      "mdi:bus-school", "mdi:train-car", "mdi:tram", "mdi:bike-fast", "mdi:motorbike",
+      "mdi:skateboard", "mdi:roller-skate", "mdi:run-fast", "mdi:human-male", "mdi:human-female",
+      "mdi:subway-variant", "mdi:train-variant", "mdi:ferry-outline", "mdi:sail-boat",
+      "mdi:ship-wheel", "mdi:anchor", "mdi:truck-fast", "mdi:truck-trailer", "mdi:van-utility",
+      "mdi:taxi-outline", "mdi:rickshaw", "mdi:parking", "mdi:traffic-light", "mdi:road",
+      "mdi:map", "mdi:compass", "mdi:navigation", "mdi:location", "mdi:pin", "mdi:map-marker",
+      "fa:plane", "fa:car", "fa:bus", "fa:train", "fa:bicycle", "fa:walking", "fa:motorcycle",
+      "fa:subway", "fa:ship", "fa:truck", "fa:taxi", "fa:helicopter", "fa:rocket",
+      "fa:shuttle-van", "fa:tractor", "fa:trailer", "fa:road", "fa:map", "fa:compass",
+      "fa:location-arrow", "fa:map-marker-alt", "fa:route", "fa:directions",
+
+      // --- Newly Added Icons ---
+      "mdi:airplane-clock", "mdi:airplane-alert", "mdi:airplane-check", "mdi:airplane-cog", "mdi:airplane-edit",
+      "mdi:airplane-marker", "mdi:airplane-minus", "mdi:airplane-off", "mdi:airplane-plus", "mdi:airplane-remove",
+      "mdi:airplane-search", "mdi:airport", "mdi:airport-terminal", "mdi:boarding-pass", "mdi:luggage",
+      "mdi:luggage-variant", "mdi:suitcase", "mdi:suitcase-rolling", "mdi:ticket", "mdi:ticket-confirmation",
+      "mdi:ticket-outline", "mdi:ticket-percent", "mdi:passport", "mdi:passport-biometric", "mdi:visa",
+      "mdi:flight-takeoff", "mdi:flight-land", "mdi:flight", "mdi:flight-class-economy", "mdi:flight-class-business",
+      "mdi:flight-class-first", "mdi:travel", "mdi:travel-explore", "mdi:globe", "mdi:globe-model",
+      "mdi:earth", "mdi:earth-box", "mdi:earth-off", "mdi:binoculars", "mdi:camera-iris", "mdi:camera-timer",
+      "mdi:camera-off",  "mdi:hotel", "mdi:bed", "mdi:bed-king", "mdi:bed-double", "mdi:bed-empty",
+      "mdi:bed-outline", "mdi:sofa", "mdi:room-service", "mdi:door", "mdi:door-open", "mdi:door-closed", "mdi:doorbell",
+      "mdi:car-door", "mdi:car-key", "mdi:car-lock", "mdi:car-wash", "mdi:car-repair", "mdi:car-brake-abs",
+      "mdi:car-brake-alert", "mdi:car-cruise-control", "mdi:car-defrost-front", "mdi:car-defrost-rear", "mdi:car-door-lock",
+      "mdi:car-electric-outline", "mdi:car-hatchback", "mdi:car-limousine", "mdi:car-pickup", "mdi:car-seat",
+      "mdi:car-shift-pattern", "mdi:car-tire-alert", "mdi:car-traction-control", "mdi:car-wash", "mdi:car-windshield",
+      "mdi:car-windshield-outline", "mdi:garage", "mdi:garage-open", "mdi:garage-alert", "mdi:car-convertible",
+      "mdi:car-estate", "mdi:car-off", "mdi:car-search", "mdi:car-settings", "mdi:car-speed-limiter", "mdi:car-turbocharger",
+      "mdi:car-wash", "mdi:truck-check", "mdi:truck-delivery", "mdi:truck-fast-outline", "mdi:truck-minus",
+      "mdi:truck-plus", "mdi:truck-remove", "mdi:truck-snowflake", "mdi:van-passenger", "mdi:van-shuttle",
+      "mdi:bicycle-basket", "mdi:bicycle-electric", "mdi:scooter-electric", "mdi:skate", "mdi:skateboard-off",
+      "mdi:rollerblade", "mdi:wheelchair", "mdi:wheelchair-accessibility", "mdi:human-wheelchair", "mdi:stroller",
+      "mdi:pedestrian", "mdi:crosswalk", "mdi:zebra-crossing", "mdi:traffic-cone", "mdi:traffic-light-off",
+      "mdi:traffic-light-green", "mdi:traffic-light-red", "mdi:traffic-light-yellow", "mdi:road-variant", "mdi:speedometer",
+      "mdi:speedometer-slow", "mdi:speedometer-medium", "mdi:speedometer-fast", "mdi:toll", "mdi:bridge", "mdi:tunnel",
+      "mdi:highway", "mdi:roundabout", "mdi:stop-sign", "mdi:yield-sign", "mdi:parking-meter", "mdi:parking-outline",
+      "mdi:ticket-transport", "mdi:ticket-transport-outline", "mdi:transit-connection", "mdi:transit-connection-variant",
+      "mdi:transit-detour", "mdi:transit-skip", "mdi:transit-transfer", "mdi:transit-variant", "mdi:railway",
+      "mdi:railway-light", "mdi:tram-side", "mdi:bus-articulated-end", "mdi:bus-articulated-front", "mdi:bus-double-decker",
+      "mdi:bus-multiple", "mdi:bus-stop", "mdi:bus-stop-covered", "mdi:train-arrival", "mdi:train-departure",
+      "mdi:train-car-passenger", "mdi:train-car-passenger-door", "mdi:train-car-passenger-door-open", "mdi:train-car-passenger-variant",
+      "mdi:ferry-alert", "mdi:ferry-boat", "mdi:yacht", "mdi:rowing", "mdi:canoe", "mdi:kayak", "mdi:sail-boat-sink",
+      "mdi:ship-alert", "mdi:ship-dock", "mdi:ship-wreck", "mdi:anchor-off", "mdi:buoy", "mdi:buoy-marker",
+      "mdi:lifebuoy", "mdi:life-preserver", "mdi:helicopter-off", "mdi:helipad", "mdi:rocket-launch", "mdi:rocket-outline",
+      "mdi:space-station", "mdi:astronaut", "mdi:moon-waning-crescent", "mdi:moon-waxing-crescent", "mdi:moon-first-quarter",
+      "mdi:moon-full", "mdi:moon-last-quarter", "mdi:moon-new", "mdi:moon-waning-gibbous", "mdi:moon-waxing-gibbous",
+      "mdi:sun", "mdi:sun-compass", "mdi:compass-off", "mdi:compass-outline", "mdi:compass-rose", "mdi:satellite-variant",
+      "mdi:gps", "mdi:gps-off", "mdi:gps-fixed", "mdi:gps-not-fixed", "mdi:map-clock", "mdi:map-clock-outline",
+      "mdi:map-legend", "mdi:map-outline", "mdi:map-plus", "mdi:map-minus", "mdi:map-remove", "mdi:map-search",
+      "mdi:map-search-outline", "mdi:mapbox", "mdi:google-maps", "mdi:google-earth", "mdi:layers", "mdi:layers-triple",
+      "mdi:layers-triple-outline", "mdi:layer-plus", "mdi:layer-minus", "mdi:layer-remove", "mdi:pin-off", "mdi:pin-off-outline",
+      "mdi:pin-outline", "mdi:pin-range", "mdi:pin-distance", "mdi:location-enter", "mdi:location-exit", "mdi:location-off",
+      "mdi:location-searching", "mdi:map-marker-alert", "mdi:map-marker-alert-outline", "mdi:map-marker-check",
+      "mdi:map-marker-check-outline", "mdi:map-marker-circle", "mdi:map-marker-distance", "mdi:map-marker-minus",
+      "mdi:map-marker-minus-outline", "mdi:map-marker-multiple", "mdi:map-marker-multiple-outline", "mdi:map-marker-off",
+      "mdi:map-marker-off-outline", "mdi:map-marker-outline", "mdi:map-marker-path", "mdi:map-marker-plus",
+      "mdi:map-marker-plus-outline", "mdi:map-marker-question", "mdi:map-marker-question-outline", "mdi:map-marker-radius",
+      "mdi:map-marker-remove", "mdi:map-marker-remove-outline", "mdi:map-marker-remove-variant", "mdi:map-marker-star",
+      "mdi:map-marker-star-outline", "mdi:navigation-outline", "mdi:navigation-variant", "mdi:navigation-off",
+      "fa:plane-departure", "fa:plane-arrival", "fa:plane-up", "fa:plane-slash", "fa:plane-circle-check",
+      "fa:plane-circle-exclamation", "fa:plane-circle-xmark", "fa:plane-lock", "fa:jet-fighter", "fa:helicopter-symbol",
+      "fa:car-burst", "fa:car-crash", "fa:car-battery", "fa:car-on", "fa:car-rear", "fa:car-tunnel", "fa:car-side",
+      "fa:car-tilt", "fa:car-wash", "fa:car-mechanic", "fa:car-building", "fa:truck-field", "fa:truck-field-un",
+      "fa:truck-medical", "fa:truck-moving", "fa:truck-pickup", "fa:truck-ramp-box", "fa:truck-fast", "fa:vans-shuttle",
+      "fa:bus-simple", "fa:train-subway", "fa:train-tram", "fa:train-subway-tunnel", "fa:ship-wheel", "fa:ferry",
+      "fa:sailboat", "fa:anchor", "fa:life-ring", "fa:life-saver", "fa:buoy", "fa:rocket-launch", "fa:space-station",
+      "fa:astronaut", "fa:moon", "fa:moon-stars", "fa:sun", "fa:star-and-crescent", "fa:globe", "fa:globe-americas",
+      "fa:globe-europe", "fa:globe-asia", "fa:globe-africa", "fa:globe-oceania", "fa:map-pin", "fa:thumbtack",
+      "fa:location-dot", "fa:location-crosshairs", "fa:location-pin", "fa:location-pin-slash", "fa:compass-drafting",
+      "fa:route", "fa:route-highway", "fa:route-interstate", "fa:road-barrier", "fa:road-bridge", "fa:road-circle-check",
+      "fa:road-circle-exclamation", "fa:road-circle-xmark", "fa:road-lock", "fa:traffic-cone", "fa:stop", "fa:stop-circle",
+      "fa:stopwatch", "fa:hourglass", "fa:hourglass-start", "fa:hourglass-half", "fa:hourglass-end", "fa:clock",
+      "fa:calendar-day", "fa:calendar-week", "fa:calendar", "fa:passport", "fa:id-card", "fa:ticket", "fa:ticket-simple",
+      "fa:ticket-alt", "fa:luggage-cart", "fa:luggage-rolling", "fa:suitcase", "fa:suitcase-rolling", "fa:briefcase",
+      "fa:hotel", "fa:bed", "fa:bed-pulse", "fa:shower", "fa:spa", "fa:umbrella-beach", "fa:island-tropical",
+      "fa:mountain", "fa:mountain-city", "fa:mountain-sun", "fa:hill-avalanche", "fa:hill-rockslide", "fa:tree",
+      "fa:tree-city", "fa:landmark", "fa:landmark-flag", "fa:landmark-dome", "fa:monument", "fa:archway", "fa:bridge",
+      "fa:bridge-water", "fa:tunnel", "fa:road", "fa:road-spikes", "fa:road-circle-check", "fa:road-circle-xmark",
+      "fa:road-lock", "fa:traffic-light", "fa:traffic-cone", "fa:parking", "fa:parking-slash", "fa:gas-pump",
+      "fa:gas-pump-slash", "fa:charging-station", "fa:plug", "fa:plug-circle-bolt", "fa:plug-circle-check",
+      "fa:plug-circle-exclamation", "fa:plug-circle-minus", "fa:plug-circle-plus", "fa:plug-circle-xmark",
+      "fa:battery-full", "fa:battery-three-quarters", "fa:battery-half", "fa:battery-quarter", "fa:battery-empty",
+      "fa:bolt", "fa:lightning-bolt", "fa:car-bolt", "fa:motorcycle", "fa:bicycle", "fa:person-biking", "fa:person-skiing",
+      "fa:person-skiing-nordic", "fa:person-snowboarding", "fa:person-swimming", "fa:person-walking", "fa:person-hiking",
+      "fa:person-running", "fa:person-scooter", "fa:person-skating", "fa:person-skating-hockey", "fa:skateboard",
+      "fa:wheelchair", "fa:wheelchair-move", "fa:accessible-icon", "fa:universal-access", "fa:signs-post",
+      "fa:map-signs", "fa:sign-hanging", "fa:signs-post", "fa:directions", "fa:directions-straight", "fa:directions-turn-right",
+      "fa:directions-turn-left", "fa:directions-fork", "fa:u-turn", "fa:rotate-left", "fa:rotate-right", "fa:arrow-turn-right",
+      "fa:arrow-turn-down", "fa:compress", "fa:expand", "fa:maximize", "fa:minimize", "fa:map-location", "fa:map-location-dot",
+      "fa:globe-asia", "fa:globe-europe", "fa:globe-americas", "fa:radar",
+      "fa:person-rays", "fa:star-of-life", "fa:head-side-virus", "fa:walking", "fa:person-walking-with-cane",
+      "fa:blind", "fa:person-cane", "fa:person-dots-from-line", "fa:people-pulling", "fa:people-arrows",
+      "fa:caravan", "fa:rv", "fa:campground", "fa:archway", "fa:door-open", "fa:door-closed", "fa:stairs",
+      "fa:escalator", "fa:elevator", "fa:people-carry-box", "fa:dolly", "fa:dolly-flatbed", "fa:pallet", "fa:box",
+      "fa:boxes-stacked", "fa:box-archive", "fa:box-open", "fa:box-taped", "fa:package", "fa:parachute-box",
+      "fa:shipping-fast", "fa:truck-plane", "fa:plane-circle-exclamation", "fa:plane-up", "fa:plane-engines",
+      "fa:jet-fighter-up", "fa:helicopter-turning", "fa:ship-bow", "fa:life-ring", "fa:anchor-circle-check",
+      "fa:anchor-circle-exclamation", "fa:anchor-circle-xmark", "fa:anchor-lock"
+    ],
+
+    "Food & Dining": [
+      "mdi:pizza", "mdi:coffee", "mdi:food", "mdi:restaurant", "mdi:beer", "mdi:glass-wine",
+      "mdi:silverware", "mdi:cake", "mdi:ice-cream", "mdi:hamburger", "mdi:fruit-apple",
+      "mdi:tea", "mdi:bottle", "mdi:food-fork-drink", "mdi:pot", "mdi:pot-steam",
+      "mdi:cup", "mdi:cup-water", "mdi:glass-cocktail", "mdi:glass-mug", "mdi:beer-outline",
+      "mdi:silverware-fork", "mdi:silverware-spoon", "mdi:silverware-fork-knife",
+      "mdi:chef-hat", "mdi:grill", "mdi:stove", "mdi:microwave", "mdi:fridge",
+      "mdi:blender", "mdi:toaster", "mdi:kettle", "mdi:rice", "mdi:noodles",
+      "mdi:egg", "mdi:fish", "mdi:food-steak", "mdi:food-drumstick", "mdi:carrot",
+      "mdi:corn", "mdi:chili", "mdi:fruit-grapes", "mdi:fruit-watermelon", "mdi:fruit-citrus",
+      "mdi:bread-slice", "mdi:baguette", "mdi:pretzel", "mdi:cookie", "mdi:cupcake",
+      "fa:pizza-slice", "fa:coffee", "fa:utensils", "fa:beer", "fa:wine-glass", "fa:hamburger",
+      "fa:ice-cream", "fa:apple-alt", "fa:lemon", "fa:pepper-hot", "fa:carrot",
+      "fa:drumstick-bite", "fa:fish", "fa:bacon", "fa:cheese", "fa:egg", "fa:bread-slice",
+      "fa:cookie", "fa:birthday-cake", "fa:mug-hot", "fa:blender", "fa:mortar-pestle",
+
+      // --- Newly Added Icons ---
+      "mdi:avocado", "mdi:banana", "mdi:blueberry", "mdi:cherry", "mdi:coconut",
+      "mdi:cranberry", "mdi:eggplant", "mdi:garlic", "mdi:ginger", "mdi:kiwi",
+      "mdi:leek", "mdi:lettuce", "mdi:mushroom", "mdi:onion", "mdi:orange",
+      "mdi:pear", "mdi:pepper", "mdi:pineapple", "mdi:pumpkin", "mdi:radish",
+      "mdi:rhubarb", "mdi:strawberry", "mdi:tomato", "mdi:watermelon", "mdi:zucchini",
+      "mdi:almond", "mdi:cashew", "mdi:peanut", "mdi:walnut", "mdi:olive",
+      "mdi:sushi", "mdi:ramen", "mdi:hotdog", "mdi:taco", "mdi:burrito",
+      "mdi:sandwich", "mdi:donut", "mdi:croissant", "mdi:bagel", "mdi:pancakes",
+      "mdi:waffle", "mdi:pie", "mdi:pie-chart", "mdi:doughnut", "mdi:marshmallow",
+      "mdi:honey", "mdi:syrup", "mdi:jam", "mdi:butter", "mdi:milk",
+      "mdi:yogurt", "mdi:kebab", "mdi:meat", "mdi:poultry", "mdi:sausage",
+      "mdi:bacon", "mdi:cheese", "mdi:cheese-off", "mdi:cheese-wedge", "mdi:yogurt-off",
+      "mdi:spoon", "mdi:knife", "mdi:knife-military", "mdi:cutlery", "mdi:dining",
+      "mdi:table-chair", "mdi:chair-rolling", "mdi:sofa-single", "mdi:bar", "mdi:barbecue",
+      "mdi:oven", "mdi:air-fryer", "mdi:slow-cooker", "mdi:juicer", "mdi:coffeemaker",
+      "mdi:espresso", "mdi:coffee-off", "mdi:coffee-to-go", "mdi:coffee-off-outline",
+      "mdi:tea-outline", "mdi:tea-coffee", "mdi:glass-flute", "mdi:glass-tulip",
+      "mdi:glass-whiskey", "mdi:glass-whiskey-off", "mdi:glass-pint", "mdi:glass-pint-outline",
+      "mdi:glass-mug-variant", "mdi:mug", "mdi:mug-off", "mdi:mug-hot", "mdi:mug-hot-outline",
+      "mdi:bottle-wine", "mdi:bottle-soda", "mdi:bottle-soda-classic", "mdi:bottle-tonic",
+      "mdi:can", "mdi:can-outline", "mdi:water", "mdi:water-off", "mdi:water-outline",
+      "mdi:soda", "mdi:juice", "mdi:shake", "mdi:smoothie", "mdi:energy-drink",
+      "mdi:cocktail", "mdi:cocktail-off", "mdi:food-off", "mdi:food-apple", "mdi:food-croissant",
+      "mdi:food-donut", "mdi:food-fries", "mdi:food-halal", "mdi:food-kosher", "mdi:food-off",
+      "mdi:food-variant", "mdi:food-variant-off", "mdi:food-drumstick-off", "mdi:food-steak-off",
+      "mdi:fruit-cherries", "mdi:fruit-pineapple", "mdi:fruit-grape", "mdi:fruit-orange",
+      "mdi:fruit-pear", "mdi:fruit-banana", "mdi:fruit-mango", "mdi:fruit-kiwi",
+      "mdi:fruit-lemon", "mdi:fruit-lime", "mdi:fruit-pomegranate", "mdi:fruit-raspberry",
+      "mdi:fruit-strawberry", "mdi:fruit-tangerine", "mdi:fruit-avocado", "mdi:fruit-coconut",
+      "mdi:fruit-cranberry", "mdi:fruit-blueberry", "mdi:fruit-blackberry", "mdi:fruit-fig",
+      "mdi:fruit-grapefruit", "mdi:vegetable", "mdi:turnip", "mdi:squash", "mdi:asparagus",
+      "mdi:artichoke", "mdi:broccoli", "mdi:cauliflower", "mdi:celery", "mdi:cucumber",
+      "mdi:greens", "mdi:kale", "mdi:okra", "mdi:peas", "mdi:potato", "mdi:pumpkin",
+      "mdi:spinach", "mdi:sweet-potato", "mdi:yam", "mdi:herb", "mdi:basil",
+      "mdi:cilantro", "mdi:dill", "mdi:parsley", "mdi:rosemary", "mdi:thyme",
+      "mdi:salt", "mdi:pepper-off", "mdi:spice", "mdi:seasoning", "mdi:sauce",
+      "mdi:soy-sauce", "mdi:mustard", "mdi:ketchup", "mdi:mayonnaise", "mdi:vinegar",
+      "mdi:oil", "mdi:olive-oil", "mdi:cooking", "mdi:cook", "mdi:chef-hat-outline",
+      "mdi:restaurant-menu", "mdi:menu", "mdi:menu-open", "mdi:takeout-box", "mdi:takeout-box-outline",
+      "mdi:food-takeout-box", "mdi:food-takeout-box-outline", "mdi:delivery", "mdi:food-drumstick",
+      "mdi:food-drumstick-off", "mdi:food-off", "mdi:food-plus", "mdi:food-minus", "mdi:food-refresh",
+      "mdi:food-search", "mdi:food-variant", "mdi:food-variant-plus", "mdi:food-variant-minus",
+      "mdi:food-variant-remove", "mdi:food-variant-alert", "mdi:food-variant-check",
+      "fa:apple-whole", "fa:bananas", "fa:berry", "fa:blueberries", "fa:cherries",
+      "fa:coconut", "fa:cranberries", "fa:grapes", "fa:kiwi-fruit", "fa:lemon",
+      "fa:lime", "fa:mango", "fa:orange", "fa:peaches", "fa:pear", "fa:pineapple",
+      "fa:plum", "fa:pomegranate", "fa:raspberries", "fa:strawberries", "fa:watermelon",
+      "fa:avocado", "fa:pepper", "fa:bell-pepper", "fa:hot-pepper", "fa:chili-pepper",
+      "fa:garlic", "fa:ginger", "fa:onion", "fa:tomato", "fa:carrot", "fa:corn",
+      "fa:eggplant", "fa:mushroom", "fa:potato", "fa:sweet-potato", "fa:asparagus",
+      "fa:broccoli", "fa:cauliflower", "fa:cucumber", "fa:celery", "fa:lettuce",
+      "fa:spinach", "fa:kale", "fa:olives", "fa:peanuts", "fa:almond", "fa:walnut",
+      "fa:cheese", "fa:cheese-swiss", "fa:cheeseburger", "fa:hotdog", "fa:hot-dog",
+      "fa:taco", "fa:burrito", "fa:sandwich", "fa:burger", "fa:bacon", "fa:drumstick-bite",
+      "fa:fish-fins", "fa:shrimp", "fa:squid", "fa:octopus", "fa:lobster", "fa:crab",
+      "fa:cuttlefish", "fa:meat", "fa:drumsticks", "fa:chicken", "fa:cow", "fa:pig",
+      "fa:duck", "fa:turkey", "fa:egg-fried", "fa:egg-whisk", "fa:egg-cooked", "fa:egg-off",
+      "fa:bread-slice", "fa:loaf", "fa:baguette", "fa:pretzel", "fa:bagel", "fa:croissant",
+      "fa:donut", "fa:doughnut", "fa:cupcake", "fa:cookie-bite", "fa:cookies", "fa:cake",
+      "fa:cake-candles", "fa:birthday-cake", "fa:ice-cream-cone", "fa:ice-cream-scoop",
+      "fa:ice-cream-bowl", "fa:pie", "fa:pie-chart", "fa:pizza-slice", "fa:pizza", "fa:hamburger",
+      "fa:hotdog", "fa:sandwich", "fa:taco", "fa:burrito", "fa:ramen", "fa:sushi",
+      "fa:utensil-spoon", "fa:utensil-knife", "fa:utensils-slash", "fa:fork-knife", "fa:fork",
+      "fa:knife", "fa:spoon", "fa:spoon-soup", "fa:chopsticks", "fa:chopsticks-alt",
+      "fa:plate-wheat", "fa:plate-utensils", "fa:plate", "fa:bowl-rice", "fa:bowl-spoon",
+      "fa:bowl-food", "fa:bowl-hot", "fa:bowl-steam", "fa:bowl-salad", "fa:salad",
+      "fa:leaf", "fa:leafy-green", "fa:sprout", "fa:seedling", "fa:plant-wilt",
+      "fa:coffee-beans", "fa:coffee-pot", "fa:mug-marshmallows", "fa:mug-tea", "fa:tea-bag",
+      "fa:wine-bottle", "fa:wine-glass-alt", "fa:wine-glass-empty", "fa:beer-mug", "fa:beer-mug-empty",
+      "fa:beer-bottle", "fa:whiskey-glass", "fa:martini-glass", "fa:martini-glass-citrus",
+      "fa:martini-glass-empty", "fa:champagne-glasses", "fa:glass-whiskey", "fa:glass-martini",
+      "fa:glass-citrus", "fa:soda-can", "fa:water-ladder", "fa:water", "fa:tint",
+      "fa:tint-slash", "fa:droplet", "fa:droplet-slash", "fa:lemonade", "fa:juice",
+      "fa:smoothie", "fa:energy-shot", "fa:milk", "fa:yogurt", "fa:butter", "fa:honey-pot",
+      "fa:jar", "fa:jar-wheat", "fa:salt-shaker", "fa:pepper-shaker", "fa:oil-well",
+      "fa:oil-can", "fa:vial", "fa:vial-virus", "fa:test-tube", "fa:flask", "fa:flask-vial",
+      "fa:mortar-pestle", "fa:blender", "fa:blender-phone", "fa:mixer", "fa:food-blender",
+      "fa:oven", "fa:microwave", "fa:toilet-paper", "fa:refrigerator", "fa:fridge",
+      "fa:freezer", "fa:stove", "fa:fire-burner", "fa:grill", "fa:barbecue", "fa:campfire",
+      "fa:fire", "fa:fire-flame-curved", "fa:smoking", "fa:smoking-ban", "fa:utensils",
+      "fa:utensils-alt", "fa:cutlery", "fa:fork-knife", "fa:spoon", "fa:knife", "fa:table",
+      "fa:chair", "fa:couch", "fa:bed", "fa:hotel", "fa:restroom", "fa:toilet", "fa:shower",
+      "fa:bath", "fa:hot-tub-person", "fa:spa", "fa:swimmer", "fa:person-swimming",
+      "fa:person-drowning", "fa:fish", "fa:fish-bones", "fa:frog", "fa:paw", "fa:bone",
+      "fa:dog", "fa:cat", "fa:crow", "fa:dove", "fa:feather", "fa:feather-alt",
+      "fa:leaf", "fa:leaf-heart", "fa:leaf-maple", "fa:leaf-oak", "fa:seedling",
+      "fa:sprout", "fa:plant-wilt", "fa:recycle", "fa:trash", "fa:trash-alt", "fa:trash-can",
+      "fa:recycle-alt", "fa:compost", "fa:organic", "fa:eco", "fa:earth-americas",
+      "fa:earth-europe", "fa:earth-asia", "fa:globe", "fa:store", "fa:store-slash",
+      "fa:cart-shopping", "fa:cart-plus", "fa:cart-arrow-down", "fa:box", "fa:boxes",
+      "fa:box-open", "fa:box-archive", "fa:box-taped", "fa:package", "fa:parachute-box",
+      "fa:delivery-truck", "fa:truck-fast", "fa:truck", "fa:bicycle", "fa:motorcycle",
+      "fa:person-biking", "fa:person-running", "fa:person-walking", "fa:child", "fa:baby",
+      "fa:baby-carriage", "fa:wheelchair", "fa:wheelchair-move", "fa:accessible-icon",
+      "fa:universal-access", "fa:sign-language", "fa:deaf", "fa:blind", "fa:person",
+      "fa:user", "fa:user-friends", "fa:users", "fa:users-gear", "fa:users-slash",
+      "fa:person-digging", "fa:person-dress", "fa:person-hiking", "fa:person-praying",
+      "fa:person-breastfeeding", "fa:person-shelter", "fa:person-rays", "fa:star-of-life",
+      "fa:head-side-virus", "fa:head-side-cough", "fa:head-side-mask", "fa:head-side-brain",
+      "fa:head-side-medical", "fa:head-side-heart", "fa:head-side-cough-slash",
+      "fa:head-side-user", "fa:head-side-gear", "fa:head-side-virus"
+    ],
+
+    "Weather & Nature": [
+      "mdi:weather-sunny", "mdi:weather-cloudy", "mdi:weather-rainy", "mdi:weather-snowy",
+      "mdi:weather-lightning", "mdi:weather-fog", "mdi:weather-windy", "mdi:umbrella",
+      "mdi:thermometer", "mdi:wind", "mdi:waves", "mdi:water", "mdi:leaf", "mdi:flower",
+      "mdi:tree", "mdi:forest", "mdi:mountain", "mdi:beach", "mdi:fire", "mdi:sprout",
+      "mdi:pine-tree", "mdi:cactus", "mdi:palm-tree", "mdi:weather-partly-cloudy",
+      "mdi:weather-pouring", "mdi:weather-hail", "mdi:weather-tornado", "mdi:weather-hurricane",
+      "mdi:weather-night", "mdi:moon", "mdi:stars", "mdi:cloud-outline", "mdi:snowflake",
+      "mdi:thermometer-high", "mdi:thermometer-low", "mdi:gauge", "mdi:water-percent",
+      "mdi:weather-sunset", "mdi:weather-sunset-down", "mdi:weather-sunset-up",
+      "mdi:grass", "mdi:seed", "mdi:leaf-maple", "mdi:flower-tulip", "mdi:flower-poppy",
+      "mdi:tree-outline", "mdi:pine-tree-box", "mdi:terrain", "mdi:hill", "mdi:volcano",
+      "mdi:island", "mdi:waves-arrow-up", "mdi:fire-circle", "mdi:campfire",
+      "fa:sun", "fa:cloud", "fa:cloud-rain", "fa:snowflake", "fa:bolt", "fa:umbrella",
+      "fa:temperature-high", "fa:temperature-low", "fa:wind", "fa:water", "fa:leaf",
+      "fa:tree", "fa:mountain", "fa:fire", "fa:seedling", "fa:cloud-sun", "fa:cloud-moon",
+      "fa:smog", "fa:rainbow", "fa:icicles", "fa:meteor", "fa:globe",
+
+      // --- Newly Added Icons ---
+      "mdi:weather-sunny-alert", "mdi:weather-sunny-off", "mdi:weather-partly-cloudy-alert",
+      "mdi:weather-partly-rainy", "mdi:weather-partly-rainy-night", "mdi:weather-partly-snowy",
+      "mdi:weather-partly-snowy-rainy", "mdi:weather-pouring-alert", "mdi:weather-rainy-alert",
+      "mdi:weather-snowy-alert", "mdi:weather-snowy-heavy", "mdi:weather-snowy-rainy",
+      "mdi:weather-lightning-alert", "mdi:weather-lightning-rainy", "mdi:weather-hail-alert",
+      "mdi:weather-fog-alert", "mdi:weather-windy-alert", "mdi:weather-windy-variant",
+      "mdi:weather-hazy", "mdi:weather-dust", "mdi:weather-sandstorm", "mdi:weather-snowy-thunderstorm",
+      "mdi:cloud", "mdi:cloud-alert", "mdi:cloud-braces", "mdi:cloud-cog", "mdi:cloud-download",
+      "mdi:cloud-lock", "mdi:cloud-off", "mdi:cloud-plus", "mdi:cloud-print", "mdi:cloud-question",
+      "mdi:cloud-refresh", "mdi:cloud-remove", "mdi:cloud-search", "mdi:cloud-sync", "mdi:cloud-tags",
+      "mdi:cloud-upload", "mdi:cloud-alert-outline", "mdi:cloud-check", "mdi:cloud-check-outline",
+      "mdi:cloud-circle", "mdi:cloud-clock", "mdi:cloud-key", "mdi:cloud-lock-outline",
+      "mdi:cloud-minus", "mdi:cloud-outline", "mdi:cloud-plus-outline", "mdi:cloud-question-outline",
+      "mdi:cloud-remove-outline", "mdi:cloud-search-outline", "mdi:cloud-sync-outline",
+      "mdi:cloud-upload-outline", "mdi:clouds", "mdi:fog", "mdi:thunderstorm", "mdi:hurricane",
+      "mdi:tornado", "mdi:avalanche", "mdi:blizzard", "mdi:dust-storm", "mdi:heat-wave",
+      "mdi:humidity", "mdi:hygrometer", "mdi:barometer", "mdi:anemometer", "mdi:compass",
+      "mdi:sun-compass", "mdi:moon-waning-crescent", "mdi:moon-waning-gibbous", "mdi:moon-full",
+      "mdi:moon-new", "mdi:moon-first-quarter", "mdi:moon-last-quarter", "mdi:moon-waxing-crescent",
+      "mdi:moon-waxing-gibbous", "mdi:planet", "mdi:planet-off", "mdi:saturn", "mdi:jupiter",
+      "mdi:mars", "mdi:venus", "mdi:mercury", "mdi:neptune", "mdi:uranus", "mdi:pluto",
+      "mdi:star", "mdi:star-circle", "mdi:star-circle-outline", "mdi:star-four-points",
+      "mdi:star-four-points-outline", "mdi:star-half", "mdi:star-off", "mdi:star-three-points",
+      "mdi:star-three-points-outline", "mdi:constellation", "mdi:constellation-2", "mdi:comet",
+      "mdi:meteor", "mdi:galaxy", "mdi:black-hole", "mdi:astronaut", "mdi:space-station",
+      "mdi:water-off", "mdi:water-plus", "mdi:water-remove", "mdi:water-alert", "mdi:water-alert-outline",
+      "mdi:water-check", "mdi:water-check-outline", "mdi:water-minus", "mdi:water-minus-outline",
+      "mdi:water-off-outline", "mdi:water-outline", "mdi:water-plus-outline", "mdi:water-pump",
+      "mdi:water-well", "mdi:waterfall", "mdi:river", "mdi:stream", "mdi:pond", "mdi:lake",
+      "mdi:ocean", "mdi:glacier", "mdi:iceberg", "mdi:snowman", "mdi:snowflake-alert",
+      "mdi:snowflake-melt", "mdi:snowflake-variant", "mdi:snowflake-off", "mdi:snowflake-check",
+      "mdi:snowflake-thunderstorm", "mdi:rainbow", "mdi:rainbow-variant", "mdi:fire-alert",
+      "mdi:fire-off", "mdi:fire-truck", "mdi:fire-extinguisher", "mdi:campfire", "mdi:bonfire",
+      "mdi:flame", "mdi:flame-off", "mdi:flame-alert", "mdi:lightning-bolt", "mdi:lightning-bolt-outline",
+      "mdi:lightning-bolt-circle", "mdi:leaf-off", "mdi:leaf-circle", "mdi:leaf-maple-off",
+      "mdi:leaf-clover", "mdi:clover", "mdi:shamrock", "mdi:ivy", "mdi:fern", "mdi:bamboo",
+      "mdi:olive", "mdi:olive-branch", "mdi:lotus", "mdi:sunflower", "mdi:rose", "mdi:daisy",
+      "mdi:lily", "mdi:orchid", "mdi:violet", "mdi:hibiscus", "mdi:cherry-blossom", "mdi:bonsai-tree",
+      "mdi:tree-deciduous", "mdi:tree-evergreen", "mdi:tree-birch", "mdi:tree-palm", "mdi:tree-spruce",
+      "mdi:forest-outline", "mdi:jungle", "mdi:desert", "mdi:oasis", "mdi:cave", "mdi:cave-entrance",
+      "mdi:rock", "mdi:stone", "mdi:quartz", "mdi:crystal-ball", "mdi:mineral", "mdi:geode",
+      "mdi:soil", "mdi:mud", "mdi:clay", "mdi:sand", "mdi:pebble", "mdi:gravel", "mdi:dirt",
+      "mdi:earth", "mdi:earth-arrow-right", "mdi:earth-box", "mdi:earth-box-off", "mdi:earth-off",
+      "mdi:earth-plus", "mdi:globe-light", "mdi:globe-model", "mdi:world", "mdi:world-outline",
+      "mdi:mountain-range", "mdi:hill-up", "mdi:hill-down", "mdi:valley", "mdi:canyon", "mdi:cliff",
+      "mdi:waterfall-variant", "mdi:rapids", "mdi:whirlpool", "mdi:tides", "mdi:high-tide", "mdi:low-tide",
+      "mdi:surfing", "mdi:sailing", "mdi:kayaking", "mdi:canoe", "mdi:rowing", "mdi:diving",
+      "mdi:scuba-diving", "mdi:snorkeling", "mdi:beach-ball", "mdi:sun-umbrella", "mdi:towel",
+      "mdi:flip-flops", "mdi:sun-hat", "mdi:sunglasses", "mdi:swim", "mdi:swimming", "mdi:pool",
+      "mdi:hot-tub", "mdi:sauna", "mdi:steam", "mdi:steam-outline", "mdi:cloud-print-outline",
+      "mdi:air-filter", "mdi:air-purifier", "mdi:pollution", "mdi:smog", "mdi:air-quality",
+      "mdi:co2", "mdi:o2", "mdi:n2", "mdi:ch4", "mdi:recycle", "mdi:recycle-variant", "mdi:eco",
+      "mdi:organic", "mdi:compost", "mdi:biodegradable", "mdi:carbon", "mdi:carbon-footprint",
+      "mdi:climate", "mdi:climate-change", "mdi:climate-cloud", "mdi:climate-sun", "mdi:climate-moon",
+      "mdi:sun-wireless", "mdi:sun-thermometer", "mdi:sun-snowflake", "mdi:sun-alert", "mdi:sun-alert-outline",
+      "mdi:sun-clock", "mdi:sun-clock-outline", "mdi:sun-snowflake-variant", "mdi:moon-sun",
+      "mdi:moon-star", "mdi:moon-crescent", "mdi:moon-waxing", "mdi:moon-waning", "mdi:moon-full-outline",
+      "fa:sun-dim", "fa:sun-bright", "fa:moon-alt", "fa:moon-2", "fa:moon-3", "fa:moon-4",
+      "fa:moon-5", "fa:moon-6", "fa:moon-7", "fa:moon-8", "fa:star", "fa:star-half", "fa:star-half-stroke",
+      "fa:star-sharp", "fa:star-sharp-half", "fa:star-sharp-half-stroke", "fa:stars", "fa:comet",
+      "fa:meteor", "fa:galaxy", "fa:planet-ringed", "fa:radar",
+      "fa:cloud-bolt", "fa:cloud-bolt-sun", "fa:cloud-bolt-moon", "fa:cloud-drizzle", "fa:cloud-showers-heavy",
+      "fa:cloud-showers-water", "fa:cloud-sleet", "fa:cloud-snow", "fa:cloud-fog", "fa:cloud-hail",
+      "fa:cloud-meatball", "fa:cloud-sun-rain", "fa:cloud-moon-rain", "fa:cloud-rainbow", "fa:cloud-arrow-up",
+      "fa:cloud-arrow-down", "fa:cloud-check", "fa:cloud-exclamation", "fa:cloud-minus", "fa:cloud-plus",
+      "fa:cloud-slash", "fa:cloud-xmark", "fa:snowflake", "fa:snow-blowing", "fa:snow-man", "fa:snow-plow",
+      "fa:snowmobile", "fa:icicles", "fa:hail", "fa:rainbow", "fa:wind", "fa:wind-warning", "fa:tornado",
+      "fa:helicopter", "fa:plane", "fa:jet-fighter", "fa:rocket", "fa:fire-flame-curved", "fa:fire-flame-simple",
+      "fa:fire-extinguisher", "fa:burn", "fa:temperature-arrow-up", "fa:temperature-arrow-down",
+      "fa:temperature-full", "fa:temperature-3", "fa:temperature-2", "fa:temperature-1", "fa:temperature-0",
+      "fa:water-arrow-up", "fa:water-arrow-down", "fa:water-ladder", "fa:water-droplet", "fa:water-droplet-slash",
+      "fa:tint", "fa:tint-slash", "fa:droplet", "fa:droplet-slash", "fa:humidity", "fa:hygrometer",
+      "fa:barometer", "fa:anemometer", "fa:compass", "fa:globe", "fa:globe-americas", "fa:globe-europe",
+      "fa:globe-asia", "fa:globe-africa", "fa:globe-oceania", "fa:earth-americas", "fa:earth-europe",
+      "fa:earth-asia", "fa:earth-africa", "fa:earth-oceania", "fa:mountain-sun", "fa:mountain-city",
+      "fa:hill-avalanche", "fa:hill-rockslide", "fa:volcano", "fa:island-tropical", "fa:archway",
+      "fa:tree-city", "fa:tree-deciduous", "fa:tree-palm", "fa:leaf", "fa:leaf-heart", "fa:leaf-maple",
+      "fa:leaf-oak", "fa:seedling", "fa:sprout", "fa:plant-wilt", "fa:recycle", "fa:trash-can",
+      "fa:biohazard", "fa:smog", "fa:smoke", "fa:wind", "fa:bolt", "fa:bolt-lightning", "fa:zap",
+      "fa:flame", "fa:fire", "fa:fire-burner", "fa:campfire", "fa:bonfire", "fa:meteor", "fa:comet",
+      "fa:star-and-crescent", "fa:atom", "fa:flask", "fa:test-tube", "fa:vial", "fa:mortar-pestle",
+      "fa:oil-well", "fa:oil-can", "fa:gas-pump", "fa:water-well", "fa:water-pump", "fa:faucet",
+      "fa:faucet-drip", "fa:shower", "fa:hot-tub-person", "fa:spa", "fa:swimmer", "fa:person-swimming",
+      "fa:fish", "fa:frog", "fa:paw", "fa:bone", "fa:feather", "fa:feather-alt", "fa:apple-whole",
+      "fa:carrot", "fa:pepper-hot", "fa:lemon", "fa:avocado", "fa:eggplant", "fa:corn", "fa:grapes",
+      "fa:kiwi-fruit", "fa:watermelon", "fa:cherries", "fa:banana", "fa:coconut", "fa:pumpkin",
+      "fa:peach", "fa:pear", "fa:pineapple", "fa:strawberry", "fa:apple-alt", "fa:berry", "fa:blueberries",
+      "fa:raspberries", "fa:blackberries", "fa:cranberries", "fa:pomegranate", "fa:mango", "fa:fig",
+      "fa:olive", "fa:almond", "fa:peanut", "fa:walnut", "fa:clover", "fa:shamrock", "fa:ivy",
+      "fa:bamboo", "fa:cactus", "fa:lotus", "fa:lily", "fa:rose", "fa:tulip", "fa:daisy", "fa:violet",
+      "fa:orchid", "fa:hibiscus", "fa:sunflower", "fa:cherry-blossom", "fa:fern", "fa:palm-tree",
+      "fa:pine-tree", "fa:evergreen-tree", "fa:deciduous-tree", "fa:jungle", "fa:desert", "fa:oasis",
+      "fa:cave", "fa:rock", "fa:stone", "fa:sand", "fa:mud", "fa:clay", "fa:soil", "fa:gravel",
+      "fa:pebble", "fa:dirt", "fa:quartz", "fa:crystal-ball", "fa:mineral", "fa:geode", "fa:biodegradable",
+      "fa:compost", "fa:eco", "fa:organic", "fa:recycle-alt", "fa:trash", "fa:trash-arrow-turn-left",
+      "fa:trash-can-arrow-turn-left", "fa:biohazard", "fa:virus", "fa:bacteria", "fa:bacterium"
+    ],
+
+    "Education & Science": [
+      "mdi:school", "mdi:book", "mdi:pencil", "mdi:pen", "mdi:eraser", "mdi:ruler",
+      "mdi:calculator", "mdi:backpack", "mdi:clipboard", "mdi:notebook", "mdi:certificate",
+      "mdi:graduation-cap", "mdi:library", "mdi:flask", "mdi:test-tube", "mdi:microscope",
+      "mdi:atom", "mdi:molecule", "mdi:dna", "mdi:biology", "mdi:chemistry",
+      "mdi:telescope", "mdi:globe", "mdi:earth", "mdi:space-station", "mdi:satellite",
+      "mdi:book-open", "mdi:book-multiple", "mdi:bookshelf", "mdi:bookmark",
+      "mdi:pencil-ruler", "mdi:compass-rose", "mdi:set-square", "mdi:triangle",
+      "mdi:calculator-variant", "mdi:abacus", "mdi:function", "mdi:math-compass",
+      "mdi:clipboard-text", "mdi:clipboard-check", "mdi:clipboard-list", "mdi:clipboard-outline",
+      "mdi:certificate-outline", "mdi:medal-outline", "mdi:trophy-outline", "mdi:brain",
+      "mdi:head", "mdi:lightbulb", "mdi:school-outline", "mdi:desk", "mdi:table-chair",
+      "fa:book", "fa:pencil-alt", "fa:eraser", "fa:calculator", "fa:clipboard", "fa:graduation-cap",
+      "fa:school", "fa:university", "fa:flask", "fa:microscope", "fa:atom", "fa:dna",
+      "fa:globe", "fa:rocket", "fa:satellite", "fa:binoculars", "fa:drafting-compass",
+      "fa:ruler", "fa:ruler-combined", "fa:bookmark", "fa:lightbulb", "fa:brain",
+
+      // --- Newly Added Icons ---
+      "mdi:periodic-table", "mdi:periodic-table-co2", "mdi:beaker", "mdi:beaker-alert",
+      "mdi:beaker-check", "mdi:beaker-minus", "mdi:beaker-plus", "mdi:beaker-remove",
+      "mdi:centrifuge", "mdi:pipette", "mdi:pipette-variant", "mdi:petri-dish",
+      "mdi:petri-dish-outline", "mdi:bunsen-burner", "mdi:burner", "mdi:burner-off",
+      "mdi:retort", "mdi:chemistry-bottle", "mdi:chemistry-bottle-outline", "mdi:biohazard",
+      "mdi:virus", "mdi:virus-outline", "mdi:bacteria", "mdi:bacteria-outline", "mdi:cell",
+      "mdi:cell-tower", "mdi:neuron", "mdi:synapse", "mdi:heart-pulse", "mdi:ecg",
+      "mdi:stethoscope", "mdi:medical-bag", "mdi:syringe", "mdi:vial", "mdi:vial-outline",
+      "mdi:vials", "mdi:test-tube-empty", "mdi:test-tube-off", "mdi:test-tube-alert",
+      "mdi:microscope-off", "mdi:telescope-off", "mdi:spectrometer", "mdi:oscilloscope",
+      "mdi:logic-gate", "mdi:logic-gate-and", "mdi:logic-gate-or", "mdi:logic-gate-not",
+      "mdi:logic-gate-xor", "mdi:circuit", "mdi:circuit-breaker", "mdi:resistor",
+      "mdi:capacitor", "mdi:inductor", "mdi:transistor", "mdi:diode", "mdi:led-on",
+      "mdi:led-off", "mdi:led-strip", "mdi:led-strip-variant", "mdi:chip", "mdi:chip-off",
+      "mdi:gpu", "mdi:cpu", "mdi:motherboard", "mdi:ram", "mdi:server", "mdi:server-network",
+      "mdi:database", "mdi:database-plus", "mdi:database-search", "mdi:api", "mdi:webhook",
+      "mdi:cloud-braces", "mdi:code", "mdi:code-braces", "mdi:code-tags", "mdi:code-json",
+      "mdi:code-xml", "mdi:language-python", "mdi:language-javascript", "mdi:language-java",
+      "mdi:language-cpp", "mdi:language-c", "mdi:language-csharp", "mdi:language-go",
+      "mdi:language-ruby", "mdi:language-php", "mdi:language-swift", "mdi:language-typescript",
+      "mdi:file-code", "mdi:file-document-code", "mdi:script", "mdi:script-text", "mdi:terminal",
+      "mdi:console", "mdi:powershell", "mdi:bash", "mdi:docker", "mdi:kubernetes", "mdi:jenkins",
+      "mdi:github", "mdi:git", "mdi:dev-to", "mdi:stack-overflow", "mdi:math", "mdi:math-log",
+      "mdi:math-derivative", "mdi:math-integral", "mdi:math-sin", "mdi:math-cos", "mdi:math-tan",
+      "mdi:math-cot", "mdi:math-pi", "mdi:math-e", "mdi:math-phi", "mdi:math-theta",
+      "mdi:math-epsilon", "mdi:math-delta", "mdi:math-omega", "mdi:math-root", "mdi:math-power",
+      "mdi:math-matrix", "mdi:math-norm", "mdi:math-absolute", "mdi:math-floor", "mdi:math-ceiling",
+      "mdi:vector-arrange-above", "mdi:vector-arrange-below", "mdi:vector-combine",
+      "mdi:vector-difference", "mdi:vector-difference-ab", "mdi:vector-difference-ba",
+      "mdi:vector-intersection", "mdi:vector-line", "mdi:vector-link", "mdi:vector-point",
+      "mdi:vector-polygon", "mdi:vector-polyline", "mdi:vector-radius", "mdi:vector-rectangle",
+      "mdi:vector-selection", "mdi:vector-square", "mdi:vector-triangle", "mdi:vector-union",
+      "mdi:geometry", "mdi:protractor", "mdi:protractor-variant", "mdi:angle-acute",
+      "mdi:angle-obtuse", "mdi:angle-right", "mdi:angle-45", "mdi:angle-90", "mdi:angle-180",
+      "mdi:pi", "mdi:pi-box", "mdi:pi-hole", "mdi:sigma", "mdi:sigma-lower", "mdi:infinity",
+      "mdi:percent", "mdi:percent-box", "mdi:percent-circle", "mdi:fraction-one-half",
+      "mdi:fraction-one-third", "mdi:fraction-two-thirds", "mdi:fraction-one-quarter",
+      "mdi:fraction-three-quarters", "mdi:numeric", "mdi:numeric-0", "mdi:numeric-1",
+      "mdi:numeric-2", "mdi:numeric-3", "mdi:numeric-4", "mdi:numeric-5", "mdi:numeric-6",
+      "mdi:numeric-7", "mdi:numeric-8", "mdi:numeric-9", "mdi:numeric-0-box", "mdi:numeric-1-box",
+      "mdi:numeric-2-box", "mdi:numeric-3-box", "mdi:numeric-4-box", "mdi:numeric-5-box",
+      "mdi:numeric-6-box", "mdi:numeric-7-box", "mdi:numeric-8-box", "mdi:numeric-9-box",
+      "mdi:alphabetical", "mdi:alpha-a-box", "mdi:alpha-b-box", "mdi:alpha-c-box", "mdi:alpha-d-box",
+      "mdi:alpha-e-box", "mdi:alpha-f-box", "mdi:alpha-g-box", "mdi:alpha-h-box", "mdi:alpha-i-box",
+      "mdi:alpha-j-box", "mdi:alpha-k-box", "mdi:alpha-l-box", "mdi:alpha-m-box", "mdi:alpha-n-box",
+      "mdi:alpha-o-box", "mdi:alpha-p-box", "mdi:alpha-q-box", "mdi:alpha-r-box", "mdi:alpha-s-box",
+      "mdi:alpha-t-box", "mdi:alpha-u-box", "mdi:alpha-v-box", "mdi:alpha-w-box", "mdi:alpha-x-box",
+      "mdi:alpha-y-box", "mdi:alpha-z-box", "mdi:alphabetical-variant", "mdi:alphabetical-off",
+      "mdi:chart-bar", "mdi:chart-line", "mdi:chart-pie", "mdi:chart-scatter-plot",
+      "mdi:chart-bell-curve", "mdi:chart-histogram", "mdi:chart-areaspline", "mdi:chart-donut",
+      "mdi:chart-waterfall", "mdi:chart-tree", "mdi:chart-sankey", "mdi:chart-timeline",
+      "mdi:chart-gantt", "mdi:chart-arc", "mdi:chart-bubble", "mdi:chart-multiline",
+      "mdi:chart-ppf", "mdi:chart-donut-variant", "mdi:chart-arc-variant", "mdi:chart-box",
+      "mdi:chart-box-plus-outline", "mdi:chart-box-minus-outline", "mdi:chart-box-outline",
+      "mdi:chart-box-edit-outline", "mdi:chart-box-remove-outline", "mdi:chart-donut-variant",
+      "mdi:chart-pie-variant", "mdi:chart-scatter-plot-hexbin", "mdi:chart-timeline-variant",
+      "mdi:chart-timeline-variant-shimmer", "mdi:chart-tree-variant", "mdi:chart-ppf-variant",
+      "mdi:graph", "mdi:graph-outline", "mdi:graph-variant", "mdi:graph-variant-outline",
+      "mdi:graph-off", "mdi:graph-alert", "mdi:graph-check", "mdi:graph-minus", "mdi:graph-plus",
+      "mdi:graph-remove", "mdi:graph-search", "mdi:graph-star", "mdi:statistics", "mdi:analytics",
+      "mdi:trending-up", "mdi:trending-down", "mdi:trending-neutral", "mdi:sort-ascending",
+      "mdi:sort-descending", "mdi:sort-variant", "mdi:sort-variant-lock", "mdi:sort-variant-lock-open",
+      "mdi:table", "mdi:table-large", "mdi:table-border", "mdi:table-column", "mdi:table-column-plus-after",
+      "mdi:table-column-plus-before", "mdi:table-column-remove", "mdi:table-column-width",
+      "mdi:table-edit", "mdi:table-eye", "mdi:table-eye-off", "mdi:table-headers-eye",
+      "mdi:table-headers-eye-off", "mdi:table-large-plus", "mdi:table-large-remove",
+      "mdi:table-merge-cells", "mdi:table-of-contents", "mdi:table-plus", "mdi:table-remove",
+      "mdi:table-row", "mdi:table-row-height", "mdi:table-row-plus-after", "mdi:table-row-plus-before",
+      "mdi:table-row-remove", "mdi:table-search", "mdi:table-settings", "mdi:table-split-cell",
+      "mdi:table-tennis", "mdi:spreadsheet", "mdi:excel", "mdi:google-spreadsheet", "mdi:presentation",
+      "mdi:presentation-play", "mdi:presentation-chart", "mdi:presentation-chart-line",
+      "mdi:presentation-chart-bar", "mdi:presentation-chart-pie", "mdi:slide", "mdi:slide-variant",
+      "mdi:slideshow", "mdi:video-3d", "mdi:video-4k-box", "mdi:video-input-hdmi", "mdi:video-input-component",
+      "mdi:video-input-antenna", "mdi:camera", "mdi:camera-off", "mdi:webcam", "mdi:projector",
+      "mdi:projector-screen", "mdi:whiteboard", "mdi:whiteboard-off", "mdi:whiteboard-clean",
+      "mdi:whiteboard-pen", "mdi:whiteboard-text", "mdi:chalkboard", "mdi:chalkboard-teacher",
+      "mdi:blackboard", "mdi:smartboard", "mdi:digital-whiteboard", "mdi:interactive-whiteboard",
+      "mdi:screen", "mdi:monitor", "mdi:monitor-dashboard", "mdi:monitor-lock", "mdi:monitor-star",
+      "mdi:laptop", "mdi:tablet", "mdi:cellphone", "mdi:cellphone-android", "mdi:cellphone-iphone",
+      "mdi:tablet-android", "mdi:tablet-ipad", "mdi:desktop-mac", "mdi:desktop-tower", "mdi:desktop-classic",
+      "mdi:workstation", "mdi:virtual-machine", "mdi:cloud", "mdi:cloud-sync", "mdi:cloud-download",
+      "mdi:cloud-upload", "mdi:cloud-check", "mdi:cloud-alert", "mdi:cloud-question", "mdi:cloud-lock",
+      "mdi:cloud-plus", "mdi:cloud-minus", "mdi:cloud-remove", "mdi:cloud-search", "mdi:cloud-refresh",
+      "mdi:cloud-off", "mdi:cloud-outline", "mdi:cloud-alert-outline", "mdi:cloud-check-outline",
+      "mdi:cloud-done", "mdi:cloud-download-outline", "mdi:cloud-off-outline", "mdi:cloud-print",
+      "mdi:cloud-print-outline", "mdi:cloud-question-outline", "mdi:cloud-refresh-outline",
+      "mdi:cloud-remove-outline", "mdi:cloud-search-outline", "mdi:cloud-sync-outline",
+      "mdi:cloud-upload-outline", "mdi:earth-arrow-right", "mdi:earth-box", "mdi:earth-box-off",
+      "mdi:earth-off", "mdi:earth-plus", "mdi:globe-light", "mdi:globe-model", "mdi:world",
+      "mdi:world-outline", "mdi:planet", "mdi:planet-off", "mdi:saturn", "mdi:jupiter", "mdi:mars",
+      "mdi:venus", "mdi:mercury", "mdi:neptune", "mdi:uranus", "mdi:pluto", "mdi:moon",
+      "mdi:moon-full", "mdi:moon-new", "mdi:moon-first-quarter", "mdi:moon-last-quarter",
+      "mdi:moon-waxing-crescent", "mdi:moon-waning-crescent", "mdi:moon-waxing-gibbous",
+      "mdi:moon-waning-gibbous", "mdi:stars", "mdi:star", "mdi:star-circle", "mdi:star-circle-outline",
+      "mdi:star-four-points", "mdi:star-four-points-outline", "mdi:star-half", "mdi:star-off",
+      "mdi:star-three-points", "mdi:star-three-points-outline", "mdi:constellation",
+      "mdi:constellation-2", "mdi:comet", "mdi:meteor", "mdi:galaxy", "mdi:black-hole",
+      "mdi:astronaut", "mdi:space-station", "mdi:rocket", "mdi:rocket-launch", "mdi:helicopter",
+      "mdi:plane", "mdi:jet-fighter", "mdi:drone", "mdi:drone-alt", "mdi:parachute", "mdi:parachute-off",
+      "mdi:binoculars", "mdi:binoculars-off", "mdi:telescope", "mdi:telescope-off", "mdi:spectrometer",
+      "mdi:oscilloscope", "mdi:logic-gate", "mdi:circuit", "mdi:resistor", "mdi:capacitor",
+      "mdi:inductor", "mdi:transistor", "mdi:diode", "mdi:led-on", "mdi:led-off", "mdi:chip",
+      "mdi:gpu", "mdi:cpu", "mdi:motherboard", "mdi:ram", "mdi:server", "mdi:database", "mdi:api",
+      "mdi:webhook", "mdi:cloud-braces", "mdi:code", "mdi:language-python", "mdi:file-code",
+      "mdi:script", "mdi:terminal", "mdi:console", "mdi:docker", "mdi:github", "mdi:git",
+      "mdi:math", "mdi:protractor", "mdi:geometry", "mdi:pi", "mdi:sigma", "mdi:infinity",
+      "mdi:percent", "mdi:fraction-one-half", "mdi:numeric", "mdi:alphabetical", "mdi:chart-bar",
+      "mdi:statistics", "mdi:trending-up", "mdi:table", "mdi:spreadsheet", "mdi:presentation",
+      "mdi:whiteboard", "mdi:screen", "mdi:laptop", "mdi:cloud", "mdi:earth", "mdi:globe",
+      "mdi:planet", "mdi:moon", "mdi:stars", "mdi:rocket", "mdi:binoculars", "mdi:telescope",
+      "mdi:space-station", "mdi:astronaut", "mdi:comet", "mdi:galaxy", "mdi:black-hole",
+      "fa:book-open", "fa:books", "fa:book-journal-whills", "fa:book-bible", "fa:book-medical",
+      "fa:book-dead", "fa:book-skull", "fa:book-tanakh", "fa:book-quran", "fa:book-atlas",
+      "fa:book-sparkles", "fa:book-circle-arrow-right", "fa:book-circle-arrow-left",
+      "fa:book-circle-arrow-up", "fa:book-circle-arrow-down", "fa:book-circle-check",
+      "fa:book-circle-exclamation", "fa:book-circle-minus", "fa:book-circle-plus",
+      "fa:book-circle-xmark", "fa:book-bookmark", "fa:book-heart", "fa:book-medical",
+      "fa:book-open-reader", "fa:book-user", "fa:book-plus", "fa:book-minus", "fa:book-remove",
+      "fa:book-lock", "fa:book-lock-open", "fa:book-arrow-up", "fa:book-arrow-down",
+      "fa:book-arrow-left", "fa:book-arrow-right", "fa:book-edit", "fa:book-search",
+      "fa:book-dead", "fa:book-skull", "fa:journal-whills", "fa:pen-fancy", "fa:pen-nib",
+      "fa:pen-ruler", "fa:pen-to-square", "fa:pen-clip", "fa:pencil", "fa:pencil-slash",
+      "fa:highlighter", "fa:marker", "fa:stamp", "fa:signature", "fa:signature-lock",
+      "fa:signature-slash", "fa:feather", "fa:feather-alt", "fa:quill-pen", "fa:paintbrush",
+      "fa:paint-roller", "fa:palette", "fa:swatchbook", "fa:ruler-vertical", "fa:ruler-horizontal",
+      "fa:ruler-triangle", "fa:architect", "fa:architect-drafting", "fa:drafting-compass",
+      "fa:compass-drafting", "fa:protractor", "fa:angle", "fa:angle-double-up", "fa:angle-double-down",
+      "fa:angle-double-left", "fa:angle-double-right", "fa:angle-up", "fa:angle-down",
+      "fa:angle-left", "fa:angle-right", "fa:angles-up", "fa:angles-down", "fa:angles-left",
+      "fa:angles-right", "fa:pi", "fa:sigma", "fa:infinity", "fa:percent", "fa:divide",
+      "fa:equals", "fa:not-equal", "fa:greater-than", "fa:less-than", "fa:greater-than-equal",
+      "fa:less-than-equal", "fa:plus-minus", "fa:superscript", "fa:subscript", "fa:calculator-alt",
+      "fa:calculator-simple", "fa:abacus", "fa:backpack", "fa:briefcase", "fa:briefcase-medical",
+      "fa:briefcase-blank", "fa:laptop", "fa:laptop-code", "fa:laptop-file", "fa:laptop-medical",
+      "fa:tablet", "fa:tablet-button", "fa:tablet-screen-button", "fa:mobile", "fa:mobile-button",
+      "fa:mobile-retro", "fa:mobile-screen", "fa:mobile-screen-button", "fa:desktop", "fa:computer",
+      "fa:monitor", "fa:display", "fa:tv", "fa:television", "fa:projector", "fa:projector-screen",
+      "fa:whiteboard", "fa:chalkboard", "fa:chalkboard-user", "fa:chalkboard-teacher",
+      "fa:blackboard", "fa:smartboard", "fa:digital-whiteboard", "fa:interactive-whiteboard",
+      "fa:screen", "fa:monitor-waveform", "fa:monitor-heart-rate", "fa:monitor-dashboard",
+      "fa:cloud", "fa:cloud-arrow-up", "fa:cloud-arrow-down", "fa:cloud-arrow-left",
+      "fa:cloud-arrow-right", "fa:cloud-check", "fa:cloud-exclamation", "fa:cloud-minus",
+      "fa:cloud-plus", "fa:cloud-slash", "fa:cloud-xmark", "fa:cloud-meatball", "fa:cloud-rain",
+      "fa:cloud-sun", "fa:cloud-moon", "fa:cloud-bolt", "fa:cloud-drizzle", "fa:cloud-showers-heavy",
+      "fa:cloud-sleet", "fa:cloud-snow", "fa:cloud-fog", "fa:cloud-hail", "fa:cloud-moon-rain",
+      "fa:cloud-sun-rain", "fa:cloud-rainbow", "fa:globe", "fa:globe-americas", "fa:globe-europe",
+      "fa:globe-asia", "fa:globe-africa", "fa:globe-oceania", "fa:earth-americas", "fa:earth-europe",
+      "fa:earth-asia", "fa:earth-africa", "fa:earth-oceania", "fa:planet-ringed", "fa:satellite",
+      "fa:satellite-dish", "fa:radar", "fa:meteor", "fa:comet", "fa:stars", "fa:star", "fa:star-half",
+      "fa:star-half-stroke", "fa:star-sharp", "fa:star-sharp-half", "fa:star-sharp-half-stroke",
+      "fa:star-and-crescent", "fa:moon", "fa:moon-1", "fa:moon-2", "fa:moon-3", "fa:moon-4",
+      "fa:moon-5", "fa:moon-6", "fa:moon-7", "fa:moon-8", "fa:sun", "fa:sun-dim", "fa:sun-bright",
+      "fa:flask", "fa:flask-vial", "fa:flask-round", "fa:beaker", "fa:beaker-glass",
+      "fa:test-tube", "fa:test-tube-empty", "fa:test-tube-off", "fa:microscope", "fa:telescope",
+      "fa:binoculars", "fa:petri-dish", "fa:petri-dish-empty", "fa:vial", "fa:vials", "fa:syringe",
+      "fa:eyedropper", "fa:eye-dropper", "fa:eye-dropper-empty", "fa:dropbox", "fa:dna", "fa:helix",
+      "fa:helix-vertical", "fa:helix-horizontal", "fa:helix-3d", "fa:helix-3d-vertical",
+      "fa:helix-3d-horizontal", "fa:helix-3d-spiral", "fa:helix-3d-spiral-vertical",
+      "fa:helix-3d-spiral-horizontal", "fa:helix-3d-spiral-clockwise", "fa:helix-3d-spiral-counterclockwise",
+      "fa:helix-3d-spiral-up", "fa:helix-3d-spiral-down", "fa:helix-3d-spiral-left",
+      "fa:helix-3d-spiral-right", "fa:helix-3d-spiral-in", "fa:helix-3d-spiral-out",
+      "fa:helix-3d-spiral-in-out", "fa:helix-3d-spiral-out-in", "fa:helix-3d-spiral-clockwise-vertical",
+      "fa:helix-3d-spiral-clockwise-horizontal", "fa:helix-3d-spiral-counterclockwise-vertical",
+      "fa:helix-3d-spiral-counterclockwise-horizontal", "fa:helix-3d-spiral-up-vertical",
+      "fa:helix-3d-spiral-up-horizontal", "fa:helix-3d-spiral-down-vertical",
+      "fa:helix-3d-spiral-down-horizontal", "fa:helix-3d-spiral-left-vertical",
+      "fa:helix-3d-spiral-left-horizontal", "fa:helix-3d-spiral-right-vertical",
+      "fa:helix-3d-spiral-right-horizontal", "fa:helix-3d-spiral-in-vertical",
+      "fa:helix-3d-spiral-in-horizontal", "fa:helix-3d-spiral-out-vertical",
+      "fa:helix-3d-spiral-out-horizontal", "fa:helix-3d-spiral-in-out-vertical",
+      "fa:helix-3d-spiral-in-out-horizontal", "fa:helix-3d-spiral-out-in-vertical",
+      "fa:helix-3d-spiral-out-in-horizontal", "fa:atom", "fa:atom-simple", "fa:atom-alt",
+      "fa:atom-3d", "fa:atom-3d-simple", "fa:atom-3d-alt", "fa:atom-3d-spiral",
+      "fa:atom-3d-spiral-simple", "fa:atom-3d-spiral-alt", "fa:atom-3d-spiral-clockwise",
+      "fa:atom-3d-spiral-counterclockwise", "fa:atom-3d-spiral-up", "fa:atom-3d-spiral-down",
+      "fa:atom-3d-spiral-left", "fa:atom-3d-spiral-right", "fa:atom-3d-spiral-in",
+      "fa:atom-3d-spiral-out", "fa:atom-3d-spiral-in-out", "fa:atom-3d-spiral-out-in",
+      "fa:atom-3d-spiral-clockwise-vertical", "fa:atom-3d-spiral-clockwise-horizontal",
+      "fa:atom-3d-spiral-counterclockwise-vertical", "fa:atom-3d-spiral-counterclockwise-horizontal",
+      "fa:atom-3d-spiral-up-vertical", "fa:atom-3d-spiral-up-horizontal", "fa:atom-3d-spiral-down-vertical",
+      "fa:atom-3d-spiral-down-horizontal", "fa:atom-3d-spiral-left-vertical", "fa:atom-3d-spiral-left-horizontal",
+      "fa:atom-3d-spiral-right-vertical", "fa:atom-3d-spiral-right-horizontal", "fa:atom-3d-spiral-in-vertical",
+      "fa:atom-3d-spiral-in-horizontal", "fa:atom-3d-spiral-out-vertical", "fa:atom-3d-spiral-out-horizontal",
+      "fa:atom-3d-spiral-in-out-vertical", "fa:atom-3d-spiral-in-out-horizontal", "fa:atom-3d-spiral-out-in-vertical",
+      "fa:atom-3d-spiral-out-in-horizontal", "fa:brain", "fa:brain-circuit", "fa:brain-activity",
+      "fa:brain-healthy", "fa:brain-tumor", "fa:brain-lesion", "fa:brain-stroke", "fa:brain-injury",
+      "fa:brain-bleed", "fa:brain-swelling", "fa:brain-dead", "fa:brain-dead-outline",
+      "fa:brain-dead-slash", "fa:brain-dead-xmark", "fa:brain-dead-check", "fa:brain-dead-exclamation",
+      "fa:brain-dead-question", "fa:brain-dead-minus", "fa:brain-dead-plus", "fa:brain-dead-remove",
+      "fa:brain-dead-alert", "fa:brain-dead-bolt", "fa:brain-dead-cloud", "fa:brain-dead-database",
+      "fa:brain-dead-file", "fa:brain-dead-folder", "fa:brain-dead-globe", "fa:brain-dead-heart",
+      "fa:brain-dead-key", "fa:brain-dead-lock", "fa:brain-dead-map", "fa:brain-dead-moon",
+      "fa:brain-dead-pen", "fa:brain-dead-pencil", "fa:brain-dead-star", "fa:brain-dead-sun",
+      "fa:brain-dead-tree", "fa:brain-dead-user", "fa:brain-dead-x", "fa:brain-dead-y", "fa:brain-dead-z"
+    ],
+
+   "Business & Finance": [
+      "mdi:briefcase", "mdi:chart-line", "mdi:chart-bar", "mdi:finance", "mdi:trophy",
+      "mdi:medal", "mdi:flag", "mdi:target", "mdi:presentation", "mdi:office-building",
+      "mdi:domain", "mdi:tie", "mdi:handshake", "mdi:graph", "mdi:chart-pie",
+      "mdi:chart-areaspline", "mdi:chart-timeline", "mdi:trending-up", "mdi:trending-down",
+      "mdi:currency-usd-circle", "mdi:bank-transfer", "mdi:cash-register", "mdi:invoice",
+      "mdi:file-chart-outline", "mdi:table-large", "mdi:spreadsheet", "mdi:poll",
+      "mdi:briefcase-outline", "mdi:briefcase-plus", "mdi:briefcase-search",
+      "mdi:office-building-outline", "mdi:factory", "mdi:warehouse-outline",
+      "mdi:handshake-outline", "mdi:account-tie", "mdi:badge-account", "mdi:id-card",
+      "mdi:presentation-play", "mdi:projector-screen", "mdi:monitor-dashboard",
+      "mdi:clipboard-text-outline", "mdi:clipboard-file", "mdi:file-document-edit",
+      "fa:briefcase", "fa:chart-line", "fa:chart-bar", "fa:chart-pie", "fa:chart-area",
+      "fa:trophy", "fa:medal", "fa:flag", "fa:bullseye", "fa:building", "fa:handshake",
+      "fa:user-tie", "fa:users-cog", "fa:industry", "fa:store-alt", "fa:balance-scale",
+      "fa:file-invoice", "fa:file-invoice-dollar", "fa:receipt", "fa:project-diagram",
+
+      // --- Newly Added Icons ---
+      "mdi:account-cash", "mdi:account-cash-outline", "mdi:account-multiple", "mdi:account-multiple-plus",
+      "mdi:account-group", "mdi:account-supervisor", "mdi:account-supervisor-circle", "mdi:account-star",
+      "mdi:account-star-outline", "mdi:account-tie-hat", "mdi:account-tie-outline", "mdi:account-wrench",
+      "mdi:cash", "mdi:cash-100", "mdi:cash-check", "mdi:cash-clock", "mdi:cash-edit", "mdi:cash-lock",
+      "mdi:cash-lock-open", "mdi:cash-marker", "mdi:cash-minus", "mdi:cash-multiple", "mdi:cash-plus",
+      "mdi:cash-refund", "mdi:cash-register", "mdi:cash-remove", "mdi:cash-sync", "mdi:coin", "mdi:coins",
+      "mdi:wallet", "mdi:wallet-giftcard", "mdi:wallet-membership", "mdi:wallet-outline", "mdi:wallet-travel",
+      "mdi:credit-card", "mdi:credit-card-check", "mdi:credit-card-check-outline", "mdi:credit-card-clock",
+      "mdi:credit-card-edit", "mdi:credit-card-fast", "mdi:credit-card-marker", "mdi:credit-card-minus",
+      "mdi:credit-card-multiple", "mdi:credit-card-off", "mdi:credit-card-off-outline", "mdi:credit-card-plus",
+      "mdi:credit-card-plus-outline", "mdi:credit-card-refund", "mdi:credit-card-remove", "mdi:credit-card-remove-outline",
+      "mdi:credit-card-scan", "mdi:credit-card-settings", "mdi:credit-card-wireless", "mdi:credit-card-wireless-outline",
+      "mdi:bank", "mdi:bank-minus", "mdi:bank-outline", "mdi:bank-plus", "mdi:bank-remove", "mdi:bank-transfer-in",
+      "mdi:bank-transfer-out", "mdi:atm", "mdi:atm-outline", "mdi:currency-usd", "mdi:currency-eur",
+      "mdi:currency-gbp", "mdi:currency-jpy", "mdi:currency-cny", "mdi:currency-krw", "mdi:currency-rub",
+      "mdi:currency-inr", "mdi:currency-brl", "mdi:currency-cad", "mdi:currency-aud", "mdi:currency-chf",
+      "mdi:currency-try", "mdi:currency-ils", "mdi:currency-ngn", "mdi:currency-egp", "mdi:currency-btc",
+      "mdi:currency-eth", "mdi:currency-ltc", "mdi:currency-xrp", "mdi:currency-doge", "mdi:currency-dot",
+      "mdi:currency-ada", "mdi:currency-sol", "mdi:currency-usdt", "mdi:currency-usdc", "mdi:currency-bnb",
+      "mdi:stock", "mdi:stock-off", "mdi:chart-box", "mdi:chart-box-outline", "mdi:chart-box-plus-outline",
+      "mdi:chart-box-minus-outline", "mdi:chart-box-edit-outline", "mdi:chart-box-remove-outline",
+      "mdi:chart-bell-curve", "mdi:chart-bell-curve-cumulative", "mdi:chart-scatter-plot",
+      "mdi:chart-scatter-plot-hexbin", "mdi:chart-histogram", "mdi:chart-waterfall", "mdi:chart-sankey",
+      "mdi:chart-gantt", "mdi:chart-ppf", "mdi:chart-donut", "mdi:chart-donut-variant", "mdi:chart-arc",
+      "mdi:chart-arc-variant", "mdi:chart-multiline", "mdi:chart-timeline-variant", "mdi:chart-timeline-variant-shimmer",
+      "mdi:chart-bubble", "mdi:chart-tree", "mdi:chart-tree-variant", "mdi:analytics", "mdi:analytics-outline",
+      "mdi:database", "mdi:database-alert", "mdi:database-arrow-down", "mdi:database-arrow-up", "mdi:database-check",
+      "mdi:database-clock", "mdi:database-edit", "mdi:database-export", "mdi:database-import", "mdi:database-lock",
+      "mdi:database-marker", "mdi:database-minus", "mdi:database-off", "mdi:database-plus", "mdi:database-refresh",
+      "mdi:database-remove", "mdi:database-search", "mdi:database-search-outline", "mdi:database-settings",
+      "mdi:database-sync", "mdi:server", "mdi:server-network", "mdi:server-network-off", "mdi:server-off",
+      "mdi:server-plus", "mdi:server-remove", "mdi:cloud", "mdi:cloud-alert", "mdi:cloud-check", "mdi:cloud-circle",
+      "mdi:cloud-download", "mdi:cloud-lock", "mdi:cloud-off", "mdi:cloud-outline", "mdi:cloud-plus",
+      "mdi:cloud-print", "mdi:cloud-question", "mdi:cloud-refresh", "mdi:cloud-remove", "mdi:cloud-search",
+      "mdi:cloud-sync", "mdi:cloud-upload", "mdi:cloud-done", "mdi:cloud-upload-outline", "mdi:cloud-download-outline",
+      "mdi:cloud-sync-outline", "mdi:cloud-alert-outline", "mdi:cloud-check-outline", "mdi:cloud-question-outline",
+      "mdi:cloud-remove-outline", "mdi:cloud-search-outline", "mdi:cloud-print-outline", "mdi:cloud-lock-outline",
+      "mdi:file-document", "mdi:file-document-outline", "mdi:file-document-box", "mdi:file-document-box-outline",
+      "mdi:file-document-box-multiple", "mdi:file-document-box-multiple-outline", "mdi:file-document-edit-outline",
+      "mdi:file-document-plus", "mdi:file-document-remove", "mdi:file-document-text", "mdi:file-document-text-outline",
+      "mdi:file-certificate", "mdi:file-chart", "mdi:file-check", "mdi:file-check-outline", "mdi:file-clock",
+      "mdi:file-cloud", "mdi:file-code", "mdi:file-compare", "mdi:file-delimited", "mdi:file-delimited-outline",
+      "mdi:file-edit", "mdi:file-edit-outline", "mdi:file-excel", "mdi:file-export", "mdi:file-find", "mdi:file-hidden",
+      "mdi:file-import", "mdi:file-key", "mdi:file-lock", "mdi:file-move", "mdi:file-multiple", "mdi:file-music",
+      "mdi:file-outline", "mdi:file-pdf", "mdi:file-percent", "mdi:file-plus", "mdi:file-plus-outline", "mdi:file-powerpoint",
+      "mdi:file-presentation-box", "mdi:file-question", "mdi:file-refresh", "mdi:file-remove", "mdi:file-remove-outline",
+      "mdi:file-replace", "mdi:file-restore", "mdi:file-search", "mdi:file-search-outline",
+      "mdi:file-send", "mdi:file-settings", "mdi:file-sign", "mdi:file-star", "mdi:file-swap", "mdi:file-sync",
+      "mdi:file-table", "mdi:file-table-box", "mdi:file-table-box-multiple", "mdi:file-table-box-multiple-outline",
+      "mdi:file-table-outline", "mdi:file-tree", "mdi:file-undo", "mdi:file-upload", "mdi:file-video", "mdi:file-word",
+      "mdi:file-xml", "mdi:file-yaml", "mdi:folder", "mdi:folder-account", "mdi:folder-alert", "mdi:folder-check",
+      "mdi:folder-clock", "mdi:folder-cog", "mdi:folder-download", "mdi:folder-edit", "mdi:folder-key", "mdi:folder-lock",
+      "mdi:folder-minus", "mdi:folder-multiple", "mdi:folder-multiple-image", "mdi:folder-multiple-outline",
+      "mdi:folder-open", "mdi:folder-outline", "mdi:folder-plus", "mdi:folder-plus-outline", "mdi:folder-remove",
+      "mdi:folder-remove-outline", "mdi:folder-star", "mdi:folder-star-multiple", "mdi:folder-swap", "mdi:folder-sync",
+      "mdi:folder-text", "mdi:folder-text-outline", "mdi:folder-upload", "mdi:folder-zip", "mdi:folder-zip-outline",
+      "mdi:clipboard", "mdi:clipboard-account", "mdi:clipboard-alert", "mdi:clipboard-arrow-down", "mdi:clipboard-arrow-down-outline",
+      "mdi:clipboard-arrow-left", "mdi:clipboard-arrow-left-outline", "mdi:clipboard-arrow-right", "mdi:clipboard-arrow-right-outline",
+      "mdi:clipboard-arrow-up", "mdi:clipboard-arrow-up-outline", "mdi:clipboard-check", "mdi:clipboard-check-outline",
+      "mdi:clipboard-clock", "mdi:clipboard-flow", "mdi:clipboard-list", "mdi:clipboard-list-outline", "mdi:clipboard-minus",
+      "mdi:clipboard-multiple", "mdi:clipboard-off", "mdi:clipboard-outline", "mdi:clipboard-play", "mdi:clipboard-play-outline",
+      "mdi:clipboard-plus", "mdi:clipboard-pulse", "mdi:clipboard-remove", "mdi:clipboard-text", "mdi:clipboard-text-off",
+      "mdi:clipboard-text-outline", "mdi:clipboard-text-play", "mdi:clipboard-text-play-outline", "mdi:poll", "mdi:poll-box",
+      "mdi:poll-box-outline", "mdi:scale", "mdi:scale-balance", "mdi:scale-bathroom", "mdi:scale-unbalanced",
+      "mdi:scale-unbalanced-flip", "mdi:law", "mdi:gavel", "mdi:justice", "mdi:balance", "mdi:hand-coin", "mdi:hand-coin-outline",
+      "mdi:hand-dollar", "mdi:hand-dollar-outline", "mdi:hand-heart", "mdi:hand-heart-outline", "mdi:hand-left",
+      "mdi:hand-okay", "mdi:hand-peace", "mdi:hand-peace-variant", "mdi:hand-pointing-down", "mdi:hand-pointing-left",
+      "mdi:hand-pointing-right", "mdi:hand-pointing-up", "mdi:hand-right", "mdi:hand-saw", "mdi:hand-wash",
+      "mdi:hand-water", "mdi:hand-withdraw", "mdi:handshake", "mdi:handshake-outline", "mdi:handshake-sad",
+      "mdi:handshake-text", "mdi:barcode", "mdi:barcode-scan", "mdi:qrcode", "mdi:qrcode-scan", "mdi:ticket",
+      "mdi:ticket-account", "mdi:ticket-confirmation", "mdi:ticket-confirmation-outline", "mdi:ticket-outline",
+      "mdi:ticket-percent", "mdi:ticket-percent-outline", "mdi:ticket-remove", "mdi:ticket-remove-outline",
+      "mdi:ticket-plus", "mdi:ticket-plus-outline", "mdi:ticket-remove", "mdi:ticket-remove-outline", "mdi:label",
+      "mdi:label-multiple", "mdi:label-multiple-outline", "mdi:label-outline", "mdi:label-percent", "mdi:label-percent-outline",
+      "mdi:label-variant", "mdi:label-variant-outline", "mdi:tag", "mdi:tag-faces", "mdi:tag-heart", "mdi:tag-heart-outline",
+      "mdi:tag-minus", "mdi:tag-minus-outline", "mdi:tag-multiple", "mdi:tag-off", "mdi:tag-outline", "mdi:tag-plus",
+      "mdi:tag-plus-outline", "mdi:tag-remove", "mdi:tag-remove-outline", "mdi:tag-text", "mdi:tag-text-outline",
+      "mdi:offer", "mdi:offer-outline", "mdi:sale", "mdi:sale-outline", "mdi:discount", "mdi:percent", "mdi:percent-box",
+      "mdi:percent-circle", "mdi:coupon", "mdi:gift", "mdi:gift-open", "mdi:gift-open-outline", "mdi:gift-outline",
+      "mdi:prize", "mdi:award", "mdi:award-circle", "mdi:award-circle-outline", "mdi:award-star", "mdi:award-star-outline",
+      "mdi:shield-star", "mdi:shield-star-outline", "mdi:star-circle", "mdi:star-circle-outline", "mdi:star-four-points",
+      "mdi:star-four-points-outline", "mdi:star-three-points", "mdi:star-three-points-outline", "mdi:star-face",
+      "mdi:star-check", "mdi:star-check-outline", "mdi:star-cog", "mdi:star-cog-outline", "mdi:star-half", "mdi:star-off",
+      "mdi:star-outline", "mdi:star-plus", "mdi:star-plus-outline", "mdi:star-remove", "mdi:star-remove-outline",
+      "mdi:star-settings", "mdi:star-settings-outline", "mdi:star-shooting", "mdi:star-shooting-outline", "mdi:goal",
+      "mdi:target-account", "mdi:target-variant", "mdi:bullseye", "mdi:bullseye-arrow", "mdi:bullseye-off",
+      "mdi:bullseye-swoosh", "mdi:darts", "mdi:archery", "mdi:bow-arrow", "mdi:crosshairs", "mdi:crosshairs-gps",
+      "mdi:crosshairs-off", "mdi:compass", "mdi:compass-off", "mdi:compass-outline", "mdi:compass-rose", "mdi:map",
+      "mdi:map-marker", "mdi:map-marker-alert", "mdi:map-marker-alert-outline", "mdi:map-marker-check",
+      "mdi:map-marker-check-outline", "mdi:map-marker-circle", "mdi:map-marker-distance", "mdi:map-marker-minus",
+      "mdi:map-marker-minus-outline", "mdi:map-marker-multiple", "mdi:map-marker-multiple-outline", "mdi:map-marker-off",
+      "mdi:map-marker-off-outline", "mdi:map-marker-outline", "mdi:map-marker-path", "mdi:map-marker-plus",
+      "mdi:map-marker-plus-outline", "mdi:map-marker-question", "mdi:map-marker-question-outline", "mdi:map-marker-radius",
+      "mdi:map-marker-remove", "mdi:map-marker-remove-outline", "mdi:map-marker-remove-variant", "mdi:map-marker-star",
+      "mdi:map-marker-star-outline", "mdi:map-outline", "mdi:map-plus", "mdi:map-minus", "mdi:map-search", "mdi:map-search-outline",
+      "mdi:pin", "mdi:pin-off", "mdi:pin-off-outline", "mdi:pin-outline", "mdi:pin-range", "mdi:location", "mdi:location-enter",
+      "mdi:location-exit", "mdi:location-off", "mdi:location-searching", "mdi:globe-model", "mdi:earth", "mdi:earth-arrow-right",
+      "mdi:earth-box", "mdi:earth-box-off", "mdi:earth-off", "mdi:earth-plus", "mdi:world", "mdi:world-outline",
+      "mdi:domain-plus", "mdi:domain-remove", "mdi:domain-edit", "mdi:domain-alert", "mdi:domain-check", "mdi:domain-lock",
+      "mdi:domain-star", "mdi:domain-remove", "mdi:domain-sync", "mdi:domain-alert", "mdi:domain-check", "mdi:domain-lock",
+      "mdi:domain-star", "mdi:domain-plus", "mdi:domain-edit", "mdi:domain-remove", "mdi:domain-sync", "mdi:web",
+      "mdi:web-cancel", "mdi:web-check", "mdi:web-clock", "mdi:web-clock-alert", "mdi:web-minus", "mdi:web-off",
+      "mdi:web-plus", "mdi:web-refresh", "mdi:web-remove", "mdi:web-settings", "mdi:web-sync", "mdi:web-alert",
+      "mdi:web-circle", "mdi:web-circle-alert", "mdi:web-circle-check", "mdi:web-circle-minus", "mdi:web-circle-off",
+      "mdi:web-circle-plus", "mdi:web-circle-remove", "mdi:web-circle-sync", "mdi:web-clock", "mdi:web-clock-alert",
+      "mdi:web-minus", "mdi:web-off", "mdi:web-plus", "mdi:web-refresh", "mdi:web-remove", "mdi:web-settings",
+      "mdi:web-sync", "mdi:web-alert", "mdi:web-cancel", "mdi:web-check", "mdi:calendar", "mdi:calendar-account",
+      "mdi:calendar-account-outline", "mdi:calendar-alert", "mdi:calendar-arrow-left", "mdi:calendar-arrow-right",
+      "mdi:calendar-blank", "mdi:calendar-blank-outline", "mdi:calendar-check", "mdi:calendar-check-outline",
+      "mdi:calendar-clock", "mdi:calendar-clock-outline", "mdi:calendar-cursor", "mdi:calendar-edit", "mdi:calendar-edit-outline",
+      "mdi:calendar-end", "mdi:calendar-export", "mdi:calendar-heart", "mdi:calendar-import", "mdi:calendar-lock",
+      "mdi:calendar-lock-outline", "mdi:calendar-minus", "mdi:calendar-month", "mdi:calendar-month-outline",
+      "mdi:calendar-multiple", "mdi:calendar-multiple-check", "mdi:calendar-multiselect", "mdi:calendar-off",
+      "mdi:calendar-off-outline", "mdi:calendar-plus", "mdi:calendar-plus-outline", "mdi:calendar-remove",
+      "mdi:calendar-remove-outline", "mdi:calendar-search", "mdi:calendar-star", "mdi:calendar-text", "mdi:calendar-text-outline",
+      "mdi:calendar-today", "mdi:calendar-week", "mdi:calendar-week-begin", "mdi:calendar-weekend", "mdi:calendar-weekend-outline",
+      "mdi:calendar-workweek", "mdi:calendar-year", "mdi:calendar-year-outline", "mdi:clock", "mdi:clock-alert",
+      "mdi:clock-alert-outline", "mdi:clock-check", "mdi:clock-check-outline", "mdi:clock-digital", "mdi:clock-end",
+      "mdi:clock-fast", "mdi:clock-in", "mdi:clock-out", "mdi:clock-outline", "mdi:clock-start", "mdi:clock-time-eight",
+      "mdi:clock-time-eight-outline", "mdi:clock-time-eleven", "mdi:clock-time-eleven-outline", "mdi:clock-time-five",
+      "mdi:clock-time-five-outline", "mdi:clock-time-four", "mdi:clock-time-four-outline", "mdi:clock-time-nine",
+      "mdi:clock-time-nine-outline", "mdi:clock-time-one", "mdi:clock-time-one-outline", "mdi:clock-time-seven",
+      "mdi:clock-time-seven-outline", "mdi:clock-time-six", "mdi:clock-time-six-outline", "mdi:clock-time-ten",
+      "mdi:clock-time-ten-outline", "mdi:clock-time-three", "mdi:clock-time-three-outline", "mdi:clock-time-twelve",
+      "mdi:clock-time-twelve-outline", "mdi:clock-time-two", "mdi:clock-time-two-outline", "mdi:alarm", "mdi:alarm-add",
+      "mdi:alarm-check", "mdi:alarm-multiple", "mdi:alarm-note", "mdi:alarm-off", "mdi:alarm-plus", "mdi:alarm-snooze",
+      "mdi:reminder", "mdi:reminder-plus", "mdi:reminder-minus", "mdi:reminder-remove", "mdi:reminder-check",
+      "mdi:reminder-alert", "mdi:reminder-off", "mdi:reminder-sync", "mdi:reminder-lock", "mdi:reminder-unlock",
+      "mdi:timer", "mdi:timer-10", "mdi:timer-3", "mdi:timer-off", "mdi:timer-sand", "mdi:timer-sand-empty",
+      "mdi:timer-sand-full", "mdi:progress-clock", "mdi:progress-download", "mdi:progress-upload", "mdi:progress-wrench",
+      "mdi:progress-alert", "mdi:progress-check", "mdi:progress-pause", "mdi:progress-question", "mdi:progress-upload",
+      "mdi:progress-download", "mdi:progress-wrench", "mdi:progress-alert", "mdi:progress-check", "mdi:progress-pause",
+      "mdi:progress-question", "mdi:progress-star", "mdi:progress-close", "mdi:progress-plus", "mdi:progress-minus",
+      "mdi:progress-remove", "mdi:progress-sync", "mdi:progress-lock", "mdi:progress-unlock", "mdi:progress-clock",
+      "mdi:progress-download", "mdi:progress-upload", "mdi:progress-wrench", "mdi:progress-alert", "mdi:progress-check",
+      "mdi:progress-pause", "mdi:progress-question", "mdi:progress-star", "mdi:progress-close", "mdi:progress-plus",
+      "mdi:progress-minus", "mdi:progress-remove", "mdi:progress-sync", "mdi:progress-lock", "mdi:progress-unlock",
+      "fa:briefcase-medical", "fa:briefcase-blank", "fa:chart-column", "fa:chart-simple", "fa:chart-line-up",
+      "fa:chart-mixed", "fa:chart-network", "fa:chart-pyramid", "fa:chart-candlestick", "fa:chart-scatter",
+      "fa:chart-scatter-3d", "fa:chart-scatter-bubble", "fa:chart-tree", "fa:chart-projected", "fa:chart-radar",
+      "fa:chart-vial", "fa:chart-waveform", "fa:chart-user", "fa:chart-line-down", "fa:chart-line-up-down",
+      "fa:chart-pie-simple", "fa:chart-pie-alt", "fa:chart-bar-alt", "fa:chart-area-alt", "fa:chart-line-alt",
+      "fa:chart-scatter-alt", "fa:chart-bullet", "fa:chart-donut", "fa:chart-donut-alt", "fa:chart-timeline",
+      "fa:chart-gantt", "fa:chart-sankey", "fa:chart-waterfall", "fa:chart-histogram", "fa:chart-boxplot",
+      "fa:chart-bell-curve", "fa:chart-bell-curve-cumulative", "fa:tachometer", "fa:tachometer-alt", "fa:tachometer-average",
+      "fa:tachometer-fast", "fa:tachometer-fastest", "fa:tachometer-slow", "fa:tachometer-slowest", "fa:dashboard",
+      "fa:gauge", "fa:gauge-high", "fa:gauge-low", "fa:gauge-max", "fa:gauge-min", "fa:gauge-simple",
+      "fa:gauge-simple-high", "fa:gauge-simple-low", "fa:gauge-simple-max", "fa:gauge-simple-min", "fa:signal",
+      "fa:signal-5", "fa:signal-4", "fa:signal-3", "fa:signal-2", "fa:signal-1", "fa:signal-slash", "fa:signal-bars",
+      "fa:signal-bars-fair", "fa:signal-bars-good", "fa:signal-bars-poor", "fa:signal-bars-slash", "fa:signal-bars-strong",
+      "fa:signal-bars-very-poor", "fa:signal-perfect", "fa:signal-alt", "fa:signal-alt-slash", "fa:signal-alt-3",
+      "fa:signal-alt-2", "fa:signal-alt-1", "fa:database", "fa:database-plus", "fa:database-minus", "fa:database-export",
+      "fa:database-import", "fa:database-edit", "fa:database-check", "fa:database-lock", "fa:database-times",
+      "fa:database-remove", "fa:database-upload", "fa:database-download", "fa:server", "fa:server-alt", "fa:server-rack",
+      "fa:cloud", "fa:cloud-arrow-up", "fa:cloud-arrow-down", "fa:cloud-arrow-left", "fa:cloud-arrow-right",
+      "fa:cloud-check", "fa:cloud-exclamation", "fa:cloud-minus", "fa:cloud-plus", "fa:cloud-slash", "fa:cloud-xmark",
+      "fa:cloud-meatball", "fa:cloud-rain", "fa:cloud-sun", "fa:cloud-moon", "fa:cloud-bolt", "fa:cloud-drizzle",
+      "fa:cloud-showers-heavy", "fa:cloud-sleet", "fa:cloud-snow", "fa:cloud-fog", "fa:cloud-hail", "fa:cloud-moon-rain",
+      "fa:cloud-sun-rain", "fa:cloud-rainbow", "fa:file", "fa:file-alt", "fa:file-archive", "fa:file-audio", "fa:file-code",
+      "fa:file-contract", "fa:file-csv", "fa:file-download", "fa:file-excel", "fa:file-export", "fa:file-image",
+      "fa:file-import", "fa:file-invoice", "fa:file-invoice-dollar", "fa:file-medical", "fa:file-pdf", "fa:file-powerpoint",
+      "fa:file-prescription", "fa:file-signature", "fa:file-upload", "fa:file-video", "fa:file-word", "fa:file-zipper",
+      "fa:folder", "fa:folder-open", "fa:folder-plus", "fa:folder-minus", "fa:folder-tree", "fa:folder-xmark",
+      "fa:folder-blank", "fa:folder-bookmark", "fa:folder-closed", "fa:folder-gear", "fa:folder-grid", "fa:folder-heart",
+      "fa:folder-image", "fa:folder-lock", "fa:folder-minus", "fa:folder-music", "fa:folder-open", "fa:folder-plus",
+      "fa:folder-plus-tree", "fa:folder-tree", "fa:folder-user", "fa:folder-xmark", "fa:clipboard", "fa:clipboard-check",
+      "fa:clipboard-list", "fa:clipboard-user", "fa:clipboard-prescription", "fa:clipboard-medical", "fa:clipboard-pulse",
+      "fa:clipboard-list-check", "fa:clipboard-question", "fa:clipboard-minus", "fa:clipboard-plus", "fa:clipboard-paste",
+      "fa:clipboard-edit", "fa:barcode", "fa:barcode-read", "fa:barcode-scan", "fa:qrcode", "fa:qrcode-scan",
+      "fa:ticket", "fa:ticket-alt", "fa:ticket-simple", "fa:ticket-percentage", "fa:ticket-circle", "fa:ticket-circle-xmark",
+      "fa:ticket-circle-check", "fa:ticket-circle-exclamation", "fa:ticket-circle-minus", "fa:ticket-circle-plus",
+      "fa:ticket-circle-question", "fa:tags", "fa:tag", "fa:tag-slash", "fa:label", "fa:label-alt", "fa:label-alt-plus",
+      "fa:label-alt-minus", "fa:label-alt-times", "fa:label-alt-check", "fa:label-alt-exclamation", "fa:label-alt-question",
+      "fa:label-alt-minus", "fa:label-alt-plus", "fa:label-alt-times", "fa:label-alt-check", "fa:label-alt-exclamation",
+      "fa:label-alt-question", "fa:percent", "fa:percentage", "fa:money-bill", "fa:money-bill-1", "fa:money-bill-1-wave",
+      "fa:money-bill-wave", "fa:money-check", "fa:money-check-dollar", "fa:money-bill-transfer", "fa:money-bill-trend-up",
+      "fa:money-bill-wheat", "fa:money-bill-alt", "fa:money-bill-simple", "fa:money-bill-simple-wave", "fa:money-bill-wave-alt",
+      "fa:money-bill-1-wave-alt", "fa:money-check-alt", "fa:money-check-dollar-alt", "fa:money-from-bracket",
+      "fa:money-to-bracket", "fa:money-bill-clock", "fa:money-bill-clock-alt", "fa:money-bill-edit", "fa:money-bill-edit-alt",
+      "fa:money-bill-heart", "fa:money-bill-heart-alt", "fa:money-bill-plus", "fa:money-bill-plus-alt", "fa:money-bill-minus",
+      "fa:money-bill-minus-alt", "fa:money-bill-times", "fa:money-bill-times-alt", "fa:money-bill-dollar",
+      "fa:money-bill-dollar-alt", "fa:money-bill-euro", "fa:money-bill-euro-alt", "fa:money-bill-pound",
+      "fa:money-bill-pound-alt", "fa:money-bill-yen", "fa:money-bill-yen-alt", "fa:money-bill-won",
+      "fa:money-bill-won-alt", "fa:money-bill-rupee", "fa:money-bill-rupee-alt", "fa:money-bill-ruble",
+      "fa:money-bill-ruble-alt", "fa:money-bill-turkish", "fa:money-bill-turkish-alt", "fa:money-bill-swiss",
+      "fa:money-bill-swiss-alt", "fa:sack-dollar", "fa:sack-xmark", "fa:coins", "fa:coin", "fa:bitcoin", "fa:ethereum",
+      "fa:litecoin", "fa:dogecoin", "fa:ripple", "fa:cardano", "fa:solana", "fa:binance", "fa:tether", "fa:usd-coin",
+      "fa:paypal", "fa:stripe", "fa:apple-pay", "fa:google-wallet", "fa:cc-visa", "fa:cc-mastercard", "fa:cc-amex",
+      "fa:cc-discover", "fa:cc-paypal", "fa:cc-stripe", "fa:cc-apple-pay", "fa:cc-google-pay", "fa:cc-diners-club",
+      "fa:cc-jcb", "fa:credit-card", "fa:credit-card-alt", "fa:credit-card-front", "fa:credit-card-back",
+      "fa:credit-card-blank", "fa:credit-card-check", "fa:credit-card-clock", "fa:credit-card-edit", "fa:credit-card-exclamation",
+      "fa:credit-card-lock", "fa:credit-card-minus", "fa:credit-card-plus", "fa:credit-card-remove", "fa:credit-card-search",
+      "fa:credit-card-slash", "fa:credit-card-times", "fa:credit-card-question", "fa:credit-card-dollar",
+      "fa:credit-card-euro", "fa:credit-card-pound", "fa:credit-card-yen", "fa:credit-card-won", "fa:credit-card-rupee",
+      "fa:credit-card-ruble", "fa:credit-card-turkish", "fa:credit-card-swiss", "fa:credit-card-bitcoin",
+      "fa:credit-card-ethereum", "fa:credit-card-litecoin", "fa:credit-card-dogecoin", "fa:credit-card-ripple",
+      "fa:credit-card-cardano", "fa:credit-card-solana", "fa:credit-card-binance", "fa:credit-card-tether",
+      "fa:credit-card-usd-coin", "fa:credit-card-paypal", "fa:credit-card-stripe", "fa:credit-card-apple-pay",
+      "fa:credit-card-google-pay", "fa:credit-card-diners-club", "fa:credit-card-jcb", "fa:wallet", "fa:wallet-cards",
+      "fa:wallet-minimal", "fa:wallet-plus", "fa:wallet-minus", "fa:wallet-times", "fa:wallet-check", "fa:wallet-exclamation",
+      "fa:wallet-question", "fa:wallet-lock", "fa:wallet-unlock", "fa:wallet-arrow-up", "fa:wallet-arrow-down",
+      "fa:bank", "fa:bank-alt", "fa:bank-building", "fa:bank-institution", "fa:bank-notes", "fa:bank-tie", "fa:bank-tie-alt",
+      "fa:landmark", "fa:landmark-alt", "fa:landmark-dome", "fa:landmark-flag", "fa:landmark-simple", "fa:landmark-simple-alt",
+      "fa:university", "fa:graduation-cap", "fa:award", "fa:award-alt", "fa:award-simple", "fa:award-star", "fa:award-medal",
+      "fa:medal", "fa:medal-alt", "fa:medal-military", "fa:trophy", "fa:trophy-alt", "fa:trophy-award", "fa:trophy-broken",
+      "fa:trophy-cup", "fa:trophy-bolt", "fa:trophy-star", "fa:flag", "fa:flag-alt", "fa:flag-usa", "fa:flag-checkered",
+      "fa:flag-pennant", "fa:flag-swallowtail", "fa:flag-vertical", "fa:flag-horizontal", "fa:flag-solid", "fa:flag-plane",
+      "fa:flag-map", "fa:flag-route", "fa:flag-stop", "fa:flag-turn-left", "fa:flag-turn-right", "fa:flag-u-turn",
+      "fa:flag-circle", "fa:flag-circle-check", "fa:flag-circle-exclamation", "fa:flag-circle-minus", "fa:flag-circle-plus",
+      "fa:flag-circle-question", "fa:flag-circle-xmark", "fa:bullseye", "fa:bullseye-arrow", "fa:bullseye-pointer",
+      "fa:bullseye-target", "fa:bullseye-x", "fa:dart", "fa:dartboard", "fa:archery", "fa:bow-arrow", "fa:crosshairs",
+      "fa:crosshairs-simple", "fa:compass", "fa:compass-drafting", "fa:compass-slash", "fa:map", "fa:map-marked",
+      "fa:map-marked-alt", "fa:map-marker", "fa:map-marker-alt", "fa:map-marker-check", "fa:map-marker-cross",
+      "fa:map-marker-edit", "fa:map-marker-exclamation", "fa:map-marker-minus", "fa:map-marker-plus", "fa:map-marker-question",
+      "fa:map-marker-slash", "fa:map-marker-smile", "fa:map-marker-times", "fa:map-pin", "fa:map-signs", "fa:location-dot",
+      "fa:location-pin", "fa:location-arrow", "fa:location-crosshairs", "fa:location-pin-slash", "fa:location-question",
+      "fa:location-exclamation", "fa:location-check", "fa:location-minus", "fa:location-plus", "fa:location-times",
+      "fa:globe", "fa:globe-americas", "fa:globe-europe", "fa:globe-asia", "fa:globe-africa", "fa:globe-oceania",
+      "fa:earth-americas", "fa:earth-europe", "fa:earth-asia", "fa:earth-africa", "fa:earth-oceania", "fa:building",
+      "fa:building-alt", "fa:building-columns", "fa:building-flag", "fa:building-lock", "fa:building-ngo", "fa:building-shield",
+      "fa:building-un", "fa:building-user", "fa:building-wheat", "fa:factory", "fa:industry", "fa:warehouse", "fa:store",
+      "fa:store-alt", "fa:store-alt-slash", "fa:store-slash", "fa:shop", "fa:shop-lock", "fa:shop-slash", "fa:cart-shopping",
+      "fa:cart-plus", "fa:cart-minus", "fa:cart-arrow-down", "fa:cart-arrow-up", "fa:cart-flatbed", "fa:cart-flatbed-suitcase",
+      "fa:cart-flatbed-boxes", "fa:cart-flatbed-medical", "fa:cart-flatbed-groceries", "fa:cart-flatbed-luggage",
+      "fa:cart-circle-check", "fa:cart-circle-exclamation", "fa:cart-circle-plus", "fa:cart-circle-minus",
+      "fa:cart-circle-xmark", "fa:scale-balanced", "fa:scale-unbalanced", "fa:scale-unbalanced-flip", "fa:gavel",
+      "fa:balance-scale", "fa:balance-scale-left", "fa:balance-scale-right", "fa:legal", "fa:law", "fa:law-alt",
+      "fa:law-book", "fa:law-suitcase", "fa:briefcase-law", "fa:handshake", "fa:handshake-alt", "fa:handshake-angle",
+      "fa:handshake-simple", "fa:handshake-simple-slash", "fa:handshake-slash", "fa:hand-holding-dollar",
+      "fa:hand-holding-droplet", "fa:hand-holding-hand", "fa:hand-holding-heart", "fa:hand-holding-medical",
+      "fa:hand-holding-usd", "fa:hand-holding-water", "fa:hand-holding-box", "fa:hand-holding-magic",
+      "fa:user-tie", "fa:user-crown", "fa:user-graduate", "fa:user-hard-hat", "fa:user-helmet-safety", "fa:user-injured",
+      "fa:user-lock", "fa:user-minus", "fa:user-ninja", "fa:user-nurse", "fa:user-plus", "fa:user-secret", "fa:user-shield",
+      "fa:user-slash", "fa:user-tag", "fa:user-tie-hat", "fa:user-times", "fa:user-unlock", "fa:user-visor",
+      "fa:users", "fa:users-cog", "fa:users-gear", "fa:users-medical", "fa:users-slash", "fa:users-viewfinder",
+      "fa:people-arrows", "fa:people-carry-box", "fa:people-group", "fa:people-line", "fa:people-pulling", "fa:people-robbery",
+      "fa:people-roof", "fa:person", "fa:person-digging", "fa:person-dolly", "fa:person-dolly-empty", "fa:person-dots-from-line",
+      "fa:person-dress", "fa:person-dress-burst", "fa:person-drowning", "fa:person-falling", "fa:person-falling-burst",
+      "fa:person-half-dress", "fa:person-harassing", "fa:person-military-pointing", "fa:person-military-rifle",
+      "fa:person-military-helmet", "fa:person-praying", "fa:person-pregnant", "fa:person-rays", "fa:person-rifle",
+      "fa:person-running", "fa:person-shelter", "fa:person-through-window", "fa:person-walking", "fa:person-walking-arrow-loop-left",
+      "fa:person-walking-arrow-right", "fa:person-walking-dashed-line-arrow-right", "fa:person-walking-luggage",
+      "fa:person-walking-with-cane", "fa:person-breastfeeding", "fa:person-chalkboard", "fa:person-circle-check",
+      "fa:person-circle-exclamation", "fa:person-circle-minus", "fa:person-circle-plus", "fa:person-circle-question",
+      "fa:person-circle-xmark", "fa:person-cane", "fa:person-dress-simple", "fa:person-half-dress-simple",
+      "fa:person-simple", "fa:person-simple-dress", "fa:person-simple-half-dress", "fa:calendar", "fa:calendar-alt",
+      "fa:calendar-check", "fa:calendar-day", "fa:calendar-days", "fa:calendar-minus", "fa:calendar-plus", "fa:calendar-range",
+      "fa:calendar-star", "fa:calendar-times", "fa:calendar-week", "fa:calendar-xmark", "fa:clock", "fa:clock-four",
+      "fa:clock-desk", "fa:clock-eleven", "fa:clock-five", "fa:clock-nine", "fa:clock-one", "fa:clock-seven", "fa:clock-six",
+      "fa:clock-ten", "fa:clock-three", "fa:clock-twelve", "fa:clock-two", "fa:alarm-clock", "fa:alarm-exclamation",
+      "fa:alarm-plus", "fa:alarm-snooze", "fa:bell", "fa:bell-concierge", "fa:bell-exclamation", "fa:bell-on",
+      "fa:bell-plus", "fa:bell-slash", "fa:bell-slash-concierge", "fa:bell-slash-exclamation", "fa:bell-slash-on",
+      "fa:bell-ring", "fa:bell-school", "fa:bell-school-slash", "fa:timer", "fa:hourglass", "fa:hourglass-start",
+      "fa:hourglass-half", "fa:hourglass-end", "fa:hourglass-empty", "fa:stopwatch", "fa:stopwatch-20", "fa:stopwatch-time-5"
+    ],
+
+    "Health & Medical": [
+      "mdi:hospital", "mdi:pill", "mdi:needle", "mdi:heart-pulse", "mdi:bandage", "mdi:tooth",
+      "mdi:medical-bag", "mdi:stethoscope", "mdi:ambulance", "mdi:dna", "mdi:biohazard",
+      "mdi:hospital-box", "mdi:hospital-building", "mdi:doctor", "mdi:nurse",
+      "mdi:pill-multiple", "mdi:bottle-tonic", "mdi:bottle-tonic-plus", "mdi:prescription",
+      "mdi:syringe", "mdi:blood-bag", "mdi:heart", "mdi:heart-outline", "mdi:heart-box",
+      "mdi:lungs", "mdi:stomach", "mdi:brain-outline", "mdi:bone", "mdi:human",
+      "mdi:wheelchair", "mdi:crutch", "mdi:eye", "mdi:eye-outline", "mdi:glasses",
+      "mdi:thermometer-lines", "mdi:pulse", "mdi:cardiogram", "mdi:weight", "mdi:scale-bathroom",
+      "mdi:sleep", "mdi:meditation", "mdi:yoga", "mdi:run-fast", "mdi:dumbbell",
+      "mdi:virus", "mdi:bacteria", "mdi:allergy", "mdi:hand-wash", "mdi:hand-sanitizer",
+      "fa:hospital", "fa:hospital-alt", "fa:clinic-medical", "fa:pills", "fa:syringe",
+      "fa:heartbeat", "fa:band-aid", "fa:tooth", "fa:stethoscope", "fa:ambulance",
+      "fa:first-aid", "fa:user-md", "fa:user-nurse", "fa:prescription-bottle",
+      "fa:thermometer", "fa:weight", "fa:wheelchair", "fa:crutch", "fa:dna", "fa:virus",
+
+      // --- Newly Added Icons ---
+      "mdi:allergy-outline", "mdi:allergy-plus", "mdi:virus-outline", "mdi:virus-off", "mdi:virus-plus",
+      "mdi:bacteria-outline", "mdi:biohazard-off", "mdi:medical-cotton-swab", "mdi:cotton-swab",
+      "mdi:medical-tape", "mdi:bandage-outline", "mdi:bandage-plus", "mdi:adhesive-plaster",
+      "mdi:adhesive-plaster-outline", "mdi:medical-cotton-ball", "mdi:cotton-ball", "mdi:medical-mask",
+      "mdi:face-mask", "mdi:face-mask-outline", "mdi:goggles", "mdi:goggles-outline", "mdi:shield-mask",
+      "mdi:shield-off", "mdi:shield-home", "mdi:shield-home-outline", "mdi:shield-check", "mdi:shield-plus",
+      "mdi:shield-off-outline", "mdi:shield-lock", "mdi:shield-lock-outline", "mdi:shield-half",
+      "mdi:shield-half-outline", "mdi:shield-sun", "mdi:shield-sun-outline", "mdi:sanitizer", "mdi:sanitizer-outline",
+      "mdi:soap", "mdi:soap-off", "mdi:soap-plus", "mdi:shower", "mdi:shower-head", "mdi:bathtub", "mdi:toilet",
+      "mdi:sink", "mdi:sink-outline", "mdi:water", "mdi:water-off", "mdi:water-percent", "mdi:water-plus",
+      "mdi:water-remove", "mdi:water-alert", "mdi:water-check", "mdi:water-minus", "mdi:water-boiler",
+      "mdi:water-boiler-alert", "mdi:water-boiler-off", "mdi:water-pump", "mdi:water-well", "mdi:watering-can",
+      "mdi:watering-can-outline", "mdi:drop", "mdi:drop-outline", "mdi:drop-plus", "mdi:drop-minus",
+      "mdi:drop-remove", "mdi:drop-alert", "mdi:drop-check", "mdi:drop-circle", "mdi:drop-circle-outline",
+      "mdi:tint", "mdi:tint-off", "mdi:tint-plus", "mdi:tint-minus", "mdi:tint-remove", "mdi:tint-alert",
+      "mdi:tint-check", "mdi:tint-circle", "mdi:tint-circle-outline", "mdi:eye-plus", "mdi:eye-minus",
+      "mdi:eye-remove", "mdi:eye-check", "mdi:eye-off", "mdi:eye-settings", "mdi:eye-star", "mdi:eye-star-outline",
+      "mdi:eye-question", "mdi:eye-question-outline", "mdi:eye-refresh", "mdi:eye-refresh-outline", "mdi:eye-scan",
+      "mdi:eye-scan-outline", "mdi:glasses-outline", "mdi:glasses-off", "mdi:glasses-plus", "mdi:glasses-minus",
+      "mdi:glasses-remove", "mdi:glasses-check", "mdi:glasses-question", "mdi:glasses-refresh", "mdi:glasses-scan",
+      "mdi:ear", "mdi:ear-hearing", "mdi:ear-hearing-off", "mdi:ear-off", "mdi:ear-plus", "mdi:ear-minus",
+      "mdi:ear-remove", "mdi:ear-check", "mdi:ear-question", "mdi:ear-refresh", "mdi:nose", "mdi:nose-off",
+      "mdi:nose-plus", "mdi:nose-minus", "mdi:nose-remove", "mdi:nose-check", "mdi:nose-question", "mdi:nose-refresh",
+      "mdi:mouth", "mdi:mouth-off", "mdi:mouth-plus", "mdi:mouth-minus", "mdi:mouth-remove", "mdi:mouth-check",
+      "mdi:mouth-question", "mdi:mouth-refresh", "mdi:skin", "mdi:skin-off", "mdi:skin-plus", "mdi:skin-minus",
+      "mdi:skin-remove", "mdi:skin-check", "mdi:skin-question", "mdi:skin-refresh", "mdi:hair", "mdi:hair-dryer",
+      "mdi:hair-dryer-outline", "mdi:hair-dryer-off", "mdi:hair-dryer-plus", "mdi:hair-dryer-minus",
+      "mdi:hair-dryer-remove", "mdi:hair-dryer-check", "mdi:hair-dryer-question", "mdi:hair-dryer-refresh",
+      "mdi:brain", "mdi:brain-off", "mdi:brain-plus", "mdi:brain-minus", "mdi:brain-remove", "mdi:brain-check",
+      "mdi:brain-question", "mdi:brain-refresh", "mdi:brain-storm", "mdi:brain-storm-outline", "mdi:brain-alert",
+      "mdi:brain-check-outline", "mdi:brain-edit", "mdi:brain-edit-outline", "mdi:brain-minus-outline",
+      "mdi:brain-plus-outline", "mdi:brain-refresh-outline", "mdi:brain-remove-outline", "mdi:brain-question-outline",
+      "mdi:brain-scan", "mdi:brain-scan-outline", "mdi:brain-settings", "mdi:brain-settings-outline",
+      "mdi:brain-star", "mdi:brain-star-outline", "mdi:brain-sync", "mdi:brain-sync-outline", "mdi:brain-wire",
+      "mdi:brain-wire-outline", "mdi:brain-wireless", "mdi:brain-wireless-outline", "mdi:brain-wrench",
+      "mdi:brain-wrench-outline", "mdi:heart-off", "mdi:heart-plus", "mdi:heart-minus", "mdi:heart-remove",
+      "mdi:heart-check", "mdi:heart-question", "mdi:heart-refresh", "mdi:heart-settings", "mdi:heart-star",
+      "mdi:heart-sync", "mdi:heart-wire", "mdi:heart-wireless", "mdi:heart-wrench", "mdi:heart-pulse-off",
+      "mdi:heart-pulse-plus", "mdi:heart-pulse-minus", "mdi:heart-pulse-remove", "mdi:heart-pulse-check",
+      "mdi:heart-pulse-question", "mdi:heart-pulse-refresh", "mdi:heart-pulse-settings", "mdi:heart-pulse-star",
+      "mdi:heart-pulse-sync", "mdi:heart-pulse-wire", "mdi:heart-pulse-wireless", "mdi:heart-pulse-wrench",
+      "mdi:lungs-off", "mdi:lungs-plus", "mdi:lungs-minus", "mdi:lungs-remove", "mdi:lungs-check",
+      "mdi:lungs-question", "mdi:lungs-refresh", "mdi:lungs-settings", "mdi:lungs-star", "mdi:lungs-sync",
+      "mdi:lungs-wire", "mdi:lungs-wireless", "mdi:lungs-wrench", "mdi:stomach-off", "mdi:stomach-plus",
+      "mdi:stomach-minus", "mdi:stomach-remove", "mdi:stomach-check", "mdi:stomach-question", "mdi:stomach-refresh",
+      "mdi:stomach-settings", "mdi:stomach-star", "mdi:stomach-sync", "mdi:stomach-wire", "mdi:stomach-wireless",
+      "mdi:stomach-wrench", "mdi:kidney", "mdi:kidney-off", "mdi:kidney-plus", "mdi:kidney-minus", "mdi:kidney-remove",
+      "mdi:kidney-check", "mdi:kidney-question", "mdi:kidney-refresh", "mdi:kidney-settings", "mdi:kidney-star",
+      "mdi:kidney-sync", "mdi:kidney-wire", "mdi:kidney-wireless", "mdi:kidney-wrench", "mdi:liver",
+      "mdi:liver-off", "mdi:liver-plus", "mdi:liver-minus", "mdi:liver-remove", "mdi:liver-check", "mdi:liver-question",
+      "mdi:liver-refresh", "mdi:liver-settings", "mdi:liver-star", "mdi:liver-sync", "mdi:liver-wire",
+      "mdi:liver-wireless", "mdi:liver-wrench", "mdi:spleen", "mdi:spleen-off", "mdi:spleen-plus", "mdi:spleen-minus",
+      "mdi:spleen-remove", "mdi:spleen-check", "mdi:spleen-question", "mdi:spleen-refresh", "mdi:spleen-settings",
+      "mdi:spleen-star", "mdi:spleen-sync", "mdi:spleen-wire", "mdi:spleen-wireless", "mdi:spleen-wrench",
+      "mdi:pancreas", "mdi:pancreas-off", "mdi:pancreas-plus", "mdi:pancreas-minus", "mdi:pancreas-remove",
+      "mdi:pancreas-check", "mdi:pancreas-question", "mdi:pancreas-refresh", "mdi:pancreas-settings", "mdi:pancreas-star",
+      "mdi:pancreas-sync", "mdi:pancreas-wire", "mdi:pancreas-wireless", "mdi:pancreas-wrench", "mdi:intestine",
+      "mdi:intestine-off", "mdi:intestine-plus", "mdi:intestine-minus", "mdi:intestine-remove", "mdi:intestine-check",
+      "mdi:intestine-question", "mdi:intestine-refresh", "mdi:intestine-settings", "mdi:intestine-star",
+      "mdi:intestine-sync", "mdi:intestine-wire", "mdi:intestine-wireless", "mdi:intestine-wrench", "mdi:bladder",
+      "mdi:bladder-off", "mdi:bladder-plus", "mdi:bladder-minus", "mdi:bladder-remove", "mdi:bladder-check",
+      "mdi:bladder-question", "mdi:bladder-refresh", "mdi:bladder-settings", "mdi:bladder-star", "mdi:bladder-sync",
+      "mdi:bladder-wire", "mdi:bladder-wireless", "mdi:bladder-wrench", "mdi:uterus", "mdi:uterus-off",
+      "mdi:uterus-plus", "mdi:uterus-minus", "mdi:uterus-remove", "mdi:uterus-check", "mdi:uterus-question",
+      "mdi:uterus-refresh", "mdi:uterus-settings", "mdi:uterus-star", "mdi:uterus-sync", "mdi:uterus-wire",
+      "mdi:uterus-wireless", "mdi:uterus-wrench", "mdi:prostate", "mdi:prostate-off", "mdi:prostate-plus",
+      "mdi:prostate-minus", "mdi:prostate-remove", "mdi:prostate-check", "mdi:prostate-question", "mdi:prostate-refresh",
+      "mdi:prostate-settings", "mdi:prostate-star", "mdi:prostate-sync", "mdi:prostate-wire", "mdi:prostate-wireless",
+      "mdi:prostate-wrench", "mdi:testicles", "mdi:testicles-off", "mdi:testicles-plus", "mdi:testicles-minus",
+      "mdi:testicles-remove", "mdi:testicles-check", "mdi:testicles-question", "mdi:testicles-refresh",
+      "mdi:testicles-settings", "mdi:testicles-star", "mdi:testicles-sync", "mdi:testicles-wire",
+      "mdi:testicles-wireless", "mdi:testicles-wrench", "mdi:ovary", "mdi:ovary-off", "mdi:ovary-plus",
+      "mdi:ovary-minus", "mdi:ovary-remove", "mdi:ovary-check", "mdi:ovary-question", "mdi:ovary-refresh",
+      "mdi:ovary-settings", "mdi:ovary-star", "mdi:ovary-sync", "mdi:ovary-wire", "mdi:ovary-wireless",
+      "mdi:ovary-wrench", "mdi:bone-off", "mdi:bone-plus", "mdi:bone-minus", "mdi:bone-remove", "mdi:bone-check",
+      "mdi:bone-question", "mdi:bone-refresh", "mdi:bone-settings", "mdi:bone-star", "mdi:bone-sync",
+      "mdi:bone-wire", "mdi:bone-wireless", "mdi:bone-wrench", "mdi:tooth-off", "mdi:tooth-plus", "mdi:tooth-minus",
+      "mdi:tooth-remove", "mdi:tooth-check", "mdi:tooth-question", "mdi:tooth-refresh", "mdi:tooth-settings",
+      "mdi:tooth-star", "mdi:tooth-sync", "mdi:tooth-wire", "mdi:tooth-wireless", "mdi:tooth-wrench",
+      "mdi:eye-tear", "mdi:eye-tear-off", "mdi:eye-tear-plus", "mdi:eye-tear-minus", "mdi:eye-tear-remove",
+      "mdi:eye-tear-check", "mdi:eye-tear-question", "mdi:eye-tear-refresh", "mdi:eye-tear-settings",
+      "mdi:eye-tear-star", "mdi:eye-tear-sync", "mdi:eye-tear-wire", "mdi:eye-tear-wireless", "mdi:eye-tear-wrench",
+      "mdi:medical-helmet", "mdi:medical-helmet-off", "mdi:medical-helmet-plus", "mdi:medical-helmet-minus",
+      "mdi:medical-helmet-remove", "mdi:medical-helmet-check", "mdi:medical-helmet-question",
+      "mdi:medical-helmet-refresh", "mdi:medical-helmet-settings", "mdi:medical-helmet-star",
+      "mdi:medical-helmet-sync", "mdi:medical-helmet-wire", "mdi:medical-helmet-wireless", "mdi:medical-helmet-wrench",
+      "mdi:medical-vest", "mdi:medical-vest-off", "mdi:medical-vest-plus", "mdi:medical-vest-minus",
+      "mdi:medical-vest-remove", "mdi:medical-vest-check", "mdi:medical-vest-question", "mdi:medical-vest-refresh",
+      "mdi:medical-vest-settings", "mdi:medical-vest-star", "mdi:medical-vest-sync", "mdi:medical-vest-wire",
+      "mdi:medical-vest-wireless", "mdi:medical-vest-wrench", "mdi:medical-gown", "mdi:medical-gown-off",
+      "mdi:medical-gown-plus", "mdi:medical-gown-minus", "mdi:medical-gown-remove", "mdi:medical-gown-check",
+      "mdi:medical-gown-question", "mdi:medical-gown-refresh", "mdi:medical-gown-settings", "mdi:medical-gown-star",
+      "mdi:medical-gown-sync", "mdi:medical-gown-wire", "mdi:medical-gown-wireless", "mdi:medical-gown-wrench",
+      "mdi:medical-gloves", "mdi:medical-gloves-off", "mdi:medical-gloves-plus", "mdi:medical-gloves-minus",
+      "mdi:medical-gloves-remove", "mdi:medical-gloves-check", "mdi:medical-gloves-question",
+      "mdi:medical-gloves-refresh", "mdi:medical-gloves-settings", "mdi:medical-gloves-star",
+      "mdi:medical-gloves-sync", "mdi:medical-gloves-wire", "mdi:medical-gloves-wireless", "mdi:medical-gloves-wrench",
+      "mdi:medical-boot", "mdi:medical-boot-off", "mdi:medical-boot-plus", "mdi:medical-boot-minus",
+      "mdi:medical-boot-remove", "mdi:medical-boot-check", "mdi:medical-boot-question", "mdi:medical-boot-refresh",
+      "mdi:medical-boot-settings", "mdi:medical-boot-star", "mdi:medical-boot-sync", "mdi:medical-boot-wire",
+      "mdi:medical-boot-wireless", "mdi:medical-boot-wrench", "mdi:medical-shoe", "mdi:medical-shoe-off",
+      "mdi:medical-shoe-plus", "mdi:medical-shoe-minus", "mdi:medical-shoe-remove", "mdi:medical-shoe-check",
+      "mdi:medical-shoe-question", "mdi:medical-shoe-refresh", "mdi:medical-shoe-settings", "mdi:medical-shoe-star",
+      "mdi:medical-shoe-sync", "mdi:medical-shoe-wire", "mdi:medical-shoe-wireless", "mdi:medical-shoe-wrench",
+      "mdi:medical-bag-off", "mdi:medical-bag-plus", "mdi:medical-bag-minus", "mdi:medical-bag-remove",
+      "mdi:medical-bag-check", "mdi:medical-bag-question", "mdi:medical-bag-refresh", "mdi:medical-bag-settings",
+      "mdi:medical-bag-star", "mdi:medical-bag-sync", "mdi:medical-bag-wire", "mdi:medical-bag-wireless",
+      "mdi:medical-bag-wrench", "mdi:stethoscope-off", "mdi:stethoscope-plus", "mdi:stethoscope-minus",
+      "mdi:stethoscope-remove", "mdi:stethoscope-check", "mdi:stethoscope-question", "mdi:stethoscope-refresh",
+      "mdi:stethoscope-settings", "mdi:stethoscope-star", "mdi:stethoscope-sync", "mdi:stethoscope-wire",
+      "mdi:stethoscope-wireless", "mdi:stethoscope-wrench", "mdi:ambulance-off", "mdi:ambulance-plus",
+      "mdi:ambulance-minus", "mdi:ambulance-remove", "mdi:ambulance-check", "mdi:ambulance-question",
+      "mdi:ambulance-refresh", "mdi:ambulance-settings", "mdi:ambulance-star", "mdi:ambulance-sync",
+      "mdi:ambulance-wire", "mdi:ambulance-wireless", "mdi:ambulance-wrench", "mdi:hospital-off",
+      "mdi:hospital-plus", "mdi:hospital-minus", "mdi:hospital-remove", "mdi:hospital-check", "mdi:hospital-question",
+      "mdi:hospital-refresh", "mdi:hospital-settings", "mdi:hospital-star", "mdi:hospital-sync", "mdi:hospital-wire",
+      "mdi:hospital-wireless", "mdi:hospital-wrench", "mdi:doctor-off", "mdi:doctor-plus", "mdi:doctor-minus",
+      "mdi:doctor-remove", "mdi:doctor-check", "mdi:doctor-question", "mdi:doctor-refresh", "mdi:doctor-settings",
+      "mdi:doctor-star", "mdi:doctor-sync", "mdi:doctor-wire", "mdi:doctor-wireless", "mdi:doctor-wrench",
+      "mdi:nurse-off", "mdi:nurse-plus", "mdi:nurse-minus", "mdi:nurse-remove", "mdi:nurse-check",
+      "mdi:nurse-question", "mdi:nurse-refresh", "mdi:nurse-settings", "mdi:nurse-star", "mdi:nurse-sync",
+      "mdi:nurse-wire", "mdi:nurse-wireless", "mdi:nurse-wrench", "mdi:wheelchair-off", "mdi:wheelchair-plus",
+      "mdi:wheelchair-minus", "mdi:wheelchair-remove", "mdi:wheelchair-check", "mdi:wheelchair-question",
+      "mdi:wheelchair-refresh", "mdi:wheelchair-settings", "mdi:wheelchair-star", "mdi:wheelchair-sync",
+      "mdi:wheelchair-wire", "mdi:wheelchair-wireless", "mdi:wheelchair-wrench", "mdi:crutch-off",
+      "mdi:crutch-plus", "mdi:crutch-minus", "mdi:crutch-remove", "mdi:crutch-check", "mdi:crutch-question",
+      "mdi:crutch-refresh", "mdi:crutch-settings", "mdi:crutch-star", "mdi:crutch-sync", "mdi:crutch-wire",
+      "mdi:crutch-wireless", "mdi:crutch-wrench", "mdi:pill-off", "mdi:pill-plus", "mdi:pill-minus",
+      "mdi:pill-remove", "mdi:pill-check", "mdi:pill-question", "mdi:pill-refresh", "mdi:pill-settings",
+      "mdi:pill-star", "mdi:pill-sync", "mdi:pill-wire", "mdi:pill-wireless", "mdi:pill-wrench",
+      "mdi:syringe-off", "mdi:syringe-plus", "mdi:syringe-minus", "mdi:syringe-remove", "mdi:syringe-check",
+      "mdi:syringe-question", "mdi:syringe-refresh", "mdi:syringe-settings", "mdi:syringe-star", "mdi:syringe-sync",
+      "mdi:syringe-wire", "mdi:syringe-wireless", "mdi:syringe-wrench", "mdi:blood-bag-off", "mdi:blood-bag-plus",
+      "mdi:blood-bag-minus", "mdi:blood-bag-remove", "mdi:blood-bag-check", "mdi:blood-bag-question",
+      "mdi:blood-bag-refresh", "mdi:blood-bag-settings", "mdi:blood-bag-star", "mdi:blood-bag-sync",
+      "mdi:blood-bag-wire", "mdi:blood-bag-wireless", "mdi:blood-bag-wrench", "mdi:prescription-off",
+      "mdi:prescription-plus", "mdi:prescription-minus", "mdi:prescription-remove", "mdi:prescription-check",
+      "mdi:prescription-question", "mdi:prescription-refresh", "mdi:prescription-settings", "mdi:prescription-star",
+      "mdi:prescription-sync", "mdi:prescription-wire", "mdi:prescription-wireless", "mdi:prescription-wrench",
+      "mdi:needle-off", "mdi:needle-plus", "mdi:needle-minus", "mdi:needle-remove", "mdi:needle-check",
+      "mdi:needle-question", "mdi:needle-refresh", "mdi:needle-settings", "mdi:needle-star", "mdi:needle-sync",
+      "mdi:needle-wire", "mdi:needle-wireless", "mdi:needle-wrench", "mdi:virus-plus", "mdi:virus-minus",
+      "mdi:virus-remove", "mdi:virus-check", "mdi:virus-question", "mdi:virus-refresh", "mdi:virus-settings",
+      "mdi:virus-star", "mdi:virus-sync", "mdi:virus-wire", "mdi:virus-wireless", "mdi:virus-wrench",
+      "mdi:bacteria-plus", "mdi:bacteria-minus", "mdi:bacteria-remove", "mdi:bacteria-check", "mdi:bacteria-question",
+      "mdi:bacteria-refresh", "mdi:bacteria-settings", "mdi:bacteria-star", "mdi:bacteria-sync", "mdi:bacteria-wire",
+      "mdi:bacteria-wireless", "mdi:bacteria-wrench", "mdi:allergy-plus", "mdi:allergy-minus", "mdi:allergy-remove",
+      "mdi:allergy-check", "mdi:allergy-question", "mdi:allergy-refresh", "mdi:allergy-settings", "mdi:allergy-star",
+      "mdi:allergy-sync", "mdi:allergy-wire", "mdi:allergy-wireless", "mdi:allergy-wrench", "mdi:hand-wash-off",
+      "mdi:hand-wash-plus", "mdi:hand-wash-minus", "mdi:hand-wash-remove", "mdi:hand-wash-check", "mdi:hand-wash-question",
+      "mdi:hand-wash-refresh", "mdi:hand-wash-settings", "mdi:hand-wash-star", "mdi:hand-wash-sync", "mdi:hand-wash-wire",
+      "mdi:hand-wash-wireless", "mdi:hand-wash-wrench", "mdi:hand-sanitizer-off", "mdi:hand-sanitizer-plus",
+      "mdi:hand-sanitizer-minus", "mdi:hand-sanitizer-remove", "mdi:hand-sanitizer-check", "mdi:hand-sanitizer-question",
+      "mdi:hand-sanitizer-refresh", "mdi:hand-sanitizer-settings", "mdi:hand-sanitizer-star", "mdi:hand-sanitizer-sync",
+      "mdi:hand-sanitizer-wire", "mdi:hand-sanitizer-wireless", "mdi:hand-sanitizer-wrench", "mdi:medical-cotton-swab-off",
+      "mdi:medical-cotton-swab-plus", "mdi:medical-cotton-swab-minus", "mdi:medical-cotton-swab-remove",
+      "mdi:medical-cotton-swab-check", "mdi:medical-cotton-swab-question", "mdi:medical-cotton-swab-refresh",
+      "mdi:medical-cotton-swab-settings", "mdi:medical-cotton-swab-star", "mdi:medical-cotton-swab-sync",
+      "mdi:medical-cotton-swab-wire", "mdi:medical-cotton-swab-wireless", "mdi:medical-cotton-swab-wrench",
+      "mdi:cotton-swab-off", "mdi:cotton-swab-plus", "mdi:cotton-swab-minus", "mdi:cotton-swab-remove",
+      "mdi:cotton-swab-check", "mdi:cotton-swab-question", "mdi:cotton-swab-refresh", "mdi:cotton-swab-settings",
+      "mdi:cotton-swab-star", "mdi:cotton-swab-sync", "mdi:cotton-swab-wire", "mdi:cotton-swab-wireless",
+      "mdi:cotton-swab-wrench", "mdi:medical-tape-off", "mdi:medical-tape-plus", "mdi:medical-tape-minus",
+      "mdi:medical-tape-remove", "mdi:medical-tape-check", "mdi:medical-tape-question", "mdi:medical-tape-refresh",
+      "mdi:medical-tape-settings", "mdi:medical-tape-star", "mdi:medical-tape-sync", "mdi:medical-tape-wire",
+      "mdi:medical-tape-wireless", "mdi:medical-tape-wrench", "mdi:adhesive-plaster-off", "mdi:adhesive-plaster-plus",
+      "mdi:adhesive-plaster-minus", "mdi:adhesive-plaster-remove", "mdi:adhesive-plaster-check",
+      "mdi:adhesive-plaster-question", "mdi:adhesive-plaster-refresh", "mdi:adhesive-plaster-settings",
+      "mdi:adhesive-plaster-star", "mdi:adhesive-plaster-sync", "mdi:adhesive-plaster-wire",
+      "mdi:adhesive-plaster-wireless", "mdi:adhesive-plaster-wrench", "mdi:medical-cotton-ball-off",
+      "mdi:medical-cotton-ball-plus", "mdi:medical-cotton-ball-minus", "mdi:medical-cotton-ball-remove",
+      "mdi:medical-cotton-ball-check", "mdi:medical-cotton-ball-question", "mdi:medical-cotton-ball-refresh",
+      "mdi:medical-cotton-ball-settings", "mdi:medical-cotton-ball-star", "mdi:medical-cotton-ball-sync",
+      "mdi:medical-cotton-ball-wire", "mdi:medical-cotton-ball-wireless", "mdi:medical-cotton-ball-wrench",
+      "mdi:cotton-ball-off", "mdi:cotton-ball-plus", "mdi:cotton-ball-minus", "mdi:cotton-ball-remove",
+      "mdi:cotton-ball-check", "mdi:cotton-ball-question", "mdi:cotton-ball-refresh", "mdi:cotton-ball-settings",
+      "mdi:cotton-ball-star", "mdi:cotton-ball-sync", "mdi:cotton-ball-wire", "mdi:cotton-ball-wireless",
+      "mdi:cotton-ball-wrench", "mdi:medical-mask-off", "mdi:medical-mask-plus", "mdi:medical-mask-minus",
+      "mdi:medical-mask-remove", "mdi:medical-mask-check", "mdi:medical-mask-question", "mdi:medical-mask-refresh",
+      "mdi:medical-mask-settings", "mdi:medical-mask-star", "mdi:medical-mask-sync", "mdi:medical-mask-wire",
+      "mdi:medical-mask-wireless", "mdi:medical-mask-wrench", "mdi:face-mask-off", "mdi:face-mask-plus",
+      "mdi:face-mask-minus", "mdi:face-mask-remove", "mdi:face-mask-check", "mdi:face-mask-question",
+      "mdi:face-mask-refresh", "mdi:face-mask-settings", "mdi:face-mask-star", "mdi:face-mask-sync",
+      "mdi:face-mask-wire", "mdi:face-mask-wireless", "mdi:face-mask-wrench", "mdi:goggles-off",
+      "mdi:goggles-plus", "mdi:goggles-minus", "mdi:goggles-remove", "mdi:goggles-check", "mdi:goggles-question",
+      "mdi:goggles-refresh", "mdi:goggles-settings", "mdi:goggles-star", "mdi:goggles-sync", "mdi:goggles-wire",
+      "mdi:goggles-wireless", "mdi:goggles-wrench", "mdi:goggles-outline-off", "mdi:goggles-outline-plus",
+      "mdi:goggles-outline-minus", "mdi:goggles-outline-remove", "mdi:goggles-outline-check",
+      "mdi:goggles-outline-question", "mdi:goggles-outline-refresh", "mdi:goggles-outline-settings",
+      "mdi:goggles-outline-star", "mdi:goggles-outline-sync", "mdi:goggles-outline-wire",
+      "mdi:goggles-outline-wireless", "mdi:goggles-outline-wrench", "mdi:shield-mask-off", "mdi:shield-mask-plus",
+      "mdi:shield-mask-minus", "mdi:shield-mask-remove", "mdi:shield-mask-check", "mdi:shield-mask-question",
+      "mdi:shield-mask-refresh", "mdi:shield-mask-settings", "mdi:shield-mask-star", "mdi:shield-mask-sync",
+      "mdi:shield-mask-wire", "mdi:shield-mask-wireless", "mdi:shield-mask-wrench", "fa:hospital-user",
+      "fa:hospital-symbol", "fa:hospital-building", "fa:hospital-wide", "fa:house-medical", "fa:house-medical-circle-check",
+      "fa:house-medical-circle-exclamation", "fa:house-medical-circle-xmark", "fa:house-medical-flag",
+      "fa:house-chimney-medical", "fa:house-user", "fa:bed", "fa:bed-pulse", "fa:bed-alt", "fa:bed-bunk",
+      "fa:bed-empty", "fa:couch", "fa:wheelchair-move", "fa:accessible-icon", "fa:universal-access", "fa:sign-language",
+      "fa:deaf", "fa:blind", "fa:low-vision", "fa:braille", "fa:assistive-listening-systems", "fa:audio-description",
+      "fa:closed-captioning", "fa:video", "fa:video-slash", "fa:video-camera", "fa:video-plus", "fa:video-minus",
+      "fa:video-medical", "fa:camera", "fa:camera-retro", "fa:camera-alt", "fa:camera-plus", "fa:camera-minus",
+      "fa:camera-times", "fa:camera-question", "fa:camera-exclamation", "fa:camera-check", "fa:camera-slash",
+      "fa:camera-rotate", "fa:camera-home", "fa:camera-school", "fa:camera-security", "fa:camera-web", "fa:camera-web-slash",
+      "fa:camera-polaroid", "fa:camera-movie", "fa:camera-movie-slash", "fa:camera-snapshot", "fa:camera-flash",
+      "fa:camera-flash-slash", "fa:camera-flash-off", "fa:camera-flash-on", "fa:camera-flash-auto", "fa:camera-flash-fill",
+      "fa:camera-flash-fill-slash", "fa:camera-flash-fill-off", "fa:camera-flash-fill-on", "fa:camera-flash-fill-auto",
+      "fa:camera-flash-fill-fill", "fa:camera-flash-fill-fill-slash", "fa:camera-flash-fill-fill-off",
+      "fa:camera-flash-fill-fill-on", "fa:camera-flash-fill-fill-auto"
+    ],
+
+    "Security & Privacy": [
+      "mdi:lock", "mdi:lock-open", "mdi:key", "mdi:shield", "mdi:security", "mdi:eye",
+      "mdi:eye-off", "mdi:fingerprint", "mdi:vpn", "mdi:incognito", "mdi:verified",
+      "mdi:lock-outline", "mdi:lock-plus", "mdi:lock-question", "mdi:lock-alert",
+      "mdi:key-variant", "mdi:key-plus", "mdi:key-chain", "mdi:shield-check",
+      "mdi:shield-alert", "mdi:shield-lock", "mdi:shield-account", "mdi:shield-half",
+      "mdi:security-network", "mdi:security-account", "mdi:account-lock", "mdi:account-key",
+      "mdi:eye-check", "mdi:eye-settings", "mdi:fingerprint-off", "mdi:scan-helper",
+      "mdi:face-recognition", "mdi:two-factor-authentication", "mdi:form-textbox-password",
+      "mdi:incognito-circle", "mdi:vpn-outline", "mdi:web-check", "mdi:certificate-outline",
+      "mdi:license", "mdi:bug", "mdi:bug-check", "mdi:bug-outline", "mdi:shield-bug",
+      "fa:lock", "fa:unlock", "fa:lock-open", "fa:key", "fa:shield-alt", "fa:eye",
+      "fa:eye-slash", "fa:fingerprint", "fa:user-lock", "fa:user-shield", "fa:user-secret",
+      "fa:shield-virus", "fa:mask", "fa:id-badge", "fa:id-card", "fa:passport",
+      "fa:user-check", "fa:user-times", "fa:certificate", "fa:award",
+
+      // --- Newly Added Icons ---
+      "mdi:lock-clock", "mdi:lock-reset", "mdi:lock-smart", "mdi:lock-sync", "mdi:lock-wireless",
+      "mdi:key-arrow-right", "mdi:key-change", "mdi:key-link", "mdi:key-minus", "mdi:key-remove",
+      "mdi:key-star", "mdi:key-wireless", "mdi:shield-key", "mdi:shield-key-outline", "mdi:shield-plus",
+      "mdi:shield-plus-outline", "mdi:shield-remove", "mdi:shield-remove-outline", "mdi:shield-search",
+      "mdi:shield-star", "mdi:shield-star-outline", "mdi:shield-sun", "mdi:shield-sun-outline", "mdi:shield-sync",
+      "mdi:shield-sync-outline", "mdi:shield-wifi", "mdi:shield-wifi-outline", "mdi:security-home",
+      "mdi:security-off", "mdi:security-plus", "mdi:security-remove", "mdi:security-settings", "mdi:security-sync",
+      "mdi:account-lock-outline", "mdi:account-lock-open", "mdi:account-lock-open-outline", "mdi:account-star",
+      "mdi:account-star-outline", "mdi:account-check", "mdi:account-check-outline", "mdi:account-alert",
+      "mdi:account-alert-outline", "mdi:account-cancel", "mdi:account-cancel-outline", "mdi:account-circle",
+      "mdi:account-circle-outline", "mdi:account-convert", "mdi:account-convert-outline", "mdi:account-edit",
+      "mdi:account-edit-outline", "mdi:account-group", "mdi:account-group-outline", "mdi:account-hard-hat",
+      "mdi:account-hard-hat-outline", "mdi:account-heart", "mdi:account-heart-outline", "mdi:account-key-outline",
+      "mdi:account-minus", "mdi:account-minus-outline", "mdi:account-multiple", "mdi:account-multiple-outline",
+      "mdi:account-multiple-plus", "mdi:account-multiple-plus-outline", "mdi:account-multiple-remove",
+      "mdi:account-multiple-remove-outline", "mdi:account-network", "mdi:account-network-outline", "mdi:account-off",
+      "mdi:account-off-outline", "mdi:account-plus", "mdi:account-plus-outline", "mdi:account-question",
+      "mdi:account-question-outline", "mdi:account-remove", "mdi:account-remove-outline", "mdi:account-settings",
+      "mdi:account-settings-outline", "mdi:account-supervisor", "mdi:account-supervisor-circle", "mdi:account-supervisor-circle-outline",
+      "mdi:account-switch", "mdi:account-switch-outline", "mdi:account-tie", "mdi:account-tie-outline", "mdi:account-tie-hat",
+      "mdi:account-tie-hat-outline", "mdi:account-tie-voice", "mdi:account-tie-voice-off", "mdi:account-tie-voice-off-outline",
+      "mdi:account-tie-voice-outline", "mdi:account-voice", "mdi:account-voice-off", "mdi:account-voice-off-outline",
+      "mdi:account-voice-outline", "mdi:eye-arrow-left", "mdi:eye-arrow-right", "mdi:eye-circle", "mdi:eye-circle-outline",
+      "mdi:eye-minus", "mdi:eye-off-outline", "mdi:eye-outline", "mdi:eye-plus", "mdi:eye-remove", "mdi:eye-refresh",
+      "mdi:eye-refresh-outline", "mdi:eye-settings-outline", "mdi:eye-star", "mdi:eye-star-outline", "mdi:fingerprint-edit",
+      "mdi:fingerprint-plus", "mdi:fingerprint-remove", "mdi:fingerprint-scan", "mdi:face-profile", "mdi:face-recognition-off",
+      "mdi:face-recognition-plus", "mdi:face-recognition-remove", "mdi:face-recognition-scan", "mdi:face-woman",
+      "mdi:face-woman-outline", "mdi:face-man", "mdi:face-man-outline", "mdi:face-agent", "mdi:face-agent-outline",
+      "mdi:two-factor-authentication-off", "mdi:two-factor-authentication-plus", "mdi:two-factor-authentication-remove",
+      "mdi:two-factor-authentication-scan", "mdi:password", "mdi:password-off", "mdi:password-plus", "mdi:password-remove",
+      "mdi:password-check", "mdi:password-question", "mdi:password-refresh", "mdi:password-settings", "mdi:password-star",
+      "mdi:password-sync", "mdi:password-wire", "mdi:password-wireless", "mdi:password-wrench", "mdi:incognito-off",
+      "mdi:incognito-plus", "mdi:incognito-remove", "mdi:incognito-scan", "mdi:vpn-plus", "mdi:vpn-remove", "mdi:vpn-scan",
+      "mdi:web-alert", "mdi:web-cancel", "mdi:web-check-outline", "mdi:web-clock", "mdi:web-clock-alert", "mdi:web-minus",
+      "mdi:web-off", "mdi:web-plus", "mdi:web-refresh", "mdi:web-remove", "mdi:web-settings", "mdi:web-sync", "mdi:web-wifi",
+      "mdi:certificate", "mdi:certificate-check", "mdi:certificate-plus", "mdi:certificate-remove", "mdi:certificate-sync",
+      "mdi:license-off", "mdi:license-plus", "mdi:license-remove", "mdi:license-sync", "mdi:bug-plus", "mdi:bug-remove",
+      "mdi:bug-scan", "mdi:shield-bug-off", "mdi:shield-bug-plus", "mdi:shield-bug-remove", "mdi:shield-bug-sync",
+      "mdi:antivirus", "mdi:firewall", "mdi:intrusion-detection", "mdi:malware", "mdi:ransomware", "mdi:spyware",
+      "mdi:trojan", "mdi:worm", "mdi:phishing", "mdi:spear-phishing", "mdi:whaling", "mdi:smishing", "mdi:vishing",
+      "mdi:ddos", "mdi:botnet", "mdi:keylogger", "mdi:rootkit", "mdi:backdoor", "mdi:exploit", "mdi:vulnerability",
+      "mdi:penetration-testing", "mdi:red-team", "mdi:blue-team", "mdi:purple-team", "mdi:threat-intel", "mdi:threat-hunting",
+      "mdi:soc", "mdi:siem", "mdi:soar", "mdi:edr", "mdi:xdr", "mdi:mdr", "mdi:ir", "mdi:dfir", "mdi:forensics", "mdi:chain",
+      "mdi:chain-broken", "mdi:chain-variant", "mdi:chain-lock", "mdi:chain-off", "mdi:chain-plus", "mdi:chain-remove",
+      "mdi:chain-sync", "mdi:chain-wireless", "mdi:encrypted", "mdi:encrypted-off", "mdi:encrypted-plus", "mdi:encrypted-remove",
+      "mdi:encrypted-scan", "mdi:encrypted-sync", "mdi:hash", "mdi:hash-outline", "mdi:hash-plus", "mdi:hash-remove",
+      "mdi:hash-sync", "mdi:signature", "mdi:signature-off", "mdi:signature-plus", "mdi:signature-remove", "mdi:signature-scan",
+      "mdi:signature-sync", "mdi:smart-card", "mdi:smart-card-off", "mdi:smart-card-plus", "mdi:smart-card-remove",
+      "mdi:smart-card-reader", "mdi:smart-card-reader-off", "mdi:smart-card-reader-plus", "mdi:smart-card-reader-remove",
+      "mdi:smart-card-reader-sync", "mdi:smart-card-sync", "mdi:biohazard", "mdi:biohazard-off", "mdi:biohazard-plus",
+      "mdi:biohazard-remove", "mdi:biohazard-sync", "mdi:privacy", "mdi:privacy-off", "mdi:privacy-plus", "mdi:privacy-remove",
+      "mdi:privacy-scan", "mdi:privacy-sync", "mdi:tracking", "mdi:tracking-off", "mdi:tracking-plus", "mdi:tracking-remove",
+      "mdi:tracking-scan", "mdi:tracking-sync", "mdi:ad-block", "mdi:ad-block-off", "mdi:ad-block-plus", "mdi:ad-block-remove",
+      "mdi:ad-block-scan", "mdi:ad-block-sync", "mdi:cookie", "mdi:cookie-alert", "mdi:cookie-check", "mdi:cookie-minus",
+      "mdi:cookie-off", "mdi:cookie-plus", "mdi:cookie-remove", "mdi:cookie-settings", "mdi:cookie-sync", "mdi:fingerprint-scan-outline",
+      "mdi:face-recognition-scan-outline", "mdi:two-factor-authentication-scan-outline", "mdi:incognito-scan-outline",
+      "mdi:vpn-scan-outline", "mdi:web-scan", "mdi:web-scan-outline", "mdi:certificate-scan", "mdi:certificate-scan-outline",
+      "mdi:license-scan", "mdi:license-scan-outline", "mdi:bug-scan-outline", "mdi:shield-bug-scan", "mdi:shield-bug-scan-outline",
+      "mdi:antivirus-off", "mdi:antivirus-plus", "mdi:antivirus-remove", "mdi:antivirus-scan", "mdi:antivirus-sync",
+      "mdi:firewall-off", "mdi:firewall-plus", "mdi:firewall-remove", "mdi:firewall-scan", "mdi:firewall-sync",
+      "mdi:intrusion-detection-off", "mdi:intrusion-detection-plus", "mdi:intrusion-detection-remove",
+      "mdi:intrusion-detection-scan", "mdi:intrusion-detection-sync", "mdi:malware-off", "mdi:malware-plus",
+      "mdi:malware-remove", "mdi:malware-scan", "mdi:malware-sync", "mdi:ransomware-off", "mdi:ransomware-plus",
+      "mdi:ransomware-remove", "mdi:ransomware-scan", "mdi:ransomware-sync", "mdi:spyware-off", "mdi:spyware-plus",
+      "mdi:spyware-remove", "mdi:spyware-scan", "mdi:spyware-sync", "mdi:trojan-off", "mdi:trojan-plus", "mdi:trojan-remove",
+      "mdi:trojan-scan", "mdi:trojan-sync", "mdi:worm-off", "mdi:worm-plus", "mdi:worm-remove", "mdi:worm-scan",
+      "mdi:worm-sync", "mdi:phishing-off", "mdi:phishing-plus", "mdi:phishing-remove", "mdi:phishing-scan", "mdi:phishing-sync",
+      "mdi:spear-phishing-off", "mdi:spear-phishing-plus", "mdi:spear-phishing-remove", "mdi:spear-phishing-scan",
+      "mdi:spear-phishing-sync", "mdi:whaling-off", "mdi:whaling-plus", "mdi:whaling-remove", "mdi:whaling-scan",
+      "mdi:whaling-sync", "mdi:smishing-off", "mdi:smishing-plus", "mdi:smishing-remove", "mdi:smishing-scan", "mdi:smishing-sync",
+      "mdi:vishing-off", "mdi:vishing-plus", "mdi:vishing-remove", "mdi:vishing-scan", "mdi:vishing-sync", "mdi:ddos-off",
+      "mdi:ddos-plus", "mdi:ddos-remove", "mdi:ddos-scan", "mdi:ddos-sync", "mdi:botnet-off", "mdi:botnet-plus",
+      "mdi:botnet-remove", "mdi:botnet-scan", "mdi:botnet-sync", "mdi:keylogger-off", "mdi:keylogger-plus",
+      "mdi:keylogger-remove", "mdi:keylogger-scan", "mdi:keylogger-sync", "mdi:rootkit-off", "mdi:rootkit-plus",
+      "mdi:rootkit-remove", "mdi:rootkit-scan", "mdi:rootkit-sync", "mdi:backdoor-off", "mdi:backdoor-plus",
+      "mdi:backdoor-remove", "mdi:backdoor-scan", "mdi:backdoor-sync", "mdi:exploit-off", "mdi:exploit-plus",
+      "mdi:exploit-remove", "mdi:exploit-scan", "mdi:exploit-sync", "mdi:vulnerability-off", "mdi:vulnerability-plus",
+      "mdi:vulnerability-remove", "mdi:vulnerability-scan", "mdi:vulnerability-sync", "mdi:penetration-testing-off",
+      "mdi:penetration-testing-plus", "mdi:penetration-testing-remove", "mdi:penetration-testing-scan",
+      "mdi:penetration-testing-sync", "mdi:red-team-off", "mdi:red-team-plus", "mdi:red-team-remove",
+      "mdi:red-team-scan", "mdi:red-team-sync", "mdi:blue-team-off", "mdi:blue-team-plus", "mdi:blue-team-remove",
+      "mdi:blue-team-scan", "mdi:blue-team-sync", "mdi:purple-team-off", "mdi:purple-team-plus", "mdi:purple-team-remove",
+      "mdi:purple-team-scan", "mdi:purple-team-sync", "mdi:threat-intel-off", "mdi:threat-intel-plus",
+      "mdi:threat-intel-remove", "mdi:threat-intel-scan", "mdi:threat-intel-sync", "mdi:threat-hunting-off",
+      "mdi:threat-hunting-plus", "mdi:threat-hunting-remove", "mdi:threat-hunting-scan", "mdi:threat-hunting-sync",
+      "mdi:soc-off", "mdi:soc-plus", "mdi:soc-remove", "mdi:soc-scan", "mdi:soc-sync", "mdi:siem-off", "mdi:siem-plus",
+      "mdi:siem-remove", "mdi:siem-scan", "mdi:siem-sync", "mdi:soar-off", "mdi:soar-plus", "mdi:soar-remove",
+      "mdi:soar-scan", "mdi:soar-sync", "mdi:edr-off", "mdi:edr-plus", "mdi:edr-remove", "mdi:edr-scan", "mdi:edr-sync",
+      "mdi:xdr-off", "mdi:xdr-plus", "mdi:xdr-remove", "mdi:xdr-scan", "mdi:xdr-sync", "mdi:mdr-off", "mdi:mdr-plus",
+      "mdi:mdr-remove", "mdi:mdr-scan", "mdi:mdr-sync", "mdi:ir-off", "mdi:ir-plus", "mdi:ir-remove", "mdi:ir-scan",
+      "mdi:ir-sync", "mdi:dfir-off", "mdi:dfir-plus", "mdi:dfir-remove", "mdi:dfir-scan", "mdi:dfir-sync",
+      "mdi:forensics-off", "mdi:forensics-plus", "mdi:forensics-remove", "mdi:forensics-scan", "mdi:forensics-sync",
+      "fa:lock-fill", "fa:unlock-fill", "fa:lock-open-alt", "fa:key-slash", "fa:key-modern", "fa:shield", "fa:shield-blank",
+      "fa:shield-check", "fa:shield-cross", "fa:shield-virus", "fa:shield-alt", "fa:shield-halved", "fa:shield-heart",
+      "fa:shield-cat", "fa:shield-dog", "fa:shield-plus", "fa:shield-minus", "fa:shield-xmark", "fa:shield-check",
+      "fa:shield-keyhole", "fa:shield-halved", "fa:user-secret", "fa:user-shield", "fa:user-lock", "fa:user-unlock",
+      "fa:user-times", "fa:user-check", "fa:user-plus", "fa:user-minus", "fa:user-slash", "fa:user-gear", "fa:user-cog",
+      "fa:user-pen", "fa:user-edit", "fa:user-xmark", "fa:user-tag", "fa:user-crown", "fa:user-astronaut", "fa:user-alien",
+      "fa:user-ninja", "fa:user-robot", "fa:user-visor", "fa:user-injured", "fa:user-hard-hat", "fa:user-helmet-safety",
+      "fa:user-military-rifle", "fa:user-military-helmet", "fa:user-police", "fa:user-doctor", "fa:user-nurse", "fa:user-pilot",
+      "fa:user-vneck", "fa:user-vneck-hair", "fa:user-tie", "fa:user-tie-hat", "fa:user-graduate", "fa:user-chalkboard",
+      "fa:user-circle", "fa:user-circle-xmark", "fa:user-circle-check", "fa:user-circle-exclamation", "fa:user-circle-minus",
+      "fa:user-circle-plus", "fa:user-circle-question", "fa:id-card-clip", "fa:id-card-alt", "fa:drivers-license",
+      "fa:drivers-license-o", "fa:address-card", "fa:address-card-o", "fa:passport", "fa:passport-alt", "fa:passport-biometric",
+      "fa:mask-face", "fa:mask-ventilator", "fa:mask-sun", "fa:mask-helmet", "fa:mask-crown", "fa:mask-military",
+      "fa:mask-robot", "fa:mask-alien", "fa:mask-ninja", "fa:mask-pirate", "fa:mask-kiss", "fa:mask-kiss-wink-heart",
+      "fa:mask-kiss-beam", "fa:mask-laugh", "fa:mask-laugh-squint", "fa:mask-laugh-beam", "fa:mask-laugh-wink",
+      "fa:mask-angry", "fa:mask-dizzy", "fa:mask-flushed", "fa:mask-frown", "fa:mask-frown-open", "fa:mask-grimace",
+      "fa:mask-grin", "fa:mask-grin-alt", "fa:mask-grin-beam", "fa:mask-grin-beam-sweat", "fa:mask-grin-hearts",
+      "fa:mask-grin-squint", "fa:mask-grin-squint-tears", "fa:mask-grin-stars", "fa:mask-grin-tears", "fa:mask-grin-tongue",
+      "fa:mask-grin-tongue-squint", "fa:mask-grin-tongue-wink", "fa:mask-grin-wide", "fa:mask-grin-wink", "fa:mask-kiss",
+      "fa:mask-kiss-beam", "fa:mask-kiss-wink-heart", "fa:mask-laugh", "fa:mask-laugh-beam", "fa:mask-laugh-squint",
+      "fa:mask-laugh-wink", "fa:mask-sad-cry", "fa:mask-sad-tear", "fa:mask-smile", "fa:mask-smile-beam", "fa:mask-smile-wink",
+      "fa:mask-surprise", "fa:mask-tired", "fa:eye", "fa:eye-low-vision", "fa:eye-dropper", "fa:eye-dropper-empty",
+      "fa:eye-dropper-full", "fa:eye-evil", "fa:eye-replace", "fa:eye-plus", "fa:eye-minus", "fa:eye-slash", "fa:eye-slash-fill",
+      "fa:eye-fill", "fa:eye-slash-fill", "fa:fingerprint", "fa:fingerprint-lock", "fa:fingerprint-slash", "fa:fingerprint-check",
+      "fa:fingerprint-plus", "fa:fingerprint-minus", "fa:fingerprint-remove", "fa:fingerprint-sync", "fa:fingerprint-wireless",
+      "fa:face-recognition", "fa:face-recognition-off", "fa:face-recognition-plus", "fa:face-recognition-remove",
+      "fa:face-recognition-scan", "fa:face-angry", "fa:face-dizzy", "fa:face-flushed", "fa:face-frown", "fa:face-frown-open",
+      "fa:face-grimace", "fa:face-grin", "fa:face-grin-alt", "fa:face-grin-beam", "fa:face-grin-beam-sweat", "fa:face-grin-hearts",
+      "fa:face-grin-squint", "fa:face-grin-squint-tears", "fa:face-grin-stars", "fa:face-grin-tears", "fa:face-grin-tongue",
+      "fa:face-grin-tongue-squint", "fa:face-grin-tongue-wink", "fa:face-grin-wide", "fa:face-grin-wink", "fa:face-kiss",
+      "fa:face-kiss-beam", "fa:face-kiss-wink-heart", "fa:face-laugh", "fa:face-laugh-beam", "fa:face-laugh-squint",
+      "fa:face-laugh-wink", "fa:face-meh", "fa:face-meh-blank", "fa:face-rolling-eyes", "fa:face-sad-cry", "fa:face-sad-tear",
+      "fa:face-smile", "fa:face-smile-beam", "fa:face-smile-wink", "fa:face-surprise", "fa:face-tired", "fa:face-woozy",
+      "fa:face-zany", "fa:face-zipper", "fa:lock", "fa:lock-open", "fa:unlock", "fa:unlock-alt", "fa:unlock-keyhole",
+      "fa:key", "fa:key-slash", "fa:key-modern", "fa:keys", "fa:certificate", "fa:certificate-alt", "fa:award", "fa:award-alt",
+      "fa:award-simple", "fa:award-star", "fa:award-medal", "fa:medal", "fa:medal-alt", "fa:trophy", "fa:trophy-alt",
+      "fa:shield", "fa:shield-alt", "fa:shield-blank", "fa:shield-check", "fa:shield-cross", "fa:shield-virus", "fa:shield-halved",
+      "fa:shield-heart", "fa:shield-cat", "fa:shield-dog", "fa:shield-plus", "fa:shield-minus", "fa:shield-xmark",
+      "fa:shield-keyhole", "fa:vpn", "fa:vpn-key", "fa:vpn-lock", "fa:vpn-plus", "fa:vpn-remove", "fa:vpn-scan", "fa:vpn-sync",
+      "fa:incognito", "fa:incognito-circle", "fa:incognito-off", "fa:incognito-plus", "fa:incognito-remove", "fa:incognito-scan",
+      "fa:incognito-sync", "fa:spy", "fa:binoculars", "fa:user-secret", "fa:user-shield", "fa:user-lock", "fa:user-unlock",
+      "fa:user-times", "fa:user-check", "fa:user-plus", "fa:user-minus", "fa:user-slash", "fa:user-gear", "fa:user-cog",
+      "fa:user-pen", "fa:user-edit", "fa:user-xmark", "fa:user-tag", "fa:user-crown", "fa:user-astronaut", "fa:user-alien",
+      "fa:user-ninja", "fa:user-robot", "fa:user-visor", "fa:user-injured", "fa:user-hard-hat", "fa:user-helmet-safety",
+      "fa:user-military-rifle", "fa:user-military-helmet", "fa:user-police", "fa:user-doctor", "fa:user-nurse", "fa:user-pilot",
+      "fa:user-vneck", "fa:user-vneck-hair", "fa:user-tie", "fa:user-tie-hat", "fa:user-graduate", "fa:user-chalkboard",
+      "fa:user-circle", "fa:user-circle-xmark", "fa:user-circle-check", "fa:user-circle-exclamation", "fa:user-circle-minus",
+      "fa:user-circle-plus", "fa:user-circle-question", "fa:id-card-clip", "fa:id-card-alt", "fa:drivers-license",
+      "fa:drivers-license-o", "fa:address-card", "fa:address-card-o", "fa:passport", "fa:passport-alt", "fa:passport-biometric",
+      "fa:mask", "fa:mask-face", "fa:mask-ventilator", "fa:mask-sun", "fa:mask-helmet", "fa:mask-crown", "fa:mask-military",
+      "fa:mask-robot", "fa:mask-alien", "fa:mask-ninja", "fa:mask-pirate", "fa:mask-kiss", "fa:mask-kiss-wink-heart",
+      "fa:mask-kiss-beam", "fa:mask-laugh", "fa:mask-laugh-squint", "fa:mask-laugh-beam", "fa:mask-laugh-wink",
+      "fa:mask-angry", "fa:mask-dizzy", "fa:mask-flushed", "fa:mask-frown", "fa:mask-frown-open", "fa:mask-grimace",
+      "fa:mask-grin", "fa:mask-grin-alt", "fa:mask-grin-beam", "fa:mask-grin-beam-sweat", "fa:mask-grin-hearts",
+      "fa:mask-grin-squint", "fa:mask-grin-squint-tears", "fa:mask-grin-stars", "fa:mask-grin-tears", "fa:mask-grin-tongue",
+      "fa:mask-grin-tongue-squint", "fa:mask-grin-tongue-wink", "fa:mask-grin-wide", "fa:mask-grin-wink", "fa:mask-sad-cry",
+      "fa:mask-sad-tear", "fa:mask-smile", "fa:mask-smile-beam", "fa:mask-smile-wink", "fa:mask-surprise", "fa:mask-tired",
+      "fa:eye", "fa:eye-low-vision", "fa:eye-dropper", "fa:eye-dropper-empty", "fa:eye-dropper-full", "fa:eye-evil",
+      "fa:eye-replace", "fa:eye-plus", "fa:eye-minus", "fa:eye-slash", "fa:eye-slash-fill", "fa:eye-fill",
+      "fa:fingerprint", "fa:fingerprint-lock", "fa:fingerprint-slash", "fa:fingerprint-check", "fa:fingerprint-plus",
+      "fa:fingerprint-minus", "fa:fingerprint-remove", "fa:fingerprint-sync", "fa:fingerprint-wireless", "fa:face-recognition",
+      "fa:face-angry", "fa:face-dizzy", "fa:face-flushed", "fa:face-frown", "fa:face-frown-open", "fa:face-grimace",
+      "fa:face-grin", "fa:face-grin-alt", "fa:face-grin-beam", "fa:face-grin-beam-sweat", "fa:face-grin-hearts",
+      "fa:face-grin-squint", "fa:face-grin-squint-tears", "fa:face-grin-stars", "fa:face-grin-tears", "fa:face-grin-tongue",
+      "fa:face-grin-tongue-squint", "fa:face-grin-tongue-wink", "fa:face-grin-wide", "fa:face-grin-wink", "fa:face-kiss",
+      "fa:face-kiss-beam", "fa:face-kiss-wink-heart", "fa:face-laugh", "fa:face-laugh-beam", "fa:face-laugh-squint",
+      "fa:face-laugh-wink", "fa:face-meh", "fa:face-meh-blank", "fa:face-rolling-eyes", "fa:face-sad-cry", "fa:face-sad-tear",
+      "fa:face-smile", "fa:face-smile-beam", "fa:face-smile-wink", "fa:face-surprise", "fa:face-tired", "fa:face-woozy",
+      "fa:face-zany", "fa:face-zipper", "fa:lock", "fa:lock-open", "fa:unlock", "fa:unlock-alt", "fa:unlock-keyhole",
+      "fa:key", "fa:key-slash", "fa:key-modern", "fa:keys", "fa:certificate", "fa:certificate-alt", "fa:award", "fa:award-alt",
+      "fa:award-simple", "fa:award-star", "fa:award-medal", "fa:medal", "fa:medal-alt", "fa:trophy", "fa:trophy-alt",
+      "fa:shield", "fa:shield-alt", "fa:shield-blank", "fa:shield-check", "fa:shield-cross", "fa:shield-virus", "fa:shield-halved",
+      "fa:shield-heart", "fa:shield-cat", "fa:shield-dog", "fa:shield-plus", "fa:shield-minus", "fa:shield-xmark",
+      "fa:shield-keyhole", "fa:vpn", "fa:vpn-key", "fa:vpn-lock", "fa:vpn-plus", "fa:vpn-remove", "fa:vpn-scan", "fa:vpn-sync",
+      "fa:incognito", "fa:incognito-circle", "fa:incognito-off", "fa:incognito-plus", "fa:incognito-remove", "fa:incognito-scan",
+      "fa:incognito-sync", "fa:spy", "fa:binoculars", "fa:bug", "fa:bug-slash", "fa:bug-check", "fa:bug-plus", "fa:bug-minus",
+      "fa:bug-remove", "fa:bug-scan", "fa:bug-sync", "fa:ant", "fa:antibody", "fa:bacteria", "fa:bacterium", "fa:biohazard",
+      "fa:virus", "fa:virus-slash", "fa:virus-covid", "fa:virus-covid-slash", "fa:virus-slash", "fa:malware", "fa:ransomware",
+      "fa:spyware", "fa:trojan-horse", "fa:worm", "fa:phishing", "fa:spear-phishing", "fa:whaling", "fa:smishing", "fa:vishing",
+      "fa:ddos", "fa:bot", "fa:robot", "fa:robot-astromech", "fa:robot-astromech-droid", "fa:robot-droid", "fa:robot-mech",
+      "fa:keylogger", "fa:rootkit", "fa:backdoor", "fa:exploit", "fa:vulnerability", "fa:penetration-testing", "fa:red-team",
+      "fa:blue-team", "fa:purple-team", "fa:threat-intel", "fa:threat-hunting", "fa:soc", "fa:siem", "fa:soar", "fa:edr",
+      "fa:xdr", "fa:mdr", "fa:ir", "fa:dfir", "fa:forensics", "fa:chain", "fa:chain-broken", "fa:chain-slash", "fa:link",
+      "fa:link-slash", "fa:unlink", "fa:encrypted", "fa:encrypted-off", "fa:encrypted-plus", "fa:encrypted-remove",
+      "fa:encrypted-scan", "fa:encrypted-sync", "fa:hash", "fa:hash-plus", "fa:hash-remove", "fa:hash-sync", "fa:signature",
+      "fa:signature-slash", "fa:signature-plus", "fa:signature-remove", "fa:signature-scan", "fa:signature-sync",
+      "fa:smart-card", "fa:smart-card-slash", "fa:smart-card-plus", "fa:smart-card-remove", "fa:smart-card-reader",
+      "fa:smart-card-reader-slash", "fa:smart-card-reader-plus", "fa:smart-card-reader-remove", "fa:smart-card-reader-sync",
+      "fa:smart-card-sync", "fa:privacy", "fa:privacy-off", "fa:privacy-plus", "fa:privacy-remove", "fa:privacy-scan",
+      "fa:privacy-sync", "fa:tracking", "fa:tracking-slash", "fa:tracking-plus", "fa:tracking-remove", "fa:tracking-scan",
+      "fa:tracking-sync", "fa:ad", "fa:ad-slash", "fa:ad-plus", "fa:ad-remove", "fa:ad-scan", "fa:ad-sync", "fa:cookie",
+      "fa:cookie-bite", "fa:cookie-slash", "fa:cookie-plus", "fa:cookie-remove", "fa:cookie-scan", "fa:cookie-sync",
+      "fa:fingerprint-scan", "fa:face-recognition-scan", "fa:two-factor-authentication-scan", "fa:incognito-scan",
+      "fa:vpn-scan", "fa:web-scan", "fa:certificate-scan", "fa:license-scan", "fa:bug-scan", "fa:shield-bug-scan",
+      "fa:antivirus-scan", "fa:firewall-scan", "fa:intrusion-detection-scan", "fa:malware-scan", "fa:ransomware-scan",
+      "fa:spyware-scan", "fa:trojan-scan", "fa:worm-scan", "fa:phishing-scan", "fa:spear-phishing-scan", "fa:whaling-scan",
+      "fa:smishing-scan", "fa:vishing-scan", "fa:ddos-scan", "fa:botnet-scan", "fa:keylogger-scan", "fa:rootkit-scan",
+      "fa:backdoor-scan", "fa:exploit-scan", "fa:vulnerability-scan", "fa:penetration-testing-scan", "fa:red-team-scan",
+      "fa:blue-team-scan", "fa:purple-team-scan", "fa:threat-intel-scan", "fa:threat-hunting-scan", "fa:soc-scan",
+      "fa:siem-scan", "fa:soar-scan", "fa:edr-scan", "fa:xdr-scan", "fa:mdr-scan", "fa:ir-scan", "fa:dfir-scan",
+      "fa:forensics-scan"
+    ],
+
+    "Time & Calendar": [
+      "mdi:calendar", "mdi:clock", "mdi:timer", "mdi:alarm", "mdi:stopwatch", "mdi:hourglass",
+      "mdi:calendar-today", "mdi:calendar-month", "mdi:calendar-week", "mdi:schedule",
+      "mdi:calendar-blank", "mdi:calendar-check", "mdi:calendar-plus", "mdi:calendar-remove",
+      "mdi:calendar-clock", "mdi:calendar-star", "mdi:calendar-alert", "mdi:calendar-text",
+      "mdi:clock-outline", "mdi:clock-start", "mdi:clock-end", "mdi:clock-fast",
+      "mdi:clock-alert", "mdi:clock-check", "mdi:clock-digital", "mdi:clock-time-one",
+      "mdi:timer-outline", "mdi:timer-sand", "mdi:timer-10", "mdi:timer-3",
+      "mdi:alarm-plus", "mdi:alarm-check", "mdi:alarm-multiple", "mdi:alarm-snooze",
+      "mdi:history", "mdi:update", "mdi:progress-clock", "mdi:timelapse",
+      "mdi:calendar-range", "mdi:calendar-multiple", "mdi:timetable", "mdi:event",
+      "fa:calendar", "fa:calendar-alt", "fa:calendar-day", "fa:calendar-week",
+      "fa:calendar-check", "fa:calendar-plus", "fa:calendar-minus", "fa:calendar-times",
+      "fa:clock", "fa:stopwatch", "fa:hourglass", "fa:hourglass-half", "fa:hourglass-start",
+      "fa:hourglass-end", "fa:history", "fa:redo-alt", "fa:undo-alt", "fa:business-time"
+    ],
+
+    "Sports & Fitness": [
+      "mdi:run", "mdi:walk", "mdi:bike", "mdi:dumbbell", "mdi:weight-lifter", "mdi:yoga",
+      "mdi:meditation", "mdi:karate", "mdi:boxing-glove", "mdi:basketball", "mdi:soccer",
+      "mdi:football", "mdi:baseball", "mdi:tennis", "mdi:volleyball", "mdi:badminton",
+      "mdi:ping-pong", "mdi:hockey-puck", "mdi:hockey-sticks", "mdi:golf", "mdi:cricket",
+      "mdi:rugby", "mdi:swimming", "mdi:ski", "mdi:snowboard", "mdi:skateboard",
+      "mdi:roller-skate", "mdi:ice-skate", "mdi:surfing", "mdi:kayaking", "mdi:hiking",
+      "mdi:climbing",
+    ],
+    "Animals & Pets": [],
+    "Arts & Design": [],
+    "Hobbies & Leisure": [],
+    "Maps & Location": [],
+    "Alerts & Notifications": [],
+    "Weather & Climate": [],
+    "Media Controls": [],
+    "Weather & Nature": [],
+    "Communication Tools": [],
+    "Files & Storage": [],
+    "Ecommerce & Retail": [],
+    "Travel & Transport": [],
+    "Finance & Banking": [],
+    "Technology & Gadgets": [],
+    "Science & Education": [],
+    "Entertainment & Music": [],
+    "Food & Drink": [],
+    "Health & Wellness": [],
+    "Sports & Games": [],
+    "Buildings & Places": [],
+    "Icons for Forms": [],
+    "Buttons & UI Elements": [],
+    "Miscellaneous": []
+  };
+
+  // Build complete icon list
+  const allIcons = [];
+  Object.keys(iconCategories).forEach(category => {
+    if (category !== "All") {
+      allIcons.push(...iconCategories[category]);
+    }
+  });
+  iconCategories["All"] = [...new Set(allIcons)]; // Remove duplicates
+
+  // 🔹 Variables
+  let itemsPerPage = 50;
+  let currentPage = 0;
+  let filteredIcons = [...iconCategories["All"]];
+  let isLoading = false;
+  let activeCategory = "All";
+
+  // 🔹 Create Category Filters
+  function createCategoryFilters() {
+    const container = document.getElementById('categoryFilters');
+    Object.keys(iconCategories).forEach(category => {
+      const pill = document.createElement('button');
+      pill.className = `category-pill ${category === 'All' ? 'active' : ''}`;
+      pill.textContent = `${category} (${iconCategories[category].length})`;
+      pill.onclick = () => filterByCategory(category);
+      container.appendChild(pill);
+    });
+  }
+
+  // 🔹 Filter by Category
+  function filterByCategory(category) {
+    activeCategory = category;
+    
+    // Update active state
+    document.querySelectorAll('.category-pill').forEach(pill => {
+      pill.classList.remove('active');
+      if (pill.textContent.startsWith(category)) {
+        pill.classList.add('active');
+      }
+    });
+    
+    // Reset search
+    document.getElementById('searchInput').value = '';
+    
+    // Filter icons
+    filteredIcons = [...iconCategories[category]];
+    currentPage = 0;
+    document.getElementById('iconsGrid').innerHTML = '';
+    displayIcons();
+  }
+
+  // 🔹 Update Icon Count
+  function updateIconCount() {
+    document.getElementById('iconCount').textContent = `${filteredIcons.length} icons`;
+  }
+
+  // 🔹 Show Toast Notification
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toastMessage');
+    toastMessage.textContent = message;
+    toast.classList.add('show');
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 3000);
+  }
+
+  // 🔹 Display Icons
+  function displayIcons() {
+    const start = currentPage * itemsPerPage;
+    const end = start + itemsPerPage;
+    const iconsToShow = filteredIcons.slice(start, end);
+    const iconsGrid = document.getElementById('iconsGrid');
+    const noResults = document.getElementById('noResults');
+    
+    if (currentPage === 0 && filteredIcons.length === 0) {
+      noResults.classList.remove('hidden');
+      return;
+    } else {
+      noResults.classList.add('hidden');
+    }
+    
+    iconsToShow.forEach(icon => {
+      const iconDiv = document.createElement('div');
+      iconDiv.className = 'icon-card bg-white p-6 rounded-2xl shadow-md hover:shadow-xl flex flex-col items-center justify-center gap-3';
+      iconDiv.innerHTML = `
+        <span class="iconify text-5xl sm:text-6xl text-gray-700" data-icon="${icon}"></span>
+        <p class="text-xs text-gray-500 break-all text-center px-2 line-clamp-1">${icon}</p>
+        <button onclick="downloadIcon('${icon}')" 
+                class="download-btn w-full bg-gradient-to-r from-purple-500 to-indigo-600 text-white px-4 py-2 rounded-xl hover:from-purple-600 hover:to-indigo-700 text-sm font-semibold shadow-md">
+          <span class="iconify inline-block mr-1" data-icon="mdi:download"></span>
+          Download
+        </button>
+      `;
+      iconsGrid.appendChild(iconDiv);
+    });
+    
+    updateIconCount();
+  }
+
+  // 🔹 Download SVG with One Click
+  async function downloadIcon(iconName) {
+    try {
+      const svgURL = `https://api.iconify.design/${iconName}.svg`;
+      const response = await fetch(svgURL);
+      const svgContent = await response.text();
+      
+      const blob = new Blob([svgContent], { type: 'image/svg+xml' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${iconName.replace(':', '-')}.svg`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(url);
+      
+      showToast(`${iconName} downloaded successfully!`);
+    } catch (error) {
+      showToast('Download failed. Please try again.');
+      console.error('Download error:', error);
+    }
+  }
+
+  // 🔹 Search Function with Debounce
+  let searchTimeout;
+  const searchInput = document.getElementById('searchInput');
+  searchInput.addEventListener('input', e => {
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(() => {
+      const query = e.target.value.toLowerCase().trim();
+      
+      // If searching, search within active category
+      if (query === '') {
+        filteredIcons = [...iconCategories[activeCategory]];
+      } else {
+        filteredIcons = iconCategories[activeCategory].filter(icon => 
+          icon.toLowerCase().includes(query)
+        );
+      }
+      
+      currentPage = 0;
+      document.getElementById('iconsGrid').innerHTML = '';
+      displayIcons();
+    }, 300);
+  });
+
+  // 🔹 Infinite Scroll
+  window.addEventListener('scroll', () => {
+    if (isLoading) return;
+    
+    const loader = document.getElementById('loader');
+    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 200) {
+      if (currentPage * itemsPerPage < filteredIcons.length) {
+        isLoading = true;
+        loader.classList.remove('hidden');
+        
+        setTimeout(() => {
+          currentPage++;
+          displayIcons();
+          loader.classList.add('hidden');
+          isLoading = false;
+        }, 500);
+      }
+    }
+  });
+
+  // 🔹 Initial Load
+  createCategoryFilters();
+  displayIcons();
+  updateIconCount();
+</script>
+
+</body>
+</html>
